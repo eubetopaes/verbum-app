@@ -1,0 +1,15 @@
+.env
+backend/.env
+*.jks
+*.keystore
+*.p12
+*.mobileprovision
+*.db
+*.db-wal
+*.db-shm
+__pycache__/
+*.pyc
+node_modules/
+android/
+ios/
+.DS_Store

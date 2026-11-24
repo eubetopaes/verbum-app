@@ -1,0 +1,42 @@
+services:
+  verbum:
+    build: .
+    container_name: verbum-backend
+    restart: unless-stopped
+    env_file:
+      - ./.env
+    environment:
+      - VERBUM_ENV=production
+      - VERBUM_DB_PATH=/data/verbum.db
+      - PORT=8080
+    volumes:
+      - verbum_data:/data
+    expose:
+      - "8080"
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/api/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  caddy:
+    image: caddy:2.8-alpine
+    container_name: verbum-https
+    restart: unless-stopped
+    depends_on:
+      verbum:
+        condition: service_healthy
+    env_file:
+      - ./.env
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  verbum_data:
+  caddy_data:
+  caddy_config:
