@@ -6,15 +6,15 @@ const config: CapacitorConfig = {
   webDir: 'frontend',
   server: {
     androidScheme: 'https',
-    iosScheme: 'https'
+    iosScheme: 'https',
   },
   plugins: {
     SplashScreen: {
       launchShowDuration: 1800,
       backgroundColor: '#0F1D33',
-      showSpinner: false
-    }
-  }
+      showSpinner: false,
+    },
+  },
 };
 
 export default config;
