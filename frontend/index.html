@@ -1599,7 +1599,8 @@
 
     /* ===== Onda 3: Terço, orações, exame e Liturgia das Horas ===== */
     .bottom-nav { grid-template-columns: repeat(7, 1fr); padding-left: 2px; padding-right: 2px; }
-    .bottom-tab { font-size: 0.58rem; padding: 6px 0; }
+    .bottom-tab { font-size: 0.69rem; padding: 6px 0; letter-spacing: -0.01em; }
+    .bottom-tab span { white-space: normal; text-align: center; line-height: 1.05; overflow-wrap: anywhere; }
     .bottom-tab svg { width: 19px !important; height: 19px !important; }
     .quick-shortcuts { grid-template-columns: repeat(3, 1fr); }
     @media (max-width: 520px) { .quick-shortcuts { grid-template-columns: repeat(2, 1fr); } }
@@ -2181,8 +2182,10 @@
             <p>Texto bíblico: tradução do Pe. Manuel de Matos Soares, acessada pelo acervo <a class="source-link" href="https://github.com/Dancrf/biblia-db" target="_blank" rel="noopener noreferrer">Dancrf/biblia-db</a>.</p>
             <p>Arte do dia: imagens do <a class="source-link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. <span id="artCredit">Autor e licença aparecem na legenda da imagem quando os metadados estão disponíveis.</span></p>
             <p>Celebração/santo do dia: calendário litúrgico via <a class="source-link" href="https://oraetlabora.com.br/desenvolvedores" target="_blank" rel="noopener noreferrer">API Ora et Labora</a>, com ponte para o <a class="source-link" href="https://www.instagram.com/santodeperto.br/" target="_blank" rel="noopener noreferrer">@santodeperto.br</a>.</p>
-            <p>Terço e orações: textos tradicionais da oração católica em português; meditações dos mistérios, perguntas do exame e orações de abertura/conclusão das Horas foram escritas para o VERBUM. Os salmos das Horas abrem na Bíblia do próprio app.</p>
+            <p>Terço e orações: textos tradicionais da oração católica em português (o Ato de Contrição e as orações das refeições são formas adaptadas, como indicadas no app); meditações dos mistérios, perguntas do exame e orações de abertura/conclusão das Horas foram escritas para o VERBUM. Os salmos das Horas abrem na Bíblia do próprio app.</p>
             <p>Novena de Natal e Antífonas do Ó: temas e ordem conforme a CNBB; leituras breves, intenções e orações da noite foram escritas para o VERBUM.</p>
+            <p><a class="source-link" href="/privacy.html">Política de Privacidade</a> · <a class="source-link" href="/terms.html">Termos de Uso</a></p>
+            <p>Seus grifos, anotações, exame, progresso do Terço e da Novena ficam só neste aparelho. <button type="button" class="btn-outline" id="btnEraseMyData" style="padding:7px 13px;font-size:.76rem">Apagar meus dados neste aparelho</button></p>
           </footer>
         </div>
       </main>
@@ -2322,7 +2325,8 @@
     (function () {
       'use strict';
 
-      const BIBLE_CDN_BASE = 'https://cdn.jsdelivr.net/gh/Dancrf/biblia-db@main/';
+      // Pin em commit fixo (verificado idêntico ao @main em 13/12/2026) para o texto bíblico não mudar sem revisão.
+      const BIBLE_CDN_BASE = 'https://cdn.jsdelivr.net/gh/Dancrf/biblia-db@c5feefffc2d940efa7b11c49445c52ea1426d6a4/';
       const CATHOLIC_BIBLE_BOOKS = [
         // Antigo Testamento (46 livros)
         { abbr: 'Gn', file: 'gn', name: 'Gênesis', test: 'AT', group: 'Pentateuco', caps: 50 },
@@ -2687,7 +2691,17 @@
         return { label: label, ref: obj.referencia || '', title: obj.titulo || '', text: obj.texto || '', response: obj.refrao ? 'R. ' + obj.refrao : '' };
       }
       function buildDynamicDayModel(isoDate, apiJson) {
-        const evObj = (apiJson.leituras && apiJson.leituras.evangelho && apiJson.leituras.evangelho[0]) || {};
+        const evArr = (apiJson.leituras && Array.isArray(apiJson.leituras.evangelho)) ? apiJson.leituras.evangelho : [];
+        // Domingo de Ramos: a Paixão (forma longa) é o Evangelho da Missa;
+        // a entrada em Jerusalém é o Evangelho da procissão, não o principal.
+        let evMainIdx = 0;
+        const passionIdx = evArr.findIndex(function (o) { return o && /paix/i.test((o.titulo || '') + ' ' + (o.referencia || '')) && !/breve/i.test((o.titulo || '') + ' ' + (o.referencia || '')); });
+        if (evArr.length > 1 && passionIdx > 0) evMainIdx = passionIdx;
+        else if (evArr.length > 1 && /ramos/i.test(apiJson.liturgia || '')) {
+          // Alguns anos rotulam só "mais longo"/"mais breve": a forma longa é a Paixão.
+          evMainIdx = evArr.reduce(function (best, o, i) { return ((o && o.texto) || '').length > ((evArr[best] && evArr[best].texto) || '').length ? i : best; }, 0);
+        }
+        const evObj = evArr[evMainIdx] || {};
         const p1Obj = (apiJson.leituras && apiJson.leituras.primeiraLeitura && apiJson.leituras.primeiraLeitura[0]) || null;
         const p2Obj = (apiJson.leituras && apiJson.leituras.segundaLeitura && apiJson.leituras.segundaLeitura[0]) || null;
         const slObj = (apiJson.leituras && apiJson.leituras.salmo && apiJson.leituras.salmo[0]) || null;
@@ -2697,8 +2711,19 @@
         [['primeiraLeitura','Primeira Leitura'],['salmo','Salmo Responsorial'],['segundaLeitura','Segunda Leitura'],['evangelho','Evangelho'],['extras','Leitura']].forEach(function(pair){
           const arr = Array.isArray(L[pair[0]]) ? L[pair[0]] : [];
           arr.forEach(function(obj, idx){
-            if (pair[0] !== 'extras' && idx === 0) return;
-            const it = readingItem(pair[1] + (arr.length > 1 && pair[0] !== 'extras' ? ' · ' + (idx + 1) + 'ª opção' : ''), obj);
+            if (pair[0] === 'evangelho' && idx === evMainIdx) return;
+            if (pair[0] !== 'extras' && pair[0] !== 'evangelho' && idx === 0) return;
+            let label = pair[1];
+            const tag = ((obj && obj.titulo) || '') + ' ' + ((obj && obj.referencia) || '');
+            if (pair[0] === 'evangelho') {
+              if (/entrada/i.test(tag)) label = 'Evangelho da Entrada em Jerusalém';
+              else if ((/paix/i.test(tag) || /ramos/i.test(apiJson.liturgia || '')) && /breve/i.test(tag)) label = 'Paixão do Senhor (forma breve)';
+              else if (/paix/i.test(tag) || /longo/i.test(tag)) label = 'Paixão do Senhor';
+              else label = 'Evangelho (forma alternativa)';
+            } else if (pair[0] === 'salmo') label = 'Salmo Responsorial · ' + (idx + 1) + 'º salmo';
+            else if (pair[0] === 'extras') label = /exulte|proclama/i.test(tag) ? 'Proclamação da Páscoa (Exulte)' : 'Leitura da Vigília';
+            else if (arr.length > 1) label = pair[1] + ' · forma alternativa';
+            const it = readingItem(label, obj);
             if (it) { if (pair[0] === 'salmo') it.ref = fixPsalmRef(it.ref); extraReadings.push(it); }
           });
         });
@@ -2719,9 +2744,9 @@
 
         const corRaw = apiJson.cor || 'Verde';
         const corHex = COLOR_MAP[corRaw.toLowerCase()] || '#2B593F';
-        const ref = evObj.referencia || 'Evangelho do Dia';
+        const ref = evObj.referencia || '';
         const liturgiaTitle = apiJson.liturgia || 'Liturgia Diária';
-        const verses = parseGospelVerses(evObj.texto || '');
+        const verses = evObj.texto ? parseGospelVerses(evObj.texto) : [{ id: 'v-sem-evangelho', num: '', text: 'A fonte da liturgia não retornou o Evangelho deste dia. As leituras e salmos abaixo estão completos; confira o Evangelho no folheto da sua paróquia.' }];
         const fullGospelText = verses.map(function (v) { return v.text; }).join(' ');
         const evangelist = detectEvangelist(ref);
         const season = detectSeasonInfo(liturgiaTitle, corRaw);
@@ -3241,7 +3266,8 @@
             return resp.json();
           })
           .then(function (json) {
-            if (!json || !json.leituras || !json.leituras.evangelho || !json.leituras.evangelho.length) {
+            const hasReadings = json && json.leituras && Object.keys(json.leituras).some(function (k) { return Array.isArray(json.leituras[k]) && json.leituras[k].length; });
+            if (!hasReadings) {
               throw new Error('Formato de liturgia incompleto');
             }
             const expectedDate = parts[2] + '/' + parts[1] + '/' + parts[0];
@@ -3447,10 +3473,10 @@
 
         document.getElementById('liturgicalColorDot').style.background = day.liturgicalColor;
         document.getElementById('liturgicalDateLabel').textContent = day.dateLabel;
-        document.getElementById('heroRefLabel').textContent = 'Evangelho do Dia · ' + day.ref;
+        document.getElementById('heroRefLabel').textContent = day.ref ? 'Evangelho do Dia · ' + day.ref : 'Evangelho do Dia';
         document.getElementById('heroTitle').textContent = day.title;
         document.getElementById('heroAcclamation').textContent = day.acclamation;
-        document.getElementById('gospelHeading').textContent = 'Evangelho (' + day.ref + ')';
+        document.getElementById('gospelHeading').textContent = day.ref ? 'Evangelho (' + day.ref + ')' : 'Evangelho do Dia';
         document.getElementById('gospelSubtitle').textContent = day.subtitle;
 
         const container = document.getElementById('gospelVersesContainer');
@@ -3486,6 +3512,8 @@
           ? 'Fonte litúrgica: <a class="source-link" href="' + escapeHtml(safeSourceUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(day.sourceLabel) + '</a>'
           : 'Fonte litúrgica: ' + escapeHtml(day.sourceLabel);
 
+        document.getElementById('acc-primeira').style.display = (day.firstReading && day.firstReading.text) ? '' : 'none';
+        document.getElementById('acc-salmo').style.display = (day.psalm && (day.psalm.text || day.psalm.response)) ? '' : 'none';
         document.getElementById('firstReadingRef').textContent = day.firstReading.ref;
         document.getElementById('firstReadingText').textContent = day.firstReading.text;
         document.getElementById('firstReadingTitle').textContent = day.firstReading.title || '';
@@ -3543,6 +3571,7 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
+      const saintFetchInFlight = {};
       function renderSaintCard() {
         const host = document.getElementById('saintCard');
         if (!host) return;
@@ -3562,6 +3591,8 @@
         let cached = null;
         try { cached = JSON.parse(localStorage.getItem('verbum_saint_cache_v1') || '{}')[iso]; } catch (e) {}
         if (cached && cached.nome) { if (!curated) draw(cached.nome, cached.tipo, '', 'Ora et Labora'); return; }
+        if (saintFetchInFlight[iso]) return;
+        saintFetchInFlight[iso] = true;
         fetchWithTimeoutRetry('https://oraetlabora.com.br/api/calendario/hoje?data=' + iso, {}, 10000, 1)
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (j) {
@@ -3573,7 +3604,8 @@
             } catch (e) {}
             if (!curated) draw(j.celebracao.nome, j.celebracao.tipo, '', 'Ora et Labora');
           })
-          .catch(function () { if (!curated) host.innerHTML = ''; });
+          .catch(function () { if (!curated && state.dayKey === iso) host.innerHTML = ''; })
+          .then(function () { try { if (JSON.parse(localStorage.getItem('verbum_saint_cache_v1') || '{}')[iso]) delete saintFetchInFlight[iso]; } catch (e) {} });
       }
 
       function renderExplicado() {
@@ -4008,9 +4040,14 @@
         const attempts = (typeof retries === 'number' ? retries : 1) + 1;
         const limit = timeoutMs || 12000;
         function attempt(n) {
+          const externalSignal = options && options.signal;
+          if (externalSignal && externalSignal.aborted) return Promise.reject(new Error('aborted'));
           const controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
           const opts = Object.assign({}, options || {});
-          if (controller) opts.signal = controller.signal;
+          if (controller) {
+            opts.signal = controller.signal;
+            if (externalSignal && externalSignal.addEventListener) externalSignal.addEventListener('abort', function () { controller.abort(); }, { once: true });
+          }
           const timer = controller ? setTimeout(function () { controller.abort(); }, limit) : null;
           return fetch(url, opts).then(function (resp) {
             if (timer) clearTimeout(timer);
@@ -4020,6 +4057,7 @@
             return resp;
           }).catch(function (err) {
             if (timer) clearTimeout(timer);
+            if (externalSignal && externalSignal.aborted) throw err;
             if (n < attempts) {
               return new Promise(function (resolve) { setTimeout(resolve, 700 * n); }).then(function () { return attempt(n + 1); });
             }
@@ -4046,9 +4084,11 @@
           btn.classList.toggle('active', btn.getAttribute('data-testament') === filterTest);
         });
 
+        const refBook = q ? parseBibleReference(state.bible.search) : null;
         const matches = CATHOLIC_BIBLE_BOOKS.filter(function (b) {
           if (filterTest !== 'all' && b.test !== filterTest) return false;
           if (!q) return true;
+          if (refBook && refBook.book) return b === refBook.book;
           const hay = normalizeText(b.name + ' ' + b.abbr + ' ' + (b.aliases || '') + ' ' + b.group);
           return hay.indexOf(q) >= 0;
         });
@@ -4104,8 +4144,19 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
+      function clearBibleSearch() {
+        bibleSearchToken += 1;
+        if (bibleSearchAbort) { try { bibleSearchAbort.abort(); } catch (e) {} bibleSearchAbort = null; }
+        state.bible.search = '';
+        const input = document.getElementById('bibleSearchInput');
+        if (input) input.value = '';
+        const host = document.getElementById('bibleSearchResults');
+        if (host) host.innerHTML = '';
+        renderBibleLibrary();
+      }
       function closeBibleReader() {
         state.bible.activeBook = null;
+        clearBibleSearch();
         document.getElementById('bibleReaderView').style.display = 'none';
         document.getElementById('bibleLibraryView').style.display = 'block';
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -4236,16 +4287,20 @@
         const m = (raw || '').trim().match(/^(.+?)\s+(\d+)(?:\s*[,.:]\s*(\d+))?$/);
         if (!m) return null;
         const book = findBookByQuery(m[1]);
-        if (!book) return null;
-        const cap = Math.min(Math.max(1, Number(m[2])), book.caps);
-        return { book: book, chapter: cap, verse: m[3] ? Number(m[3]) : null };
+        if (!book) return { invalid: true, reason: 'Livro não reconhecido nesta referência. Confira a abreviatura, por exemplo “Jo 1,1”.' };
+        const cap = Number(m[2]);
+        const verse = m[3] ? Number(m[3]) : null;
+        if (cap < 1 || cap > book.caps) return { invalid: true, reason: book.name + ' tem ' + book.caps + (book.caps === 1 ? ' capítulo' : ' capítulos') + '. Confira a referência.' };
+        if (verse !== null && (verse < 1 || verse > 200)) return { invalid: true, reason: 'Versículo fora do intervalo esperado. Confira a referência.' };
+        return { book: book, chapter: cap, verse: verse };
       }
       let bibleSearchToken = 0;
-      function loadBookJson(book) {
+      let bibleSearchAbort = null;
+      function loadBookJson(book, signal) {
         const key = book.test + '_' + book.file;
         if (state.bible.bookDataCache[key]) return Promise.resolve(state.bible.bookDataCache[key]);
         const folder = book.test === 'AT' ? 'antigotestamento' : 'novotestamento';
-        return fetchWithTimeoutRetry(BIBLE_CDN_BASE + folder + '/' + book.file + '.json', {}, 15000, 1)
+        return fetchWithTimeoutRetry(BIBLE_CDN_BASE + folder + '/' + book.file + '.json', signal ? { signal: signal } : {}, 15000, 1)
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
           .then(function (j) { state.bible.bookDataCache[key] = j; return j; });
       }
@@ -4255,9 +4310,17 @@
         const raw = (input.value || '').trim();
         if (!raw) { host.innerHTML = ''; return; }
         const ref = parseBibleReference(raw);
+        if (ref && ref.invalid) { host.innerHTML = '<p class="subtle-text">' + escapeHtml(ref.reason) + '</p>'; return; }
         if (ref) { host.innerHTML = ''; openBibleBook(ref.book, ref.chapter, ref.verse); return; }
+        const bookOnly = findBookByQuery(raw);
+        if (bookOnly && [bookOnly.abbr, bookOnly.name].some(function (n) { return normalizeText(n) === normalizeText(raw); })) {
+          host.innerHTML = ''; openBibleBook(bookOnly, 1); return;
+        }
         if (raw.length < 3) { host.innerHTML = '<p class="subtle-text">Digite ao menos 3 letras para buscar no texto.</p>'; return; }
         const token = ++bibleSearchToken;
+        if (bibleSearchAbort) { try { bibleSearchAbort.abort(); } catch (e) {} }
+        bibleSearchAbort = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const searchSignal = bibleSearchAbort ? bibleSearchAbort.signal : null;
         const q = normalizeText(raw);
         let found = 0;
         host.innerHTML = '<p class="subtle-text" id="bibleSearchStatus">Buscando “' + escapeHtml(raw) + '” nos 73 livros…</p><div id="bibleSearchList"></div>';
@@ -4272,7 +4335,7 @@
           }
           const batch = CATHOLIC_BIBLE_BOOKS.slice(idx, idx + 4);
           idx += batch.length;
-          Promise.all(batch.map(function (b) { return loadBookJson(b).then(function (j) { return { b: b, j: j }; }).catch(function () { return null; }); }))
+          Promise.all(batch.map(function (b) { return loadBookJson(b, searchSignal).then(function (j) { return { b: b, j: j }; }).catch(function () { return null; }); }))
             .then(function (results) {
               if (token !== bibleSearchToken) return;
               results.forEach(function (res) {
@@ -4461,7 +4524,7 @@
         paiNosso: 'Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu.\nO pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.',
         aveMaria: 'Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus.\nSanta Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.',
         gloria: 'Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
-        fatima: 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem da vossa misericórdia.',
+        fatima: 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem da vossa misericórdia. Amém.',
         credo: 'Creio em Deus Pai todo-poderoso, Criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus; está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos.\nCreio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém.',
         salveRainha: 'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas.\nEia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre.\nÓ clemente, ó piedosa, ó doce Virgem Maria!\nRogai por nós, santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.'
       };
@@ -4503,7 +4566,7 @@
         { title: 'Glória ao Pai', text: PRAYER_TEXTS.gloria },
         { title: 'Credo', text: PRAYER_TEXTS.credo },
         { title: 'Salve Rainha', text: PRAYER_TEXTS.salveRainha },
-        { title: 'Ato de Contrição', text: 'Meu Deus, eu me arrependo de todo o coração de Vos ter ofendido, porque sois infinitamente bom e o pecado Vos desagrada. Proponho firmemente, com o auxílio da vossa graça, não mais pecar e fugir das ocasiões de pecado. Senhor, tende misericórdia de mim. Amém.' },
+        { title: 'Ato de Contrição (forma adaptada)', note: 'Forma adaptada de uma oração tradicional de contrição, como se reza em muitas comunidades.', text: 'Meu Deus, eu me arrependo de todo o coração de Vos ter ofendido, porque sois infinitamente bom e o pecado Vos desagrada. Proponho firmemente, com o auxílio da vossa graça, não mais pecar e fugir das ocasiões de pecado. Senhor, tende misericórdia de mim. Amém.' },
         { title: 'Anjo da Guarda', text: 'Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, guarda, governa e ilumina. Amém.' },
         { title: 'Antes das refeições', text: 'Abençoai, Senhor, estes alimentos que vamos receber da vossa generosidade, e abençoai também as mãos que os prepararam. Por Cristo, nosso Senhor. Amém.' },
         { title: 'Depois das refeições', text: 'Nós Vos damos graças, Deus todo-poderoso, por todos os vossos benefícios, Vós que viveis e reinais pelos séculos dos séculos. Amém.' },
@@ -4519,10 +4582,10 @@
 
       const HOURS = {
         laudes: { name: 'Laudes — oração da manhã', intro: 'Deus, vinde em meu auxílio. Senhor, socorrei-me e salvai-me. Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
-          psalms: [ { ref: 'Sl 63', chapter: 63, note: '“Ó Deus, tu és o meu Deus, eu te procuro” — sede de Deus ao amanhecer.' }, { ref: 'Sl 149', chapter: 149, note: 'Louvor novo na assembleia dos fiéis.' }, { ref: 'Sl 150', chapter: 150, note: 'Tudo o que respira louve o Senhor.' } ],
+          psalms: [ { ref: 'Sl 62 (63)', chapter: 62, note: '“Ó Deus, tu és o meu Deus, eu te procuro” — sede de Deus ao amanhecer.' }, { ref: 'Sl 149', chapter: 149, note: 'Louvor novo na assembleia dos fiéis.' }, { ref: 'Sl 150', chapter: 150, note: 'Tudo o que respira louve o Senhor.' } ],
           canticle: 'Cântico de Zacarias (Benedictus) — Lc 1,68-79, na Bíblia do app.', closing: 'Senhor, ao começar este dia, guarda os meus passos, ilumina as minhas decisões e faze de mim instrumento da tua paz. Por Cristo, nosso Senhor. Amém.' },
         vesperas: { name: 'Vésperas — oração da tarde', intro: 'Deus, vinde em meu auxílio. Senhor, socorrei-me e salvai-me. Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
-          psalms: [ { ref: 'Sl 141', chapter: 141, note: '“Suba a minha oração como incenso” — oferta da tarde.' }, { ref: 'Sl 142', chapter: 142, note: 'Clamor de quem se sente só e confia.' }, { ref: 'Sl 117', chapter: 117, note: 'Louvor breve de todos os povos.' } ],
+          psalms: [ { ref: 'Sl 140 (141)', chapter: 140, note: '“Suba a minha oração como incenso” — oferta da tarde.' }, { ref: 'Sl 141 (142)', chapter: 141, note: 'Clamor de quem se sente só e confia.' }, { ref: 'Sl 116 (117)', chapter: 116, note: 'Louvor breve de todos os povos.' } ],
           canticle: 'Cântico de Maria (Magnificat) — Lc 1,46-55, na Bíblia do app.', closing: 'Senhor, ao cair da tarde, recebe o trabalho e as lutas deste dia. Perdoa as minhas faltas, guarda a minha família e concede-nos uma noite em paz. Por Cristo, nosso Senhor. Amém.' }
       };
 
@@ -4652,7 +4715,7 @@
         if (!host || host.dataset.done) return;
         host.dataset.done = '1';
         host.innerHTML = ESSENTIAL_PRAYERS.map(function (p) {
-          return '<details class="prayer-item"><summary>' + escapeHtml(p.title) + '</summary><p>' + escapeHtml(p.text) + '</p></details>';
+          return '<details class="prayer-item"><summary>' + escapeHtml(p.title) + '</summary>' + (p.note ? '<p class="subtle-text" style="font-size:.82rem">' + escapeHtml(p.note) + '</p>' : '') + '<p>' + escapeHtml(p.text) + '</p></details>';
         }).join('');
       }
 
@@ -4667,6 +4730,8 @@
         const total = EXAME_GROUPS.reduce(function (n, g) { return n + g.questions.length; }, 0);
         const marked = Object.keys(marks).filter(function (k) { return marks[k]; }).length;
         host.innerHTML =
+          '<article class="card exame-group"><div class="micro-label">Antes de começar</div><h3 class="font-display" style="font-size:1.45rem;margin:4px 0 8px;color:var(--ink)">Pecado mortal e venial</h3>' +
+          '<p class="subtle-text" style="line-height:1.75">O pecado mortal é uma falta grave cometida com plena consciência e consentimento deliberado; ele rompe a amizade com Deus e deve ser confessado ao sacerdote. O pecado venial é uma falta mais leve, ou cometida sem plena consciência ou consentimento; ele enfraquece a caridade, mas não rompe essa amizade. Na dúvida sobre a gravidade, não se angustie nem se condene sozinho: leve a dúvida ao sacerdote na confissão. E se você sofre de escrúpulos — medo constante de ter pecado —, confie na orientação de um confessor fixo e não repita confissões já feitas.</p></article>' +
           EXAME_GROUPS.map(function (g, gi) {
             return '<article class="card exame-group"><div class="micro-label">Exame</div><h3 class="font-display" style="font-size:1.45rem;margin:4px 0 6px;color:var(--ink)">' + escapeHtml(g.title) + '</h3>' +
               g.questions.map(function (q, qi) {
@@ -4703,7 +4768,7 @@
           '<div class="prayer-subnav" role="group" aria-label="Escolher hora">' +
             '<button type="button" class="prayer-chip' + (hoursMode === 'laudes' ? ' active' : '') + '" data-hours="laudes">Laudes · manhã</button>' +
             '<button type="button" class="prayer-chip' + (hoursMode === 'vesperas' ? ' active' : '') + '" data-hours="vesperas">Vésperas · tarde</button></div>' +
-          '<p class="subtle-text">Estrutura guiada de ' + escapeHtml(h.name) + '. Os salmos abrem na Bíblia do próprio app; os textos oficiais completos de cada dia (hino, antífonas e preces próprias) ainda não estão integrados — confira no livro da Liturgia das Horas da sua comunidade.</p>' +
+          '<p class="subtle-text">Estrutura guiada de ' + escapeHtml(h.name) + '. Os salmos abrem na Bíblia do próprio app, que usa a numeração da Vulgata — por isso o número entre parênteses é o da Liturgia das Horas (ex.: Sl 140 (141)); os textos oficiais completos de cada dia (hino, antífonas e preces próprias) ainda não estão integrados — confira no livro da Liturgia das Horas da sua comunidade.</p>' +
           '<div class="hours-steps">' +
             '<article class="card hours-step"><div class="micro-label">1 · Abertura</div><h3>Invocação</h3><p class="rosary-text">' + escapeHtml(h.intro) + '</p></article>' +
             '<article class="card hours-step"><div class="micro-label">2 · Salmodia</div><h3>Salmos</h3><p class="subtle-text">Reze os salmos com calma, alternando os versículos se estiver em grupo.</p><div class="psalm-links">' +
@@ -4840,6 +4905,12 @@
       }
 
       function loadAuthSession() {
+        if (!ACCOUNT_BACKEND_ENABLED) {
+          // Conta desativada: expurga qualquer token antigo guardado no aparelho.
+          try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch (e) {}
+          state.auth.token = null; state.auth.user = null;
+          return;
+        }
         try {
           const raw = localStorage.getItem(AUTH_STORAGE_KEY);
           if (!raw) return;
@@ -4913,16 +4984,19 @@
         if (kind === 'privacy') {
           title.textContent = 'Política de Privacidade (LGPD)';
           body.innerHTML =
-            '<p><strong>1. Dados no seu aparelho:</strong> Seus grifos bíblicos, anotações da Lectio Divina, propósitos, progresso da Novena e preferências de leitura ficam salvos localmente no seu dispositivo. A conta e a sincronização estão temporariamente indisponíveis nesta versão.</p>' +
-            '<p><strong>2. Finalidade:</strong> Guardar sua jornada de oração neste aparelho para você continuar de onde parou. Não vendemos nem compartilhamos dados com redes de anúncios. Para carregar liturgia, Bíblia e arte do dia, o app consulta serviços externos (API de liturgia, acervo bíblico e Wikimedia Commons).</p>' +
-            '<p><strong>3. Segurança:</strong> Como não há conta ativa nesta versão, nenhuma senha é coletada. Apagar os dados do site no navegador remove também suas anotações locais.</p>' +
-            '<p><strong>4. Seus direitos (LGPD):</strong> Você pode apagar seus dados locais a qualquer momento limpando os dados do site no navegador.</p>';
+            '<p><strong>1. Sem conta nesta versão:</strong> O VERBUM não tem conta, login nem sincronização ativos. Nenhuma senha é coletada e nada do que você escreve é enviado para um servidor do VERBUM.</p>' +
+            '<p><strong>2. Dados só no seu aparelho:</strong> Grifos, anotações da Lectio Divina, propósitos, marcações do exame de consciência, progresso do Terço e da Novena e preferências ficam guardados apenas no armazenamento local do seu navegador/aparelho.</p>' +
+            '<p><strong>3. Serviços externos consultados:</strong> Para carregar o conteúdo, o app consulta a API de liturgia diária (textos da CNBB via serviço público), o acervo bíblico Dancrf/biblia-db via jsDelivr, a API Ora et Labora (celebração do dia), o Wikimedia Commons (arte do dia), Google Fonts e unpkg (ícones). Esses serviços podem registrar dados técnicos da conexão, como endereço IP, conforme as políticas deles. A hospedagem é da Vercel.</p>' +
+            '<p><strong>4. Apagar seus dados:</strong> Use o botão “Apagar meus dados neste aparelho”, no rodapé do app, ou limpe os dados do site no navegador.</p>' +
+            '<p><strong>5. Controlador e contato (LGPD):</strong> [PREENCHER: nome do responsável pelo VERBUM e e-mail de contato para assuntos de privacidade.]</p>';
         } else {
           title.textContent = 'Termos de Uso';
           body.innerHTML =
-            '<p><strong>1. Natureza do aplicativo:</strong> O VERBUM é um aplicativo devocional católico voltado à leitura da Liturgia Diária, Bíblia Católica (73 livros) e prática da Lectio Divina.</p>' +
-            '<p><strong>2. Fontes litúrgicas e bíblicas:</strong> As leituras diárias seguem a Liturgia Diária da CNBB, acessadas por API pública; o texto bíblico é a tradução do Pe. Manuel de Matos Soares, acessada pelo acervo Dancrf/biblia-db. Créditos completos estão no rodapé do aplicativo.</p>' +
-            '<p><strong>3. Uso responsável:</strong> O VERBUM é um auxílio devocional; confira as leituras no folheto da sua paróquia. Suas anotações ficam neste aparelho — faça cópia do que for importante para você.</p>';
+            '<p><strong>1. Natureza do aplicativo:</strong> O VERBUM é um aplicativo devocional católico gratuito: Evangelho e liturgia do dia, Lectio Divina guiada, Bíblia Católica (73 livros), Terço guiado, orações, exame de consciência, Novena e Liturgia das Horas em estrutura guiada.</p>' +
+            '<p><strong>2. Sem conta:</strong> Nesta versão não há conta, login nem sincronização. Suas anotações e progressos ficam só neste aparelho; faça cópia do que for importante para você.</p>' +
+            '<p><strong>3. Fontes:</strong> Leituras conforme a Liturgia Diária da CNBB, acessadas por API pública; texto bíblico na tradução do Pe. Manuel de Matos Soares via acervo Dancrf/biblia-db; celebração do dia via API Ora et Labora; arte via Wikimedia Commons. Créditos completos no rodapé. Confira as leituras no folheto da sua paróquia.</p>' +
+            '<p><strong>4. Limites:</strong> O VERBUM é um auxílio devocional e não substitui a Missa, a confissão sacramental, a direção espiritual nem o acompanhamento médico ou psicológico. Exegese e homilia de apoio são geradas automaticamente quando não há texto curado, como indicado no app.</p>' +
+            '<p><strong>5. Responsável e contato:</strong> [PREENCHER: nome do responsável pelo VERBUM e e-mail de contato.]</p>';
         }
         modal.classList.add('open');
         const closeBtn = document.getElementById('btnCloseLegalModal'); if (closeBtn) closeBtn.focus();
@@ -4966,6 +5040,19 @@
         accModal.addEventListener('click', function (e) { if (e.target === accModal) accModal.classList.remove('open'); });
         legModal.addEventListener('click', function (e) { if (e.target === legModal) legModal.classList.remove('open'); });
 
+        const eraseBtn = document.getElementById('btnEraseMyData');
+        if (eraseBtn) eraseBtn.addEventListener('click', function () {
+          if (!window.confirm('Apagar grifos, anotações, exame, progresso do Terço e da Novena e os caches guardados neste aparelho? Isso não pode ser desfeito.')) return;
+          [STORAGE_KEY, CACHE_KEY, ART_CACHE_KEY, NOVENA_STORAGE_KEY, ROSARY_KEY, EXAME_KEY, AUTH_STORAGE_KEY, 'verbum_saint_cache_v1'].forEach(function (k) {
+            try { localStorage.removeItem(k); } catch (e) {}
+          });
+          state.highlightedVerses = {}; state.commitments = {}; state.notes = {};
+          state.memoryCache = {}; state.artCache = {}; state.auth.token = null; state.auth.user = null;
+          rosaryState = null;
+          if (window.caches && caches.keys) caches.keys().then(function (keys) { keys.forEach(function (k) { caches.delete(k); }); }).catch(function () {});
+          renderAll(); renderBibleLibrary();
+          showToast('Seus dados neste aparelho foram apagados.');
+        });
         document.querySelectorAll('.open-privacy-btn').forEach(function (b) {
           b.addEventListener('click', function () { openLegalModal('privacy'); });
         });
@@ -5186,6 +5273,10 @@
           const btnTextSearch = document.getElementById('btnBibleTextSearch');
           if (btnTextSearch) btnTextSearch.addEventListener('click', runBibleTextSearch);
           bibleSearch.addEventListener('input', function () {
+            bibleSearchToken += 1;
+            if (bibleSearchAbort) { try { bibleSearchAbort.abort(); } catch (e) {} bibleSearchAbort = null; }
+            const results = document.getElementById('bibleSearchResults');
+            if (results) results.innerHTML = '';
             state.bible.search = bibleSearch.value;
             renderBibleLibrary();
           });
@@ -5193,11 +5284,7 @@
 
         const btnClearSearch = document.getElementById('btnClearBibleSearch');
         if (btnClearSearch) {
-          btnClearSearch.addEventListener('click', function () {
-            state.bible.search = '';
-            if (bibleSearch) bibleSearch.value = '';
-            renderBibleLibrary();
-          });
+          btnClearSearch.addEventListener('click', clearBibleSearch);
         }
 
         document.querySelectorAll('.testament-tab-btn[data-testament]').forEach(function (btn) {
