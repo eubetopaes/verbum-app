@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>VERBUM — Lectio Divina &amp; Liturgia Católica (Ano Inteiro)</title>
-  <meta name="description" content="Evangelho do dia, liturgia diária, Lectio Divina guiada, homilia explicada, Novena de Natal e Bíblia Católica completa com os 73 livros." />
+  <meta name="description" content="Evangelho do dia, liturgia diária, Lectio Divina guiada, homilia explicada, Novena de Natal, Terço guiado, orações e Bíblia Católica completa com os 73 livros." />
   <link rel="canonical" href="https://verbum-app-frontend.vercel.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="VERBUM" />
   <meta property="og:title" content="VERBUM — Lectio Divina &amp; Evangelho do Dia" />
-  <meta property="og:description" content="Reze o Evangelho do dia com a Lectio Divina guiada, acompanhe a liturgia e a Novena de Natal e leia a Bíblia Católica completa." />
+  <meta property="og:description" content="Reze o Evangelho do dia com a Lectio Divina guiada, acompanhe a liturgia, reze o Terço guiado e a Novena de Natal e leia a Bíblia Católica completa." />
   <meta property="og:url" content="https://verbum-app-frontend.vercel.app/" />
   <meta property="og:image" content="https://verbum-app-frontend.vercel.app/icons/icon-512.png" />
   <meta name="twitter:card" content="summary" />
@@ -1596,6 +1596,54 @@
     .credits-footer { margin-top: 28px; padding: 20px 22px; border-top: 1px solid var(--border-hairline); color: var(--ink-muted); font-size: 0.78rem; line-height: 1.65; }
     .credits-footer strong { color: var(--ink-secondary); }
     .credits-footer p { margin: 0 0 8px; }
+
+    /* ===== Onda 3: Terço, orações, exame e Liturgia das Horas ===== */
+    .bottom-nav { grid-template-columns: repeat(7, 1fr); padding-left: 2px; padding-right: 2px; }
+    .bottom-tab { font-size: 0.58rem; padding: 6px 0; }
+    .bottom-tab svg { width: 19px !important; height: 19px !important; }
+    .quick-shortcuts { grid-template-columns: repeat(3, 1fr); }
+    @media (max-width: 520px) { .quick-shortcuts { grid-template-columns: repeat(2, 1fr); } }
+    .prayer-subnav { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 18px; }
+    .prayer-chip { min-height:44px; padding:9px 14px; border-radius:999px; border:1px solid var(--border-hairline); background:var(--bg-surface); color:var(--ink-secondary); font-family:'Inter',sans-serif; font-size:.8rem; font-weight:600; cursor:pointer; }
+    .prayer-chip:hover,.prayer-chip.active { border-color:var(--gold); color:var(--ink); background:var(--gold-wash); }
+    .rosary-hero { padding:24px; border-radius:var(--radius-lg); border:1px solid var(--border-gold); background:linear-gradient(150deg,var(--navy) 0%,var(--navy-mid) 100%); color:#F6F1E7; box-shadow:var(--shadow-float); position:relative; overflow:hidden; }
+    .rosary-hero::after { content:""; position:absolute; right:-60px; top:-60px; width:180px; height:180px; border-radius:50%; border:1px solid rgba(200,170,110,.35); box-shadow:0 0 0 20px rgba(200,170,110,.06),0 0 0 44px rgba(200,170,110,.04); pointer-events:none; }
+    .rosary-hero h2 { font-family:'Cormorant Garamond',Georgia,serif; font-size:clamp(1.8rem,5vw,2.4rem); font-weight:600; line-height:1.08; margin:6px 0 8px; position:relative; z-index:1; }
+    .rosary-hero p { color:rgba(246,241,231,.84); line-height:1.65; margin:0; max-width:56ch; position:relative; z-index:1; }
+    .rosary-sets { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:16px 0; }
+    @media (max-width:620px){ .rosary-sets{grid-template-columns:repeat(2,1fr);} }
+    .rosary-set-btn { min-height:52px; padding:10px; border-radius:var(--radius-md); border:1px solid var(--border-hairline); background:var(--bg-surface); color:var(--ink-secondary); font-family:'Inter',sans-serif; cursor:pointer; text-align:left; }
+    .rosary-set-btn strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.08rem;color:var(--ink)}
+    .rosary-set-btn small{font-size:.7rem;color:var(--ink-muted)}
+    .rosary-set-btn.active{border-color:var(--gold);background:var(--gold-wash);box-shadow:var(--shadow-card)}
+    .rosary-card{padding:24px;margin-top:16px}
+    .rosary-step-label{color:var(--gold-deep);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .rosary-step-title{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(1.65rem,5vw,2.2rem);font-weight:600;line-height:1.12;margin:6px 0 8px;color:var(--ink)}
+    .rosary-ref{font-size:.8rem;color:var(--ink-muted);margin-bottom:12px}
+    .rosary-text{font-family:'Lora',Georgia,serif;font-size:var(--reading-size);line-height:var(--reading-lh);color:var(--ink-secondary);white-space:pre-line}
+    .rosary-beads{display:flex;gap:7px;flex-wrap:wrap;margin:18px 0 6px}
+    .rosary-bead{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--gold);background:transparent}
+    .rosary-bead.done{background:var(--gold)}
+    .rosary-bead.current{box-shadow:0 0 0 4px var(--gold-wash);transform:scale(1.15)}
+    .rosary-progress{height:7px;border-radius:99px;background:var(--bg-beige);overflow:hidden;margin:16px 0 8px}
+    .rosary-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-light));transition:width .35s var(--ease-out-expo)}
+    .rosary-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .rosary-controls .btn-primary,.rosary-controls .btn-outline{min-height:48px}
+    .rosary-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:.82rem;color:var(--ink-secondary)}
+    .rosary-options label{display:flex;gap:7px;align-items:center;min-height:44px;cursor:pointer}
+    .prayer-section{margin-top:34px;scroll-margin-top:18px}
+    .prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    @media (max-width:620px){.prayer-grid{grid-template-columns:1fr}}
+    .prayer-item{border:1px solid var(--border-hairline);border-radius:var(--radius-md);background:var(--bg-surface);box-shadow:var(--shadow-card);padding:4px 18px}
+    .prayer-item summary{min-height:52px;display:flex;align-items:center;cursor:pointer;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--ink)}
+    .prayer-item p{font-family:'Lora',Georgia,serif;line-height:1.85;color:var(--ink-secondary);white-space:pre-line}
+    .exame-group{padding:20px 22px;margin-bottom:14px}
+    .exame-q{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border-hairline);line-height:1.6;color:var(--ink-secondary);cursor:pointer}
+    .exame-q input{width:20px;height:20px;margin-top:2px;accent-color:var(--gold);flex:0 0 auto}
+    .hours-steps{display:grid;gap:12px}
+    .hours-step{padding:18px 20px}
+    .hours-step h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;margin:2px 0 6px;color:var(--ink)}
+    .psalm-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   </style>
 </head>
 <body class="font-md">
@@ -1661,6 +1709,10 @@
             <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
             <span>Novena de Natal</span>
             <span class="nav-badge" id="sidebarNovenaBadge">9</span>
+          </button>
+          <button class="side-nav-btn" data-tab="terco" type="button">
+            <i data-lucide="circle-dot" style="width: 18px; height: 18px;"></i>
+            <span>Terço e Oração</span>
           </button>
           <button class="side-nav-btn" data-tab="biblia" type="button">
             <i data-lucide="library" style="width: 18px; height: 18px;"></i>
@@ -1795,6 +1847,14 @@
               <button class="shortcut-btn" data-tab="lectio" type="button">
                 <i data-lucide="feather" style="width: 19px; height: 19px;"></i>
                 <strong>Lectio Divina</strong><small>Reze o Evangelho em quatro degraus</small>
+              </button>
+              <button class="shortcut-btn" data-tab="terco" type="button">
+                <i data-lucide="circle-dot" style="width: 19px; height: 19px;"></i>
+                <strong>Terço Guiado</strong><small id="shortcutRosaryLabel">Mistérios do dia, conta a conta</small>
+              </button>
+              <button class="shortcut-btn" data-tab="terco" data-anchor="oracoes-essenciais" type="button">
+                <i data-lucide="hand-heart" style="width: 19px; height: 19px;"></i>
+                <strong>Orações</strong><small>Essenciais, exame e horas</small>
               </button>
               <button class="shortcut-btn" data-tab="novena" type="button">
                 <i data-lucide="sparkles" style="width: 19px; height: 19px;"></i>
@@ -2010,6 +2070,40 @@
             <p class="subtle-text" style="font-size: 0.78rem; margin-top: 4px;">Temas e ordem das antífonas conforme o roteiro preparado a partir da CNBB (<a class="source-link" href="https://www.cnbb.org.br/antifonas-do-o/" target="_blank" rel="noopener noreferrer">Antífonas do Ó</a> e <a class="source-link" href="https://www.cnbb.org.br/novena-de-natal-6/" target="_blank" rel="noopener noreferrer">Novena de Natal</a>). As leituras breves, intenções e orações de cada noite foram escritas para o Verbum.</p>
           </section>
 
+
+          <!-- TAB: TERÇO E ORAÇÃO -->
+          <section class="tab-panel" id="panel-terco" aria-label="Terço e Oração">
+            <div style="margin-bottom: 6px;">
+              <div class="micro-label">Com Maria, contemplando Cristo</div>
+              <h1 class="section-heading">Terço e Oração</h1>
+              <p class="subtle-text">Reze o terço guiado conta a conta, encontre as orações essenciais, faça o exame de consciência e reze Laudes e Vésperas.</p>
+            </div>
+            <nav class="prayer-subnav" aria-label="Seções de oração">
+              <button class="prayer-chip active" type="button" data-prayer-anchor="terco-guiado">Terço guiado</button>
+              <button class="prayer-chip" type="button" data-prayer-anchor="oracoes-essenciais">Orações essenciais</button>
+              <button class="prayer-chip" type="button" data-prayer-anchor="exame-consciencia">Exame de consciência</button>
+              <button class="prayer-chip" type="button" data-prayer-anchor="liturgia-horas">Liturgia das Horas</button>
+            </nav>
+            <div id="terco-guiado"></div>
+            <div id="rosaryApp"></div>
+            <section class="prayer-section" id="oracoes-essenciais" aria-label="Orações essenciais">
+              <div class="micro-label">Para guardar no coração</div>
+              <h2 class="section-heading" style="font-size:2rem">Orações essenciais</h2>
+              <div class="prayer-grid" id="essentialPrayers"></div>
+            </section>
+            <section class="prayer-section" id="exame-consciencia" aria-label="Exame de consciência">
+              <div class="micro-label">Preparação para a confissão</div>
+              <h2 class="section-heading" style="font-size:2rem">Exame de consciência</h2>
+              <p class="subtle-text">Reze em silêncio e marque apenas para você o que reconhecer. As marcações ficam somente neste aparelho e podem ser apagadas a qualquer momento.</p>
+              <div id="exameApp"></div>
+            </section>
+            <section class="prayer-section" id="liturgia-horas" aria-label="Liturgia das Horas">
+              <div class="micro-label">Laudes e Vésperas</div>
+              <h2 class="section-heading" style="font-size:2rem">Liturgia das Horas</h2>
+              <div id="hoursApp"></div>
+            </section>
+          </section>
+
           <!-- TAB 5: BÍBLIA CATÓLICA COMPLETA (73 LIVROS) -->
           <section class="tab-panel" id="panel-biblia" aria-label="Bíblia Católica Completa">
             <div style="margin-bottom: 18px;">
@@ -2087,6 +2181,7 @@
             <p>Texto bíblico: tradução do Pe. Manuel de Matos Soares, acessada pelo acervo <a class="source-link" href="https://github.com/Dancrf/biblia-db" target="_blank" rel="noopener noreferrer">Dancrf/biblia-db</a>.</p>
             <p>Arte do dia: imagens do <a class="source-link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. <span id="artCredit">Autor e licença aparecem na legenda da imagem quando os metadados estão disponíveis.</span></p>
             <p>Celebração/santo do dia: calendário litúrgico via <a class="source-link" href="https://oraetlabora.com.br/desenvolvedores" target="_blank" rel="noopener noreferrer">API Ora et Labora</a>, com ponte para o <a class="source-link" href="https://www.instagram.com/santodeperto.br/" target="_blank" rel="noopener noreferrer">@santodeperto.br</a>.</p>
+            <p>Terço e orações: textos tradicionais da oração católica em português; meditações dos mistérios, perguntas do exame e orações de abertura/conclusão das Horas foram escritas para o VERBUM. Os salmos das Horas abrem na Bíblia do próprio app.</p>
             <p>Novena de Natal e Antífonas do Ó: temas e ordem conforme a CNBB; leituras breves, intenções e orações da noite foram escritas para o VERBUM.</p>
           </footer>
         </div>
@@ -2114,6 +2209,10 @@
       <button class="bottom-tab" data-tab="novena" type="button">
         <i data-lucide="sparkles" style="width: 20px; height: 20px;"></i>
         <span>Novena</span>
+      </button>
+      <button class="bottom-tab" data-tab="terco" type="button">
+        <i data-lucide="circle-dot" style="width: 20px; height: 20px;"></i>
+        <span>Terço</span>
       </button>
       <button class="bottom-tab" data-tab="biblia" type="button">
         <i data-lucide="library" style="width: 20px; height: 20px;"></i>
@@ -4207,6 +4306,7 @@
         renderLectio();
         renderNovena();
         renderTodayNovena();
+        renderPrayer();
         renderSaintCard();
         if (window.lucide) window.lucide.createIcons();
       }
@@ -4353,6 +4453,305 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
+
+      /* ===== Onda 3: Terço guiado, orações, exame e Liturgia das Horas =====
+         Orações tradicionais em português; meditações dos mistérios, perguntas
+         do exame e textos de abertura/conclusão escritos para o VERBUM. */
+      const PRAYER_TEXTS = {
+        paiNosso: 'Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso Reino; seja feita a vossa vontade, assim na terra como no céu.\nO pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.',
+        aveMaria: 'Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres e bendito é o fruto do vosso ventre, Jesus.\nSanta Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.',
+        gloria: 'Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
+        fatima: 'Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem da vossa misericórdia.',
+        credo: 'Creio em Deus Pai todo-poderoso, Criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus; está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos.\nCreio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém.',
+        salveRainha: 'Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas.\nEia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e, depois deste desterro, mostrai-nos Jesus, bendito fruto do vosso ventre.\nÓ clemente, ó piedosa, ó doce Virgem Maria!\nRogai por nós, santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém.'
+      };
+
+      const ROSARY_SETS = {
+        gozosos: { name: 'Mistérios Gozosos', days: 'Segundas e sábados', mysteries: [
+          { title: 'A Anunciação do Anjo a Maria', ref: 'Lc 1,26-38', meditation: 'Maria escuta antes de responder. Diante do inesperado, ela pergunta, confia e diz sim. Peça a graça de escutar a vontade de Deus sem pressa e sem medo.' },
+          { title: 'A Visitação de Maria a Isabel', ref: 'Lc 1,39-56', meditation: 'Quem recebe Cristo se põe a caminho para servir. Maria leva Jesus escondido no ventre e a casa de Isabel se enche de alegria. Pense em quem você pode visitar ou ajudar hoje.' },
+          { title: 'O Nascimento de Jesus em Belém', ref: 'Lc 2,1-20', meditation: 'Deus escolhe a pobreza de uma manjedoura para ficar perto de todos. Contemple o Menino e deixe que a simplicidade dele desarme as suas exigências.' },
+          { title: 'A Apresentação do Menino no Templo', ref: 'Lc 2,22-38', meditation: 'Maria e José oferecem Jesus ao Pai, e Simeão reconhece a luz das nações. Entregue a Deus aquilo que você mais ama, sem reter nada.' },
+          { title: 'O Encontro do Menino Jesus no Templo', ref: 'Lc 2,41-52', meditation: 'Depois de três dias de busca, Jesus é encontrado na casa do Pai. Quando Deus parecer perdido, volte aos lugares onde Ele costuma ser encontrado: a Palavra, a oração e a Igreja.' }
+        ]},
+        luminosos: { name: 'Mistérios Luminosos', days: 'Quintas-feiras', mysteries: [
+          { title: 'O Batismo de Jesus no Jordão', ref: 'Mt 3,13-17', meditation: 'O céu se abre e o Pai chama Jesus de Filho amado. Lembre o seu próprio batismo: antes de qualquer conquista, você já é filho e filha amada.' },
+          { title: 'As Bodas de Caná', ref: 'Jo 2,1-11', meditation: 'Maria percebe a falta e intercede: “Fazei tudo o que Ele vos disser”. Apresente a ela a sua água sem graça e confie que Jesus sabe transformá-la.' },
+          { title: 'O Anúncio do Reino de Deus', ref: 'Mc 1,14-15', meditation: 'Jesus anuncia um Reino que começa com conversão e fé. Pergunte, sem se defender: o que em mim ainda precisa mudar de direção?' },
+          { title: 'A Transfiguração de Jesus', ref: 'Mt 17,1-8', meditation: 'No monte, os discípulos veem a glória que a cruz escondia. Guarde esta luz para os dias escuros: a última palavra de Deus sobre você é vida.' },
+          { title: 'A Instituição da Eucaristia', ref: 'Mt 26,26-28', meditation: 'Na véspera da Paixão, Jesus se faz pão partido por amor. Agradeça por cada missa e peça fome verdadeira deste alimento.' }
+        ]},
+        dolorosos: { name: 'Mistérios Dolorosos', days: 'Terças e sextas-feiras', mysteries: [
+          { title: 'A Agonia de Jesus no Horto', ref: 'Lc 22,39-46', meditation: 'Jesus sua sangue e, mesmo assim, entrega a própria vontade ao Pai. Leve a Ele a sua angústia mais concreta e repita com Ele: seja feita a vossa vontade.' },
+          { title: 'A Flagelação de Jesus', ref: 'Jo 19,1', meditation: 'O corpo inocente de Cristo carrega as marcas da violência humana. Reze por quem sofre violência hoje e peça um coração que nunca se acostume com ela.' },
+          { title: 'A Coroação de Espinhos', ref: 'Mt 27,27-31', meditation: 'Zombam do Rei com uma coroa que fere. Jesus suporta o desprezo sem revidar. Peça liberdade diante da opinião dos outros.' },
+          { title: 'Jesus Carrega a Cruz', ref: 'Lc 23,26-32', meditation: 'No caminho do Calvário, Simão ajuda a carregar a cruz. Reconheça quem ajuda você a carregar a sua, e disponha-se a ajudar alguém.' },
+          { title: 'A Crucificação e Morte de Jesus', ref: 'Lc 23,33-46', meditation: 'Da cruz, Jesus perdoa, promete o paraíso e entrega o espírito. Fique em silêncio diante deste amor e entregue a Ele a sua vida inteira.' }
+        ]},
+        gloriosos: { name: 'Mistérios Gloriosos', days: 'Quartas-feiras e domingos', mysteries: [
+          { title: 'A Ressurreição de Jesus', ref: 'Mt 28,1-10', meditation: 'O túmulo está vazio e o medo dá lugar ao anúncio. Cristo vivo caminha à frente dos discípulos. Onde você precisa recomeçar com esperança?' },
+          { title: 'A Ascensão de Jesus ao Céu', ref: 'At 1,6-11', meditation: 'Jesus sobe ao Pai e confia a missão aos discípulos. O céu não é fuga da terra: é o destino que dá sentido ao trabalho de cada dia.' },
+          { title: 'A Vinda do Espírito Santo', ref: 'At 2,1-13', meditation: 'O Espírito desce sobre Maria e os apóstolos e nasce uma Igreja que fala todas as línguas. Peça o dom de que você mais precisa hoje.' },
+          { title: 'A Assunção de Maria ao Céu', ref: 'Ap 12,1', meditation: 'Aquela que disse sim é levada de corpo e alma à glória. Em Maria, vemos o futuro que Deus prepara para quem permanece fiel.' },
+          { title: 'A Coroação de Maria como Rainha', ref: 'Ap 12,1', meditation: 'Maria é coroada Rainha porque foi a serva mais humilde. Peça a ela que reine sobre os seus afetos e conduza tudo a Jesus.' }
+        ]}
+      };
+
+      const ESSENTIAL_PRAYERS = [
+        { title: 'Pai-Nosso', text: PRAYER_TEXTS.paiNosso },
+        { title: 'Ave-Maria', text: PRAYER_TEXTS.aveMaria },
+        { title: 'Glória ao Pai', text: PRAYER_TEXTS.gloria },
+        { title: 'Credo', text: PRAYER_TEXTS.credo },
+        { title: 'Salve Rainha', text: PRAYER_TEXTS.salveRainha },
+        { title: 'Ato de Contrição', text: 'Meu Deus, eu me arrependo de todo o coração de Vos ter ofendido, porque sois infinitamente bom e o pecado Vos desagrada. Proponho firmemente, com o auxílio da vossa graça, não mais pecar e fugir das ocasiões de pecado. Senhor, tende misericórdia de mim. Amém.' },
+        { title: 'Anjo da Guarda', text: 'Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, guarda, governa e ilumina. Amém.' },
+        { title: 'Antes das refeições', text: 'Abençoai, Senhor, estes alimentos que vamos receber da vossa generosidade, e abençoai também as mãos que os prepararam. Por Cristo, nosso Senhor. Amém.' },
+        { title: 'Depois das refeições', text: 'Nós Vos damos graças, Deus todo-poderoso, por todos os vossos benefícios, Vós que viveis e reinais pelos séculos dos séculos. Amém.' },
+        { title: 'Vinde, Espírito Santo', text: 'Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor. Enviai o vosso Espírito e tudo será criado; e renovareis a face da terra.\nÓ Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos sempre da sua consolação. Por Cristo, nosso Senhor. Amém.' }
+      ];
+
+      const EXAME_GROUPS = [
+        { title: 'Deus em primeiro lugar', questions: ['Coloquei Deus em primeiro lugar, ou o trabalho, o celular e as preocupações ocuparam o lugar dele?', 'Rezei todos os dias, ou só procurei Deus na hora da necessidade?', 'Participei da missa de domingo com atenção e cheguei a tempo?', 'Usei o nome de Deus com reverência, sem juramentos vãos nem blasfêmias?'] },
+        { title: 'Família e próximo', questions: ['Honrei meus pais e cuidei da minha família com paciência?', 'Falei mal de alguém, espalhei boatos ou julguei sem conhecer?', 'Perdoei quem me ofendeu, ou guardo ressentimento?', 'Fui justo no trabalho e nos estudos, sem preguiça nem desonestidade?'] },
+        { title: 'Vida, corpo e pureza', questions: ['Cuidei da minha saúde e da vida dos outros, sem violência nem descuido?', 'Guardei a pureza nos pensamentos, olhares, conversas e no uso da internet?', 'Respeitei o matrimônio — o meu e o dos outros — em palavras e atitudes?', 'Exagerei em comida, bebida ou outros prazeres que me dominam?'] },
+        { title: 'Bens, verdade e coração', questions: ['Peguei, retenho ou danifiquei algo que não é meu? Devolvi o que devia?', 'Menti, exagerei ou omiti a verdade para me proteger ou prejudicar alguém?', 'Alimentei inveja, ciúme ou desejo pelo que é dos outros?', 'Fui generoso com os pobres e com o meu tempo, ou fechei a mão e o coração?'] }
+      ];
+
+      const HOURS = {
+        laudes: { name: 'Laudes — oração da manhã', intro: 'Deus, vinde em meu auxílio. Senhor, socorrei-me e salvai-me. Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
+          psalms: [ { ref: 'Sl 63', chapter: 63, note: '“Ó Deus, tu és o meu Deus, eu te procuro” — sede de Deus ao amanhecer.' }, { ref: 'Sl 149', chapter: 149, note: 'Louvor novo na assembleia dos fiéis.' }, { ref: 'Sl 150', chapter: 150, note: 'Tudo o que respira louve o Senhor.' } ],
+          canticle: 'Cântico de Zacarias (Benedictus) — Lc 1,68-79, na Bíblia do app.', closing: 'Senhor, ao começar este dia, guarda os meus passos, ilumina as minhas decisões e faze de mim instrumento da tua paz. Por Cristo, nosso Senhor. Amém.' },
+        vesperas: { name: 'Vésperas — oração da tarde', intro: 'Deus, vinde em meu auxílio. Senhor, socorrei-me e salvai-me. Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.',
+          psalms: [ { ref: 'Sl 141', chapter: 141, note: '“Suba a minha oração como incenso” — oferta da tarde.' }, { ref: 'Sl 142', chapter: 142, note: 'Clamor de quem se sente só e confia.' }, { ref: 'Sl 117', chapter: 117, note: 'Louvor breve de todos os povos.' } ],
+          canticle: 'Cântico de Maria (Magnificat) — Lc 1,46-55, na Bíblia do app.', closing: 'Senhor, ao cair da tarde, recebe o trabalho e as lutas deste dia. Perdoa as minhas faltas, guarda a minha família e concede-nos uma noite em paz. Por Cristo, nosso Senhor. Amém.' }
+      };
+
+      const ROSARY_KEY = 'verbum_terco_v1';
+      const EXAME_KEY = 'verbum_exame_v1';
+      let rosaryState = null;
+      let hoursMode = (new Date().getHours() >= 15) ? 'vesperas' : 'laudes';
+
+      function rosarySetForWeekday(day) {
+        return ['gloriosos', 'gozosos', 'dolorosos', 'gloriosos', 'luminosos', 'dolorosos', 'gozosos'][day] || 'gozosos';
+      }
+
+      function loadRosaryState() {
+        if (rosaryState) return rosaryState;
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(ROSARY_KEY) || '{}') || {}; } catch (e) {}
+        rosaryState = {
+          set: ROSARY_SETS[saved.set] ? saved.set : rosarySetForWeekday(new Date().getDay()),
+          step: Math.max(0, Number(saved.step) || 0),
+          fatima: saved.fatima !== false,
+          vibrate: saved.vibrate !== false
+        };
+        return rosaryState;
+      }
+
+      function saveRosaryState() {
+        try { localStorage.setItem(ROSARY_KEY, JSON.stringify(rosaryState)); } catch (e) {}
+      }
+
+      function rosarySteps(setKey, includeFatima) {
+        const set = ROSARY_SETS[setKey];
+        const steps = [
+          { label: 'Início', title: 'Sinal da Cruz e Credo', text: 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.\n\n' + PRAYER_TEXTS.credo },
+          { label: 'Início', title: 'Pai-Nosso', text: PRAYER_TEXTS.paiNosso },
+          { label: 'Início · Fé', title: 'Ave-Maria — pela fé', text: PRAYER_TEXTS.aveMaria, bead: 1, beads: 3 },
+          { label: 'Início · Esperança', title: 'Ave-Maria — pela esperança', text: PRAYER_TEXTS.aveMaria, bead: 2, beads: 3 },
+          { label: 'Início · Caridade', title: 'Ave-Maria — pela caridade', text: PRAYER_TEXTS.aveMaria, bead: 3, beads: 3 },
+          { label: 'Início', title: 'Glória ao Pai', text: PRAYER_TEXTS.gloria }
+        ];
+        set.mysteries.forEach(function (m, i) {
+          steps.push({ label: (i + 1) + 'º mistério', title: m.title, ref: m.ref, text: m.meditation, mystery: i });
+          steps.push({ label: (i + 1) + 'º mistério', title: 'Pai-Nosso', text: PRAYER_TEXTS.paiNosso, mystery: i });
+          for (let b = 1; b <= 10; b++) {
+            steps.push({ label: (i + 1) + 'º mistério · ' + b + ' de 10', title: 'Ave-Maria', text: PRAYER_TEXTS.aveMaria, bead: b, beads: 10, mystery: i });
+          }
+          steps.push({ label: (i + 1) + 'º mistério', title: 'Glória ao Pai', text: PRAYER_TEXTS.gloria, mystery: i });
+          if (includeFatima) steps.push({ label: (i + 1) + 'º mistério', title: 'Oração de Fátima', text: PRAYER_TEXTS.fatima, mystery: i });
+        });
+        steps.push({ label: 'Conclusão', title: 'Salve Rainha', text: PRAYER_TEXTS.salveRainha });
+        steps.push({ label: 'Conclusão', title: 'Oração final', text: 'Ó Deus, cujo Filho Unigênito, pela sua vida, morte e ressurreição, nos alcançou o prêmio da salvação eterna: concedei-nos, nós Vos pedimos, que meditando estes mistérios do santíssimo Rosário da Virgem Maria, imitemos o que eles contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém.' });
+        return steps;
+      }
+
+      function renderRosary() {
+        const host = document.getElementById('rosaryApp');
+        if (!host) return;
+        const st = loadRosaryState();
+        const todaySet = rosarySetForWeekday(new Date().getDay());
+        const set = ROSARY_SETS[st.set];
+        const steps = rosarySteps(st.set, st.fatima);
+        if (st.step >= steps.length) st.step = steps.length - 1;
+        const step = steps[st.step];
+        const pct = Math.round((st.step + 1) / steps.length * 100);
+        const shortcut = document.getElementById('shortcutRosaryLabel');
+        if (shortcut) shortcut.textContent = 'Hoje: ' + ROSARY_SETS[todaySet].name.replace('Mistérios ', '').toLowerCase();
+
+        let beads = '';
+        if (step.beads) {
+          beads = '<div class="rosary-beads" aria-label="Conta ' + step.bead + ' de ' + step.beads + '">' +
+            Array.from({ length: step.beads }, function (_, i) {
+              return '<span class="rosary-bead' + (i + 1 < step.bead ? ' done' : (i + 1 === step.bead ? ' current' : '')) + '"></span>';
+            }).join('') + '</div>';
+        }
+
+        host.innerHTML =
+          '<article class="rosary-hero"><div class="micro-label" style="color:#E2C58A">Terço guiado · hoje: ' + escapeHtml(ROSARY_SETS[todaySet].name) + '</div>' +
+          '<h2>' + escapeHtml(set.name) + '</h2><p>Contemple cada mistério com Maria, conta a conta. O progresso fica salvo neste aparelho para você continuar de onde parou.</p></article>' +
+          '<div class="rosary-sets" role="group" aria-label="Escolher mistérios">' +
+          Object.keys(ROSARY_SETS).map(function (key) {
+            return '<button type="button" class="rosary-set-btn' + (key === st.set ? ' active' : '') + '" data-rosary-set="' + key + '" aria-pressed="' + (key === st.set) + '"><strong>' + escapeHtml(ROSARY_SETS[key].name.replace('Mistérios ', '')) + '</strong><small>' + escapeHtml(ROSARY_SETS[key].days) + (key === todaySet ? ' · hoje' : '') + '</small></button>';
+          }).join('') + '</div>' +
+          '<article class="card rosary-card" aria-live="polite">' +
+            '<div class="rosary-step-label">' + escapeHtml(step.label) + ' · passo ' + (st.step + 1) + ' de ' + steps.length + '</div>' +
+            '<h3 class="rosary-step-title">' + escapeHtml(step.title) + '</h3>' +
+            (step.ref ? '<div class="rosary-ref">Para meditar: ' + escapeHtml(step.ref) + '</div>' : '') +
+            '<div class="rosary-text">' + escapeHtml(step.text) + '</div>' + beads +
+            '<div class="rosary-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Progresso do terço"><span style="width:' + pct + '%"></span></div>' +
+            '<div style="font-size:.78rem;color:var(--ink-muted)">' + pct + '% do terço</div>' +
+            '<div class="rosary-controls">' +
+              '<button type="button" class="btn-outline" id="rosaryPrev"' + (st.step === 0 ? ' disabled' : '') + '>Voltar</button>' +
+              (st.step < steps.length - 1
+                ? '<button type="button" class="btn-primary" id="rosaryNext">Rezei · avançar</button>'
+                : '<button type="button" class="btn-primary" id="rosaryRestart">Recomeçar o terço</button>') +
+              '<button type="button" class="btn-outline" id="rosaryReset">Reiniciar</button>' +
+            '</div>' +
+            '<div class="rosary-options">' +
+              '<label><input type="checkbox" id="rosaryFatima"' + (st.fatima ? ' checked' : '') + '> Oração de Fátima após cada mistério</label>' +
+              '<label><input type="checkbox" id="rosaryVibrate"' + (st.vibrate ? ' checked' : '') + '> Vibração leve ao avançar</label>' +
+            '</div>' +
+          '</article>';
+
+        host.querySelectorAll('[data-rosary-set]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            st.set = btn.getAttribute('data-rosary-set'); st.step = 0; saveRosaryState(); renderRosary();
+          });
+        });
+        const prev = document.getElementById('rosaryPrev');
+        if (prev) prev.addEventListener('click', function () { if (st.step > 0) st.step -= 1; saveRosaryState(); renderRosary(); });
+        const next = document.getElementById('rosaryNext');
+        if (next) next.addEventListener('click', function () {
+          st.step = Math.min(steps.length - 1, st.step + 1); saveRosaryState();
+          if (st.vibrate && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
+          renderRosary();
+        });
+        ['rosaryReset', 'rosaryRestart'].forEach(function (id) {
+          const b = document.getElementById(id);
+          if (b) b.addEventListener('click', function () { st.step = 0; saveRosaryState(); renderRosary(); });
+        });
+        const fat = document.getElementById('rosaryFatima');
+        if (fat) fat.addEventListener('change', function () { st.fatima = fat.checked; st.step = 0; saveRosaryState(); renderRosary(); });
+        const vib = document.getElementById('rosaryVibrate');
+        if (vib) vib.addEventListener('change', function () { st.vibrate = vib.checked; saveRosaryState(); });
+      }
+
+      function renderEssentialPrayers() {
+        const host = document.getElementById('essentialPrayers');
+        if (!host || host.dataset.done) return;
+        host.dataset.done = '1';
+        host.innerHTML = ESSENTIAL_PRAYERS.map(function (p) {
+          return '<details class="prayer-item"><summary>' + escapeHtml(p.title) + '</summary><p>' + escapeHtml(p.text) + '</p></details>';
+        }).join('');
+      }
+
+      function exameMarks() {
+        try { return JSON.parse(localStorage.getItem(EXAME_KEY) || '{}') || {}; } catch (e) { return {}; }
+      }
+
+      function renderExame() {
+        const host = document.getElementById('exameApp');
+        if (!host) return;
+        const marks = exameMarks();
+        const total = EXAME_GROUPS.reduce(function (n, g) { return n + g.questions.length; }, 0);
+        const marked = Object.keys(marks).filter(function (k) { return marks[k]; }).length;
+        host.innerHTML =
+          EXAME_GROUPS.map(function (g, gi) {
+            return '<article class="card exame-group"><div class="micro-label">Exame</div><h3 class="font-display" style="font-size:1.45rem;margin:4px 0 6px;color:var(--ink)">' + escapeHtml(g.title) + '</h3>' +
+              g.questions.map(function (q, qi) {
+                const id = 'exame-' + gi + '-' + qi;
+                return '<label class="exame-q" for="' + id + '"><input type="checkbox" id="' + id + '" data-exame="' + gi + '-' + qi + '"' + (marks[gi + '-' + qi] ? ' checked' : '') + '><span>' + escapeHtml(q) + '</span></label>';
+              }).join('') + '</article>';
+          }).join('') +
+          '<article class="card exame-group"><div class="micro-label">Depois do exame</div><h3 class="font-display" style="font-size:1.45rem;margin:4px 0 8px;color:var(--ink)">Preparar a confissão</h3>' +
+          '<ol style="line-height:1.8;color:var(--ink-secondary);padding-left:20px;margin:0 0 12px">' +
+          '<li>Reze o Ato de Contrição com sinceridade.</li><li>Confesse os pecados ao sacerdote, sem esconder nenhum pecado grave de propósito.</li>' +
+          '<li>Escute o conselho e receba a absolvição.</li><li>Cumpra a penitência e repare o mal feito, quando for possível.</li></ol>' +
+          '<p class="subtle-text">' + marked + ' de ' + total + ' perguntas marcadas neste aparelho.</p>' +
+          '<button type="button" class="btn-outline" id="btnClearExame">Apagar minhas marcações</button></article>';
+        host.querySelectorAll('[data-exame]').forEach(function (input) {
+          input.addEventListener('change', function () {
+            const next = exameMarks();
+            if (input.checked) next[input.getAttribute('data-exame')] = true; else delete next[input.getAttribute('data-exame')];
+            try { localStorage.setItem(EXAME_KEY, JSON.stringify(next)); } catch (e) {}
+            renderExame();
+          });
+        });
+        const clear = document.getElementById('btnClearExame');
+        if (clear) clear.addEventListener('click', function () {
+          try { localStorage.removeItem(EXAME_KEY); } catch (e) {}
+          renderExame();
+        });
+      }
+
+      function renderHours() {
+        const host = document.getElementById('hoursApp');
+        if (!host) return;
+        const h = HOURS[hoursMode];
+        host.innerHTML =
+          '<div class="prayer-subnav" role="group" aria-label="Escolher hora">' +
+            '<button type="button" class="prayer-chip' + (hoursMode === 'laudes' ? ' active' : '') + '" data-hours="laudes">Laudes · manhã</button>' +
+            '<button type="button" class="prayer-chip' + (hoursMode === 'vesperas' ? ' active' : '') + '" data-hours="vesperas">Vésperas · tarde</button></div>' +
+          '<p class="subtle-text">Estrutura guiada de ' + escapeHtml(h.name) + '. Os salmos abrem na Bíblia do próprio app; os textos oficiais completos de cada dia (hino, antífonas e preces próprias) ainda não estão integrados — confira no livro da Liturgia das Horas da sua comunidade.</p>' +
+          '<div class="hours-steps">' +
+            '<article class="card hours-step"><div class="micro-label">1 · Abertura</div><h3>Invocação</h3><p class="rosary-text">' + escapeHtml(h.intro) + '</p></article>' +
+            '<article class="card hours-step"><div class="micro-label">2 · Salmodia</div><h3>Salmos</h3><p class="subtle-text">Reze os salmos com calma, alternando os versículos se estiver em grupo.</p><div class="psalm-links">' +
+              h.psalms.map(function (ps) { return '<button type="button" class="prayer-chip" data-psalm="' + ps.chapter + '" title="' + escapeHtml(ps.note) + '">' + escapeHtml(ps.ref) + '</button>'; }).join('') +
+            '</div><p class="subtle-text" style="margin-top:10px">' + h.psalms.map(function (ps) { return escapeHtml(ps.ref + ' — ' + ps.note); }).join('<br>') + '</p></article>' +
+            '<article class="card hours-step"><div class="micro-label">3 · Leitura e cântico evangélico</div><h3>Palavra</h3><p class="subtle-text">Leia o Evangelho do dia na primeira aba e, em seguida, o cântico: ' + escapeHtml(h.canticle) + '</p>' +
+              '<div class="psalm-links"><button type="button" class="prayer-chip" id="hoursGoGospel">Evangelho do dia</button><button type="button" class="prayer-chip" data-psalm-book="Lc" data-psalm-chapter="' + (hoursMode === 'laudes' ? '1' : '1') + '">Abrir Lucas 1</button></div></article>' +
+            '<article class="card hours-step"><div class="micro-label">4 · Preces e Pai-Nosso</div><h3>Intercessões</h3><p class="subtle-text">Apresente as suas intenções, as da Igreja e as do mundo. Depois, reze o Pai-Nosso.</p><p class="rosary-text">' + escapeHtml(PRAYER_TEXTS.paiNosso) + '</p></article>' +
+            '<article class="card hours-step"><div class="micro-label">5 · Conclusão</div><h3>Bênção</h3><p class="rosary-text">' + escapeHtml(h.closing) + '</p></article>' +
+          '</div>';
+        host.querySelectorAll('[data-hours]').forEach(function (btn) {
+          btn.addEventListener('click', function () { hoursMode = btn.getAttribute('data-hours'); renderHours(); });
+        });
+        host.querySelectorAll('[data-psalm]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const book = CATHOLIC_BIBLE_BOOKS.find(function (b) { return b.abbr === 'Sl'; });
+            switchTab('biblia');
+            if (book) openBibleBook(book, Number(btn.getAttribute('data-psalm')));
+          });
+        });
+        host.querySelectorAll('[data-psalm-book]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const book = CATHOLIC_BIBLE_BOOKS.find(function (b) { return b.abbr === btn.getAttribute('data-psalm-book'); });
+            switchTab('biblia');
+            if (book) openBibleBook(book, Number(btn.getAttribute('data-psalm-chapter')));
+          });
+        });
+        const go = document.getElementById('hoursGoGospel');
+        if (go) go.addEventListener('click', function () { switchTab('evangelho'); });
+      }
+
+      function renderPrayer() {
+        renderRosary();
+        renderEssentialPrayers();
+        renderExame();
+        renderHours();
+        document.querySelectorAll('[data-prayer-anchor]').forEach(function (btn) {
+          if (btn.dataset.bound) return;
+          btn.dataset.bound = '1';
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('[data-prayer-anchor]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            const el = document.getElementById(btn.getAttribute('data-prayer-anchor'));
+            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
       function switchTab(tabName) {
         state.activeTab = tabName;
         document.querySelectorAll('.tab-panel').forEach(function (panel) {
@@ -4365,6 +4764,7 @@
         if (tabName === 'homilia') renderHomilia();
         if (tabName === 'lectio') renderLectio();
         if (tabName === 'novena') renderNovena();
+        if (tabName === 'terco') renderPrayer();
         if (tabName === 'biblia' && !state.bible.activeBook) renderBibleLibrary();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -4689,7 +5089,11 @@
         });
 
         document.querySelectorAll('[data-tab]').forEach(function (btn) {
-          btn.addEventListener('click', function () { switchTab(btn.getAttribute('data-tab')); });
+          btn.addEventListener('click', function () {
+            switchTab(btn.getAttribute('data-tab'));
+            const anchor = btn.getAttribute('data-anchor');
+            if (anchor) setTimeout(function () { const el = document.getElementById(anchor); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 90);
+          });
         });
 
         document.querySelectorAll('.prev-day-btn').forEach(function (btn) {
