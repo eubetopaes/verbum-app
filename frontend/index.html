@@ -17,7 +17,7 @@
   <meta name="twitter:description" content="Evangelho do dia, Lectio Divina guiada, liturgia diária, Novena de Natal e Bíblia Católica completa." />
   <meta name="twitter:image" content="https://verbum-app-frontend.vercel.app/icons/icon-512.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://liturgia.up.railway.app https://cdn.jsdelivr.net https://commons.wikimedia.org; media-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: https://upload.wikimedia.org https://thumb.wikimedia.org https://commons.wikimedia.org; connect-src 'self' https://oraetlabora.com.br https://liturgia.up.railway.app https://cdn.jsdelivr.net https://commons.wikimedia.org; media-src 'self' data:; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="theme-color" content="#0F1D33" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -1579,6 +1579,20 @@
     .novena-status-card { padding: 24px 22px; margin-bottom: 20px; border-color: var(--border-gold); background: linear-gradient(180deg, var(--bg-surface), var(--bg-beige-soft)); }
     /* Conta temporariamente oculta até o backend ser ligado à produção */
     .account-entry-hidden { display: none !important; }
+
+    .saint-card { display:flex; gap:14px; align-items:flex-start; padding:18px 20px; margin-bottom:16px; }
+    .saint-icon { width:44px; height:44px; min-width:44px; border-radius:14px; display:flex; align-items:center; justify-content:center; background:var(--gold-wash); color:var(--gold-deep); border:1px solid var(--border-gold); }
+    .curated-badge { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px; font-size:.72rem; font-weight:600; background:var(--gold-wash); color:var(--gold-deep); border:1px solid var(--border-gold); margin-bottom:10px; }
+    .bible-search-actions { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+    .search-result { display:block; width:100%; text-align:left; padding:14px 16px; margin-bottom:8px; border-radius:var(--radius-md); border:1px solid var(--border-hairline); background:var(--bg-surface); color:var(--ink); cursor:pointer; font-family:'Inter',sans-serif; min-height:44px; }
+    .search-result:hover { border-color:var(--gold); }
+    .search-result strong { color:var(--gold-deep); }
+    .verse-item:focus-visible, .search-result:focus-visible, button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .verse-item.target-verse { background:var(--gold-wash); border-left-color:var(--gold); }
+    .accordion-trigger, .bottom-tab, .chapter-pill, .verse-pill, .glossary-chip, .icon-pill, .date-step-btn, .modal-close-btn, .btn-outline, .btn-primary, .btn-ghost-dark, .shortcut-btn { min-height:44px; }
+    .chapter-pill { min-width:44px; }
+    :root { --ink-muted:#5F574C; }
+    body.vesper-mode { --ink-muted:#B8C0CF; }
     .credits-footer { margin-top: 28px; padding: 20px 22px; border-top: 1px solid var(--border-hairline); color: var(--ink-muted); font-size: 0.78rem; line-height: 1.65; }
     .credits-footer strong { color: var(--ink-secondary); }
     .credits-footer p { margin: 0 0 8px; }
@@ -1774,6 +1788,7 @@
               </div>
             </article>
 
+            <div id="saintCard"></div>
             <div id="todayNovenaCard"></div>
 
             <nav class="quick-shortcuts" aria-label="Atalhos rápidos">
@@ -1826,7 +1841,7 @@
               <button class="accordion-trigger" data-accordion="acc-primeira" type="button">
                 <div>
                   <div class="micro-label">Primeira Leitura</div>
-                  <div class="font-display" style="font-size: 1.25rem; font-weight: 600; margin-top: 2px;" id="firstReadingRef"></div>
+                  <div class="font-display" style="font-size: 1.25rem; font-weight: 600; margin-top: 2px;" id="firstReadingRef"></div><div style="font-size:.78rem;color:var(--ink-muted)" id="firstReadingTitle"></div>
                 </div>
                 <i data-lucide="chevron-down" class="accordion-chevron" style="width: 18px; height: 18px;"></i>
               </button>
@@ -1859,7 +1874,7 @@
               <button class="accordion-trigger" data-accordion="acc-segunda" type="button">
                 <div>
                   <div class="micro-label">Segunda Leitura</div>
-                  <div class="font-display" style="font-size: 1.25rem; font-weight: 600; margin-top: 2px;" id="secondReadingRef"></div>
+                  <div class="font-display" style="font-size: 1.25rem; font-weight: 600; margin-top: 2px;" id="secondReadingRef"></div><div style="font-size:.78rem;color:var(--ink-muted)" id="secondReadingTitle"></div>
                 </div>
                 <i data-lucide="chevron-down" class="accordion-chevron" style="width: 18px; height: 18px;"></i>
               </button>
@@ -1884,6 +1899,7 @@
                 </div>
               </div>
             </div>
+            <div id="extraReadings"></div>
           </section>
 
           <!-- TAB 2: EVANGELHO EXPLICADO -->
@@ -1891,7 +1907,7 @@
             <div style="margin-bottom: 20px;">
               <div class="micro-label">Exegese &amp; Contexto Histórico</div>
               <h1 class="section-heading" id="exegesisMainTitle"></h1>
-              <p class="subtle-text" id="exegesisIntro"></p>
+              <div><span class="curated-badge" id="exegesisBadge"></span></div><p class="subtle-text" id="exegesisIntro"></p>
             </div>
 
             <div class="card" style="padding: 24px 22px 26px; margin-bottom: 20px;">
@@ -1919,7 +1935,7 @@
             <div style="margin-bottom: 20px;">
               <div class="micro-label">Pregação &amp; Vida Espiritual</div>
               <h1 class="section-heading" id="homilyMainTitle"></h1>
-              <p class="subtle-text" id="homilySubtitle"></p>
+              <div><span class="curated-badge" id="homilyBadge"></span></div><p class="subtle-text" id="homilySubtitle"></p>
             </div>
 
             <article class="card-navy" style="padding: 26px 24px 28px; margin-bottom: 20px;">
@@ -2007,7 +2023,7 @@
               <div class="bible-toolbar">
                 <div class="bible-search-wrap">
                   <i data-lucide="search" class="bible-search-icon" style="width: 17px; height: 17px;"></i>
-                  <input type="text" id="bibleSearchInput" class="bible-search-input" placeholder="Buscar por nome do livro (ex.: Gênesis, Salmos, Tobias, João)..." autocomplete="off" aria-label="Buscar livro da Bíblia" />
+                  <input type="text" id="bibleSearchInput" class="bible-search-input" placeholder="Livro, referência (Jo 1,1) ou palavra no texto..." autocomplete="off" aria-label="Buscar livro da Bíblia" />
                   <button type="button" id="btnClearBibleSearch" class="bible-clear-btn" aria-label="Limpar busca">
                     <i data-lucide="x" style="width: 13px; height: 13px;"></i>
                   </button>
@@ -2020,7 +2036,7 @@
                 </div>
               </div>
 
-              <div id="bibleBooksContainer"></div>
+              <div class="bible-search-actions"><button type="button" class="btn-outline" id="btnBibleTextSearch">Buscar no texto da Bíblia</button><span class="subtle-text" style="font-size:.78rem;align-self:center">Referências como “Jo 1,1” abrem direto no versículo.</span></div><div id="bibleSearchResults" aria-live="polite" style="margin-top:14px"></div><div id="bibleBooksContainer"></div>
             </div>
 
             <!-- Chapter Reader View -->
@@ -2070,6 +2086,7 @@
             <p><strong>Créditos e fontes.</strong> Textos da liturgia diária conforme a Liturgia Diária da CNBB, acessados por API pública (<a class="source-link" href="https://liturgiadiaria.edicoescnbb.com.br/" target="_blank" rel="noopener noreferrer">Edições CNBB</a> · <a class="source-link" href="https://github.com/Dancrf/liturgia-diaria" target="_blank" rel="noopener noreferrer">API liturgia-diaria</a>). Confira sempre as leituras no folheto da sua paróquia.</p>
             <p>Texto bíblico: tradução do Pe. Manuel de Matos Soares, acessada pelo acervo <a class="source-link" href="https://github.com/Dancrf/biblia-db" target="_blank" rel="noopener noreferrer">Dancrf/biblia-db</a>.</p>
             <p>Arte do dia: imagens do <a class="source-link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. <span id="artCredit">Autor e licença aparecem na legenda da imagem quando os metadados estão disponíveis.</span></p>
+            <p>Celebração/santo do dia: calendário litúrgico via <a class="source-link" href="https://oraetlabora.com.br/desenvolvedores" target="_blank" rel="noopener noreferrer">API Ora et Labora</a>, com ponte para o <a class="source-link" href="https://www.instagram.com/santodeperto.br/" target="_blank" rel="noopener noreferrer">@santodeperto.br</a>.</p>
             <p>Novena de Natal e Antífonas do Ó: temas e ordem conforme a CNBB; leituras breves, intenções e orações da noite foram escritas para o VERBUM.</p>
           </footer>
         </div>
@@ -2556,12 +2573,50 @@
         return matched.concat(fallback);
       }
 
+
+      const SAINT_CURATED = {
+        '2026-12-13': { nome: 'Santa Luzia, virgem e mártir', nota: 'Memória de Santa Luzia; neste ano, o 3º Domingo do Advento (Gaudete) tem precedência na Missa.' },
+        '2026-12-14': { nome: 'São João da Cruz, presbítero e doutor da Igreja', nota: 'Memória de São João da Cruz, mestre da noite escura e do Cântico Espiritual.' }
+      };
+      function fixPsalmRef(ref) {
+        if (!ref) return 'Salmo Responsorial';
+        if (/^Sl\s+Lc\s*1/i.test(ref)) return 'Lc 1 (Magnificat)';
+        return ref;
+      }
+      function readingItem(label, obj) {
+        if (!obj || !(obj.texto || obj.refrao)) return null;
+        return { label: label, ref: obj.referencia || '', title: obj.titulo || '', text: obj.texto || '', response: obj.refrao ? 'R. ' + obj.refrao : '' };
+      }
       function buildDynamicDayModel(isoDate, apiJson) {
         const evObj = (apiJson.leituras && apiJson.leituras.evangelho && apiJson.leituras.evangelho[0]) || {};
         const p1Obj = (apiJson.leituras && apiJson.leituras.primeiraLeitura && apiJson.leituras.primeiraLeitura[0]) || null;
         const p2Obj = (apiJson.leituras && apiJson.leituras.segundaLeitura && apiJson.leituras.segundaLeitura[0]) || null;
         const slObj = (apiJson.leituras && apiJson.leituras.salmo && apiJson.leituras.salmo[0]) || null;
         const coleta = (apiJson.oracoes && apiJson.oracoes.coleta) || '';
+        const L = apiJson.leituras || {};
+        const extraReadings = [];
+        [['primeiraLeitura','Primeira Leitura'],['salmo','Salmo Responsorial'],['segundaLeitura','Segunda Leitura'],['evangelho','Evangelho'],['extras','Leitura']].forEach(function(pair){
+          const arr = Array.isArray(L[pair[0]]) ? L[pair[0]] : [];
+          arr.forEach(function(obj, idx){
+            if (pair[0] !== 'extras' && idx === 0) return;
+            const it = readingItem(pair[1] + (arr.length > 1 && pair[0] !== 'extras' ? ' · ' + (idx + 1) + 'ª opção' : ''), obj);
+            if (it) { if (pair[0] === 'salmo') it.ref = fixPsalmRef(it.ref); extraReadings.push(it); }
+          });
+        });
+        const prayers = [];
+        if (apiJson.oracoes) {
+          if (apiJson.oracoes.oferendas) prayers.push({ label:'Oração sobre as Oferendas', ref:'Missal Romano', title:'', text:apiJson.oracoes.oferendas, response:'' });
+          if (apiJson.oracoes.comunhao) prayers.push({ label:'Oração depois da Comunhão', ref:'Missal Romano', title:'', text:apiJson.oracoes.comunhao, response:'' });
+          (Array.isArray(apiJson.oracoes.extras) ? apiJson.oracoes.extras : []).forEach(function(o){
+            if (typeof o === 'string' && o) prayers.push({ label:'Oração', ref:'', title:'', text:o, response:'' });
+            else if (o && o.texto) prayers.push({ label:o.titulo || 'Oração', ref:o.referencia || '', title:'', text:o.texto, response:'' });
+          });
+        }
+        const antifonas = [];
+        if (apiJson.antifonas) {
+          if (apiJson.antifonas.entrada) antifonas.push({ label:'Antífona de Entrada', ref:'', title:'', text:apiJson.antifonas.entrada, response:'' });
+          if (apiJson.antifonas.comunhao) antifonas.push({ label:'Antífona da Comunhão', ref:'', title:'', text:apiJson.antifonas.comunhao, response:'' });
+        }
 
         const corRaw = apiJson.cor || 'Verde';
         const corHex = COLOR_MAP[corRaw.toLowerCase()] || '#2B593F';
@@ -2577,7 +2632,8 @@
         if (CURATED_DAYS[isoDate]) {
           const curated = Object.assign({}, CURATED_DAYS[isoDate]);
           if (coleta) curated.coleta = coleta;
-          if (p2Obj && p2Obj.texto) curated.secondReading = { ref: p2Obj.referencia, text: p2Obj.texto };
+          if (p2Obj && p2Obj.texto) curated.secondReading = { ref: p2Obj.referencia, title: p2Obj.titulo || '', text: p2Obj.texto };
+          curated.curated = true; curated.extraReadings = extraReadings; curated.prayers = prayers; curated.antifonas = antifonas;
           return curated;
         }
 
@@ -2609,15 +2665,16 @@
           liturgicalColor: corHex,
           liturgicalColorName: corRaw,
           ref: ref,
-          title: liturgiaTitle,
+          title: liturgiaTitle + ((/3º Domingo do Advento/.test(liturgiaTitle) && corRaw.toLowerCase() === 'rosa') ? ' (Gaudete)' : ((/4º Domingo da Quaresma/.test(liturgiaTitle) && corRaw.toLowerCase() === 'rosa') ? ' (Laetare)' : '')),
           subtitle: (evObj.titulo || 'Proclamação do Santo Evangelho') + ' · Cor litúrgica: ' + corRaw,
-          acclamation: slObj && slObj.refrao ? '“' + slObj.refrao + '”' : '“A vossa Palavra, Senhor, é luz para o meu caminho.”',
+          acclamation: (apiJson.antifonas && apiJson.antifonas.entrada) ? 'Antífona de entrada: ' + apiJson.antifonas.entrada : '',
           sourceLabel: 'Liturgia Diária da CNBB via API pública',
           sourceUrl: 'https://github.com/Dancrf/liturgia-diaria',
           verses: verses,
-          firstReading: p1Obj ? { ref: p1Obj.referencia || 'Primeira Leitura', text: p1Obj.texto || '' } : { ref: 'Sem primeira leitura registrada', text: '' },
-          psalm: slObj ? { ref: slObj.referencia || 'Salmo Responsorial', response: slObj.refrao ? 'R. ' + slObj.refrao : '', text: slObj.texto || '' } : { ref: 'Salmo Responsorial', response: '', text: '' },
-          secondReading: p2Obj && p2Obj.texto ? { ref: p2Obj.referencia || 'Segunda Leitura', text: p2Obj.texto } : null,
+          curated: false, extraReadings: extraReadings, prayers: prayers, antifonas: antifonas,
+          firstReading: p1Obj ? { ref: p1Obj.referencia || 'Primeira Leitura', title: p1Obj.titulo || '', text: p1Obj.texto || '' } : { ref: 'Sem primeira leitura registrada', text: '' },
+          psalm: slObj ? { ref: fixPsalmRef(slObj.referencia), response: slObj.refrao ? 'R. ' + slObj.refrao : '', text: slObj.texto || '' } : { ref: 'Salmo Responsorial', response: '', text: '' },
+          secondReading: p2Obj && p2Obj.texto ? { ref: p2Obj.referencia || 'Segunda Leitura', title: p2Obj.titulo || '', text: p2Obj.texto } : null,
           coleta: coleta,
           exegesis: {
             title: 'Leitura Comentada de ' + ref,
@@ -3123,6 +3180,29 @@
           });
       }
 
+      let weekPrefetchDone = false;
+      function prefetchWeekLiturgy() {
+        if (weekPrefetchDone || !navigator.onLine) return;
+        weekPrefetchDone = true;
+        const today = getTodayIso();
+        let chain = Promise.resolve();
+        for (let i = 0; i < 7; i++) {
+          (function (iso) {
+            chain = chain.then(function () {
+              if (state.memoryCache[iso] || iso > LITURGY_COVERAGE.max) return null;
+              const parts = iso.split('-');
+              return fetchWithTimeoutRetry(API_BASE + '?dia=' + parts[2] + '&mes=' + parts[1] + '&ano=' + parts[0], {}, 12000, 0)
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (json) {
+                  if (json && json.leituras && json.leituras.evangelho && json.leituras.evangelho.length) {
+                    saveDayToCache(iso, buildDynamicDayModel(iso, json));
+                  }
+                }).catch(function () {});
+            });
+          })(shiftIsoDate(today, i));
+        }
+      }
+
       let toastTimer = null;
       function showToast(msg) {
         const el = document.getElementById('toastEl');
@@ -3283,10 +3363,11 @@
           el.setAttribute('tabindex', '0');
           el.setAttribute('aria-pressed', highlights.indexOf(v.id) >= 0 ? 'true' : 'false');
 
+          el.setAttribute('aria-label', 'Versículo ' + v.num + '. Toque para grifar.');
           if (idx === 0) {
             const firstChar = v.text.charAt(0);
             const rest = v.text.slice(1);
-            el.innerHTML = '<span class="drop-cap">' + escapeHtml(firstChar) + '</span>' + escapeHtml(rest);
+            el.innerHTML = '<span class="verse-num">' + escapeHtml(v.num) + '</span><span class="drop-cap">' + escapeHtml(firstChar) + '</span>' + escapeHtml(rest);
           } else {
             el.innerHTML = '<span class="verse-num">' + escapeHtml(v.num) + '</span>' + escapeHtml(v.text);
           }
@@ -3308,6 +3389,7 @@
 
         document.getElementById('firstReadingRef').textContent = day.firstReading.ref;
         document.getElementById('firstReadingText').textContent = day.firstReading.text;
+        document.getElementById('firstReadingTitle').textContent = day.firstReading.title || '';
         document.getElementById('psalmRef').textContent = day.psalm.ref;
         document.getElementById('psalmResponse').textContent = day.psalm.response;
         document.getElementById('psalmText').textContent = day.psalm.text;
@@ -3317,6 +3399,7 @@
           secCard.style.display = '';
           document.getElementById('secondReadingRef').textContent = day.secondReading.ref;
           document.getElementById('secondReadingText').textContent = day.secondReading.text;
+          document.getElementById('secondReadingTitle').textContent = day.secondReading.title || '';
         } else {
           secCard.style.display = 'none';
         }
@@ -3329,7 +3412,69 @@
           coletaCard.style.display = 'none';
         }
 
+        renderExtraReadings(day);
         updateHighlightBadges();
+      }
+
+      function renderExtraReadings(day) {
+        const host = document.getElementById('extraReadings');
+        if (!host) return;
+        const items = [].concat(day.antifonas || [], day.extraReadings || [], day.prayers || []);
+        host.innerHTML = '';
+        items.forEach(function (it, i) {
+          const card = document.createElement('div');
+          card.className = 'card accordion-card';
+          const bodyId = 'extra-body-' + i;
+          card.innerHTML =
+            '<button class="accordion-trigger" type="button" aria-expanded="false" aria-controls="' + bodyId + '">' +
+              '<div><div class="micro-label">' + escapeHtml(it.label) + '</div>' +
+              '<div class="font-display" style="font-size:1.25rem;font-weight:600;margin-top:2px">' + escapeHtml(it.ref || it.title || it.label) + '</div>' +
+              (it.title && it.ref ? '<div style="font-size:.78rem;color:var(--ink-muted)">' + escapeHtml(it.title) + '</div>' : '') +
+              '</div><i data-lucide="chevron-down" class="accordion-chevron" style="width:18px;height:18px"></i></button>' +
+            '<div class="accordion-body" id="' + bodyId + '"><div class="accordion-inner"><div class="accordion-content font-scripture" style="font-size:.96rem;line-height:1.82;color:var(--ink-secondary);white-space:pre-line">' +
+              (it.response ? '<div style="font-style:italic;font-weight:500;color:var(--gold-deep);margin-bottom:12px">' + escapeHtml(it.response) + '</div>' : '') +
+              escapeHtml(it.text) + '</div></div></div>';
+          const btn = card.querySelector('.accordion-trigger');
+          btn.addEventListener('click', function () {
+            const open = card.classList.toggle('open');
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          host.appendChild(card);
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderSaintCard() {
+        const host = document.getElementById('saintCard');
+        if (!host) return;
+        const iso = state.dayKey;
+        const curated = SAINT_CURATED[iso];
+        function draw(nome, tipo, nota, fonte) {
+          host.innerHTML =
+            '<article class="card saint-card"><div class="saint-icon"><i data-lucide="sparkle" style="width:20px;height:20px"></i></div>' +
+            '<div style="flex:1"><div class="micro-label">Celebração do dia' + (tipo ? ' · ' + escapeHtml(tipo) : '') + '</div>' +
+            '<div class="font-display" style="font-size:1.35rem;font-weight:600;margin:2px 0 4px">' + escapeHtml(nome) + '</div>' +
+            (nota ? '<p class="subtle-text" style="font-size:.85rem;margin:0 0 6px">' + escapeHtml(nota) + '</p>' : '') +
+            '<p style="font-size:.8rem;margin:0">Conheça a história no <a class="source-link" href="https://www.instagram.com/santodeperto.br/" target="_blank" rel="noopener noreferrer">@santodeperto.br</a>' +
+            (fonte ? ' · Fonte: ' + escapeHtml(fonte) : '') + '</p></div></article>';
+          if (window.lucide) window.lucide.createIcons();
+        }
+        if (curated) draw(curated.nome, '', curated.nota, 'Santo de Perto');
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem('verbum_saint_cache_v1') || '{}')[iso]; } catch (e) {}
+        if (cached && cached.nome) { if (!curated) draw(cached.nome, cached.tipo, '', 'Ora et Labora'); return; }
+        fetchWithTimeoutRetry('https://oraetlabora.com.br/api/calendario/hoje?data=' + iso, {}, 10000, 1)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (j) {
+            if (state.dayKey !== iso || !j || !j.celebracao || !j.celebracao.nome) return;
+            try {
+              const all = JSON.parse(localStorage.getItem('verbum_saint_cache_v1') || '{}');
+              all[iso] = { nome: j.celebracao.nome, tipo: j.celebracao.tipo || '' };
+              localStorage.setItem('verbum_saint_cache_v1', JSON.stringify(all));
+            } catch (e) {}
+            if (!curated) draw(j.celebracao.nome, j.celebracao.tipo, '', 'Ora et Labora');
+          })
+          .catch(function () { if (!curated) host.innerHTML = ''; });
       }
 
       function renderExplicado() {
@@ -3340,6 +3485,7 @@
 
         document.getElementById('exegesisMainTitle').textContent = ex.title;
         document.getElementById('exegesisIntro').textContent = ex.intro;
+        document.getElementById('exegesisBadge').textContent = day.curated ? '✦ Texto curado para este dia' : 'Texto de apoio gerado automaticamente — confira nas fontes';
 
         const pillsEl = document.getElementById('exegesisVersePills');
         pillsEl.innerHTML = '';
@@ -3404,6 +3550,7 @@
 
         document.getElementById('homilyMainTitle').textContent = h.title;
         document.getElementById('homilySubtitle').textContent = h.subtitle;
+        document.getElementById('homilyBadge').textContent = day.curated ? '✦ Reflexão curada para este dia' : 'Reflexão de apoio gerada automaticamente — não substitui a homilia da Missa';
         document.getElementById('homilyThesis').textContent = '“' + h.thesis + '”';
         document.getElementById('homilyReadMeta').textContent = h.readMeta;
 
@@ -3528,8 +3675,12 @@
           day.verses.forEach(function (v) {
             const el = document.createElement('div');
             el.className = 'verse-item' + (highlights.indexOf(v.id) >= 0 ? ' highlighted' : '');
+            el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+            el.setAttribute('aria-pressed', highlights.indexOf(v.id) >= 0 ? 'true' : 'false');
+            el.setAttribute('aria-label', 'Versículo ' + v.num + '. Enter para grifar.');
             el.innerHTML = '<span class="verse-num">' + escapeHtml(v.num) + '</span>' + escapeHtml(v.text);
             el.addEventListener('click', function () { toggleHighlight(v.id); });
+            el.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHighlight(v.id); } });
             vList.appendChild(el);
           });
 
@@ -3895,24 +4046,33 @@
 
         capObj.versiculos.forEach(function (v, idx) {
           const div = document.createElement('div');
-          div.className = 'verse-item';
+          div.className = 'verse-item' + (state.bible.pendingVerse && Number(v.numero) === state.bible.pendingVerse ? ' target-verse' : '');
+          div.setAttribute('role', 'button');
+          div.setAttribute('tabindex', '0');
+          div.setAttribute('aria-label', book.name + ' ' + capNum + ',' + v.numero + '. Enter para copiar.');
+          div.dataset.verse = v.numero;
           if (idx === 0) {
             const firstChar = (v.texto || '').charAt(0);
             const rest = (v.texto || '').slice(1);
-            div.innerHTML = '<span class="drop-cap">' + escapeHtml(firstChar) + '</span>' + escapeHtml(rest);
+            div.innerHTML = '<span class="verse-num">' + escapeHtml(v.numero) + '</span><span class="drop-cap">' + escapeHtml(firstChar) + '</span>' + escapeHtml(rest);
           } else {
             div.innerHTML = '<span class="verse-num">' + escapeHtml(v.numero) + '</span>' + escapeHtml(v.texto);
           }
-          div.addEventListener('click', function () {
-            copyTextSafe(book.name + ' ' + capNum + ',' + v.numero + ' — ' + v.texto, 'Versículo copiado.');
-          });
+          function copyVerse() { copyTextSafe(book.name + ' ' + capNum + ',' + v.numero + ' — ' + v.texto, 'Versículo copiado.'); }
+          div.addEventListener('click', copyVerse);
+          div.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyVerse(); } });
           host.appendChild(div);
         });
+        if (state.bible.pendingVerse) {
+          const target = host.querySelector('[data-verse="' + state.bible.pendingVerse + '"]');
+          if (target && target.scrollIntoView) setTimeout(function () { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+        }
       }
 
-      function openBibleBook(book, chapterNum) {
+      function openBibleBook(book, chapterNum, verseNum) {
         state.bible.activeBook = book;
         state.bible.activeChapter = chapterNum || 1;
+        state.bible.pendingVerse = verseNum || null;
 
         document.getElementById('bibleLibraryView').style.display = 'none';
         document.getElementById('bibleReaderView').style.display = 'block';
@@ -3961,6 +4121,85 @@
         }
       }
 
+
+      function findBookByQuery(qRaw) {
+        const q = normalizeText(qRaw).replace(/\s+/g, ' ');
+        const exactAbbr = CATHOLIC_BIBLE_BOOKS.find(function (b) { return b.abbr === (qRaw || '').trim(); });
+        if (exactAbbr) return exactAbbr;
+        return CATHOLIC_BIBLE_BOOKS.find(function (b) {
+          const names = [b.abbr, b.name, b.aliases || ''].concat((b.name || '').replace(/^São |^Santa /, ''));
+          return names.some(function (n) { return n && normalizeText(n) === q; });
+        }) || CATHOLIC_BIBLE_BOOKS.find(function (b) {
+          return normalizeText(b.name).indexOf(q) === 0 || normalizeText(b.abbr) === q.replace(/\s/g, '');
+        });
+      }
+      function parseBibleReference(raw) {
+        const m = (raw || '').trim().match(/^(.+?)\s+(\d+)(?:\s*[,.:]\s*(\d+))?$/);
+        if (!m) return null;
+        const book = findBookByQuery(m[1]);
+        if (!book) return null;
+        const cap = Math.min(Math.max(1, Number(m[2])), book.caps);
+        return { book: book, chapter: cap, verse: m[3] ? Number(m[3]) : null };
+      }
+      let bibleSearchToken = 0;
+      function loadBookJson(book) {
+        const key = book.test + '_' + book.file;
+        if (state.bible.bookDataCache[key]) return Promise.resolve(state.bible.bookDataCache[key]);
+        const folder = book.test === 'AT' ? 'antigotestamento' : 'novotestamento';
+        return fetchWithTimeoutRetry(BIBLE_CDN_BASE + folder + '/' + book.file + '.json', {}, 15000, 1)
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (j) { state.bible.bookDataCache[key] = j; return j; });
+      }
+      function runBibleTextSearch() {
+        const input = document.getElementById('bibleSearchInput');
+        const host = document.getElementById('bibleSearchResults');
+        const raw = (input.value || '').trim();
+        if (!raw) { host.innerHTML = ''; return; }
+        const ref = parseBibleReference(raw);
+        if (ref) { host.innerHTML = ''; openBibleBook(ref.book, ref.chapter, ref.verse); return; }
+        if (raw.length < 3) { host.innerHTML = '<p class="subtle-text">Digite ao menos 3 letras para buscar no texto.</p>'; return; }
+        const token = ++bibleSearchToken;
+        const q = normalizeText(raw);
+        let found = 0;
+        host.innerHTML = '<p class="subtle-text" id="bibleSearchStatus">Buscando “' + escapeHtml(raw) + '” nos 73 livros…</p><div id="bibleSearchList"></div>';
+        const list = document.getElementById('bibleSearchList');
+        const status = document.getElementById('bibleSearchStatus');
+        let idx = 0;
+        function nextBatch() {
+          if (token !== bibleSearchToken) return;
+          if (found >= 30 || idx >= CATHOLIC_BIBLE_BOOKS.length) {
+            status.textContent = found ? found + ' resultado(s) para “' + raw + '”' + (found >= 30 ? ' (mostrando os 30 primeiros)' : '') + '.' : 'Nenhum versículo encontrado para “' + raw + '”.';
+            return;
+          }
+          const batch = CATHOLIC_BIBLE_BOOKS.slice(idx, idx + 4);
+          idx += batch.length;
+          Promise.all(batch.map(function (b) { return loadBookJson(b).then(function (j) { return { b: b, j: j }; }).catch(function () { return null; }); }))
+            .then(function (results) {
+              if (token !== bibleSearchToken) return;
+              results.forEach(function (res) {
+                if (!res || found >= 30) return;
+                (res.j.capitulos || []).forEach(function (cap) {
+                  (cap.versiculos || []).forEach(function (v) {
+                    if (found >= 30) return;
+                    if (normalizeText(v.texto).indexOf(q) >= 0) {
+                      found++;
+                      const btn = document.createElement('button');
+                      btn.type = 'button';
+                      btn.className = 'search-result';
+                      btn.innerHTML = '<strong>' + escapeHtml(res.b.abbr + ' ' + cap.capitulo + ',' + v.numero) + '</strong> — ' + escapeHtml((v.texto || '').slice(0, 220));
+                      btn.addEventListener('click', function () { openBibleBook(res.b, Number(cap.capitulo), Number(v.numero)); });
+                      list.appendChild(btn);
+                    }
+                  });
+                });
+              });
+              status.textContent = 'Buscando… ' + found + ' resultado(s) até agora.';
+              setTimeout(nextBatch, 0);
+            });
+        }
+        nextBatch();
+      }
+
       function renderAll() {
         renderEvangelho();
         renderExplicado();
@@ -3968,6 +4207,7 @@
         renderLectio();
         renderNovena();
         renderTodayNovena();
+        renderSaintCard();
         if (window.lucide) window.lucide.createIcons();
       }
 
@@ -4285,6 +4525,7 @@
             '<p><strong>3. Uso responsável:</strong> O VERBUM é um auxílio devocional; confira as leituras no folheto da sua paróquia. Suas anotações ficam neste aparelho — faça cópia do que for importante para você.</p>';
         }
         modal.classList.add('open');
+        const closeBtn = document.getElementById('btnCloseLegalModal'); if (closeBtn) closeBtn.focus();
       }
 
       function init() {
@@ -4307,6 +4548,21 @@
 
         document.getElementById('btnCloseAccountModal').addEventListener('click', function () { accModal.classList.remove('open'); });
         document.getElementById('btnCloseLegalModal').addEventListener('click', function () { legModal.classList.remove('open'); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') { legModal.classList.remove('open'); accModal.classList.remove('open'); }
+          if (e.key === 'Tab') {
+            const openModal = legModal.classList.contains('open') ? legModal : (accModal.classList.contains('open') ? accModal : null);
+            if (!openModal) return;
+            const focusables = openModal.querySelectorAll('button, input, textarea, a[href], [tabindex]:not([tabindex="-1"])');
+            if (!focusables.length) return;
+            const first = focusables[0], last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        });
+        [legModal, accModal].forEach(function (m) {
+          m.addEventListener('click', function (e) { if (e.target === m) m.classList.remove('open'); });
+        });
         accModal.addEventListener('click', function (e) { if (e.target === accModal) accModal.classList.remove('open'); });
         legModal.addEventListener('click', function (e) { if (e.target === legModal) legModal.classList.remove('open'); });
 
@@ -4522,6 +4778,9 @@
         // Bible tab controls
         const bibleSearch = document.getElementById('bibleSearchInput');
         if (bibleSearch) {
+          bibleSearch.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); runBibleTextSearch(); } });
+          const btnTextSearch = document.getElementById('btnBibleTextSearch');
+          if (btnTextSearch) btnTextSearch.addEventListener('click', runBibleTextSearch);
           bibleSearch.addEventListener('input', function () {
             state.bible.search = bibleSearch.value;
             renderBibleLibrary();
@@ -4582,6 +4841,7 @@
 
         // Auto-load today's live liturgy from the full-year API on startup
         loadLiturgyForDate(getTodayIso(), false);
+        setTimeout(prefetchWeekLiturgy, 4000);
       }
 
       document.addEventListener('DOMContentLoaded', init);
