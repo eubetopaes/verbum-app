@@ -1518,6 +1518,51 @@
     }
 
     .legal-link-btn:hover { color: var(--gold-deep); }
+
+    /* ===== Verbum premium refinements + Novena de Natal (2026) ===== */
+    html, body { overflow-x: hidden; }
+    ::selection { background: var(--gold-wash); color: var(--ink); }
+    .card, .hero-card { transition: box-shadow .35s var(--ease-out-expo), border-color .35s var(--ease-out-expo), transform .35s var(--ease-out-expo); }
+    @media (hover: hover) {
+      .card:hover { box-shadow: var(--shadow-float); border-color: var(--border-gold); }
+    }
+    .tab-panel.active { animation: verbumFadeUp .45s var(--ease-out-expo); }
+    @keyframes verbumFadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .tab-panel.active { animation: none; } .card, .hero-card { transition: none; } }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    .bottom-nav { grid-template-columns: repeat(6, 1fr); }
+    .bottom-tab { font-size: 0.62rem; padding: 6px 1px; min-width: 0; }
+    .bottom-tab span { white-space: nowrap; }
+    .quick-shortcuts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 4px; }
+    @media (max-width: 520px) { .quick-shortcuts { grid-template-columns: repeat(2, 1fr); } }
+    .shortcut-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 15px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); background: var(--bg-surface); color: var(--ink); font-family: 'Inter', sans-serif; text-align: left; cursor: pointer; box-shadow: var(--shadow-card); transition: all .28s var(--ease-out-expo); min-width: 0; }
+    .shortcut-btn:hover { border-color: var(--border-gold); transform: translateY(-2px); box-shadow: var(--shadow-float); }
+    .shortcut-btn:active { transform: scale(.98); }
+    .shortcut-btn svg { color: var(--gold); }
+    .shortcut-btn strong { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.12rem; font-weight: 600; line-height: 1.1; }
+    .shortcut-btn small { font-size: .72rem; line-height: 1.35; color: var(--ink-muted); }
+    .today-novena { margin-top: 18px; padding: 22px; border-radius: var(--radius-lg); border: 1px solid var(--border-gold); background: linear-gradient(145deg, var(--navy) 0%, var(--navy-mid) 100%); color: #F6F1E7; box-shadow: var(--shadow-float); position: relative; overflow: hidden; }
+    .today-novena::after { content: ""; position: absolute; right: -46px; top: -46px; width: 150px; height: 150px; border-radius: 50%; border: 1px solid rgba(200,170,110,.35); box-shadow: 0 0 0 18px rgba(200,170,110,.06), 0 0 0 38px rgba(200,170,110,.04); pointer-events: none; }
+    .today-novena h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.55rem, 4vw, 2.05rem); font-weight: 600; line-height: 1.12; margin: 6px 0 8px; max-width: 22ch; position: relative; z-index: 1; }
+    .today-novena p { margin: 0 0 16px; color: rgba(246,241,231,.78); font-size: .9rem; line-height: 1.6; max-width: 56ch; position: relative; z-index: 1; }
+    .today-novena .micro-label { color: #E2C58A; }
+    .novena-progress { height: 7px; border-radius: 99px; background: var(--bg-beige); overflow: hidden; margin: 12px 0 6px; }
+    .novena-progress > span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--gold-deep), var(--gold-light)); transition: width .5s var(--ease-out-expo); }
+    .novena-night { padding: 22px; margin-bottom: 16px; position: relative; }
+    .novena-night.is-today { border-color: var(--gold); box-shadow: var(--shadow-float); }
+    .novena-night.is-today::before { content: ""; position: absolute; left: 0; top: 18px; bottom: 18px; width: 3px; border-radius: 0 3px 3px 0; background: var(--gold); }
+    .novena-night.is-done { opacity: .82; }
+    .novena-night-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .novena-night h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.15; margin: 4px 0 2px; color: var(--ink); }
+    .novena-antiphon { font-family: 'Lora', Georgia, serif; font-style: italic; color: var(--gold-deep); font-size: .96rem; }
+    .novena-block { margin-top: 14px; padding-top: 13px; border-top: 1px solid var(--border-hairline); }
+    .novena-block p { margin: 5px 0 0; color: var(--ink-secondary); line-height: 1.75; font-size: .94rem; }
+    .novena-prayer { font-family: 'Lora', Georgia, serif; font-style: italic; }
+    .novena-check-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 10px 15px; border-radius: 999px; border: 1px solid var(--border-gold); background: var(--gold-wash); color: var(--gold-deep); font-family: 'Inter', sans-serif; font-size: .8rem; font-weight: 600; cursor: pointer; transition: all .25s var(--ease-out-expo); }
+    .novena-check-btn:hover { transform: translateY(-1px); border-color: var(--gold); }
+    .novena-check-btn[aria-pressed="true"] { background: var(--navy); color: #F6F1E7; border-color: var(--navy); }
+    body.vesper-mode .novena-check-btn[aria-pressed="true"] { background: var(--gold); color: #0B1526; border-color: var(--gold); }
+    .novena-status-card { padding: 24px 22px; margin-bottom: 20px; border-color: var(--border-gold); background: linear-gradient(180deg, var(--bg-surface), var(--bg-beige-soft)); }
   </style>
 </head>
 <body class="font-md">
@@ -1578,6 +1623,11 @@
             <i data-lucide="feather" style="width: 18px; height: 18px;"></i>
             <span>Lectio Divina</span>
             <span class="nav-badge" id="sidebarHighlightsBadge">0</span>
+          </button>
+          <button class="side-nav-btn" data-tab="novena" type="button">
+            <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
+            <span>Novena de Natal</span>
+            <span class="nav-badge" id="sidebarNovenaBadge">9</span>
           </button>
           <button class="side-nav-btn" data-tab="biblia" type="button">
             <i data-lucide="library" style="width: 18px; height: 18px;"></i>
@@ -1704,6 +1754,27 @@
                 </button>
               </div>
             </article>
+
+            <div id="todayNovenaCard"></div>
+
+            <nav class="quick-shortcuts" aria-label="Atalhos rápidos">
+              <button class="shortcut-btn" data-tab="lectio" type="button">
+                <i data-lucide="feather" style="width: 19px; height: 19px;"></i>
+                <strong>Lectio Divina</strong><small>Reze o Evangelho em quatro degraus</small>
+              </button>
+              <button class="shortcut-btn" data-tab="novena" type="button">
+                <i data-lucide="sparkles" style="width: 19px; height: 19px;"></i>
+                <strong>Novena</strong><small>Nove noites até a manjedoura</small>
+              </button>
+              <button class="shortcut-btn" data-tab="biblia" type="button">
+                <i data-lucide="library" style="width: 19px; height: 19px;"></i>
+                <strong>Bíblia Católica</strong><small>Os 73 livros, sempre à mão</small>
+              </button>
+              <button class="shortcut-btn" data-tab="homilia" type="button">
+                <i data-lucide="flame" style="width: 19px; height: 19px;"></i>
+                <strong>Homilia</strong><small>Para viver a Palavra hoje</small>
+              </button>
+            </nav>
 
             <article class="card scripture-card">
               <div class="scripture-header">
@@ -1892,6 +1963,18 @@
             <div id="lectioStepContent"></div>
           </section>
 
+          <!-- TAB: NOVENA DE NATAL E ANTÍFONAS DO Ó -->
+          <section class="tab-panel" id="panel-novena" aria-label="Novena de Natal">
+            <div style="margin-bottom: 18px;">
+              <div class="micro-label">16 a 24 de dezembro · Antífonas do Ó</div>
+              <h1 class="section-heading">Novena de Natal</h1>
+              <p class="subtle-text">Nove noites de preparação para o Natal. De 17 a 23 de dezembro, a Igreja canta as Antífonas do Ó no Magnificat das Vésperas; lidas de trás para frente, suas iniciais latinas formam “Ero Cras” — “Virei amanhã”.</p>
+            </div>
+            <div id="novenaStatus"></div>
+            <div id="novenaNights"></div>
+            <p class="subtle-text" style="font-size: 0.78rem; margin-top: 4px;">Temas e ordem das antífonas conforme o roteiro preparado a partir da CNBB (<a class="source-link" href="https://www.cnbb.org.br/antifonas-do-o/" target="_blank" rel="noopener noreferrer">Antífonas do Ó</a> e <a class="source-link" href="https://www.cnbb.org.br/novena-de-natal-6/" target="_blank" rel="noopener noreferrer">Novena de Natal</a>). As leituras breves, intenções e orações de cada noite foram escritas para o Verbum.</p>
+          </section>
+
           <!-- TAB 5: BÍBLIA CATÓLICA COMPLETA (73 LIVROS) -->
           <section class="tab-panel" id="panel-biblia" aria-label="Bíblia Católica Completa">
             <div style="margin-bottom: 18px;">
@@ -1984,6 +2067,10 @@
       <button class="bottom-tab" data-tab="lectio" type="button">
         <i data-lucide="feather" style="width: 20px; height: 20px;"></i>
         <span>Lectio</span>
+      </button>
+      <button class="bottom-tab" data-tab="novena" type="button">
+        <i data-lucide="sparkles" style="width: 20px; height: 20px;"></i>
+        <span>Novena</span>
       </button>
       <button class="bottom-tab" data-tab="biblia" type="button">
         <i data-lucide="library" style="width: 20px; height: 20px;"></i>
@@ -3729,6 +3816,150 @@
         renderExplicado();
         renderHomilia();
         renderLectio();
+        renderNovena();
+        renderTodayNovena();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+
+      /* ===== Novena de Natal e Antífonas do Ó (16–24/12/2026) ===== */
+      const NOVENA_STORAGE_KEY = 'verbum_novena_2026_v1';
+      const NOVENA_NIGHTS = [
+        { date: '2026-12-16', theme: 'Abertura da Novena — nove noites até a manjedoura', antiphon: '', reading: 'Faltam nove noites para o Natal. A Igreja conta assim porque a espera também se reza: cada noite aproxima o coração da manjedoura e ensina a desejar, não apenas a aguardar.', intention: 'Por quem chega a este Natal cansado, para que a espera devolva esperança.', prayer: 'Senhor Jesus, que vindes ao nosso encontro, acendei em nós o desejo de vos receber. Preparai a nossa casa interior nestas nove noites. Amém.' },
+        { date: '2026-12-17', theme: 'Ó Sabedoria', antiphon: 'O Sapientia', reading: 'A Igreja chama Jesus de Sabedoria: não um saber frio, mas a luz que ordena a vida e mostra o caminho quando tudo parece confuso.', intention: 'Por quem precisa decidir algo importante, para que escute a voz de Deus antes do ruído.', prayer: 'Ó Sabedoria que saístes da boca do Altíssimo, vinde ensinar-nos o caminho da prudência e da paz. Amém.' },
+        { date: '2026-12-18', theme: 'Ó Adonai', antiphon: 'O Adonai', reading: 'Na sarça ardente, Deus se revelou a Moisés como presença que liberta. Hoje a Igreja chama Jesus de Adonai, o Senhor que guia o seu povo para fora da escravidão.', intention: 'Por quem se sente preso a um hábito, a uma dívida ou a um medo, para que encontre libertação.', prayer: 'Ó Adonai, guia da casa de Israel, vinde libertar-nos com o vosso braço estendido e conduzi-nos à vida nova. Amém.' },
+        { date: '2026-12-19', theme: 'Ó Raiz de Jessé', antiphon: 'O Radix Jesse', reading: 'Uma raiz antiga, um broto novo. De uma história longa e ferida, Deus faz nascer vida: a promessa não morreu, estava apenas escondida na terra.', intention: 'Pelas famílias, para que das raízes feridas nasça reconciliação.', prayer: 'Ó Raiz de Jessé, sinal levantado para os povos, vinde fazer florescer em nós o que parecia seco. Amém.' },
+        { date: '2026-12-20', theme: 'Ó Chave de Davi', antiphon: 'O Clavis David', reading: 'Existe uma chave que abre e ninguém fecha. Cristo abre portas que o medo, a culpa e o passado tentaram trancar para sempre.', intention: 'Por quem espera uma porta se abrir no trabalho, na saúde ou na vida espiritual.', prayer: 'Ó Chave de Davi, vinde abrir as prisões do nosso coração e conduzi-nos para a liberdade dos filhos de Deus. Amém.' },
+        { date: '2026-12-21', theme: 'Ó Sol Nascente', antiphon: 'O Oriens', reading: 'Na noite mais longa do ano, a Igreja chama Jesus de Sol Nascente. A fé não nega a escuridão: anuncia que ela não terá a última palavra.', intention: 'Por quem atravessa uma noite longa de tristeza ou doença, para que veja a aurora.', prayer: 'Ó Sol Nascente, esplendor da luz eterna, vinde iluminar os que jazem nas trevas e na sombra da morte. Amém.' },
+        { date: '2026-12-22', theme: 'Ó Rei das Nações', antiphon: 'O Rex Gentium', reading: 'Um Rei desejado por todos os povos — mas nasceu numa manjedoura. O reino de Cristo começa pequeno, pobre e perto de quem ninguém vê.', intention: 'Pela paz entre os povos e por quem governa, para que sirvam à vida e à justiça.', prayer: 'Ó Rei das Nações, pedra angular que unis os povos, vinde reinar em nós com mansidão e verdade. Amém.' },
+        { date: '2026-12-23', theme: 'Ó Emanuel', antiphon: 'O Emmanuel', reading: 'Emanuel quer dizer Deus conosco. Amanhã, Ele vem — não como ideia distante, mas como presença que fica.', intention: 'Por quem se sente sozinho neste Natal, para que experimente a companhia de Deus e de irmãos.', prayer: 'Ó Emanuel, nosso Rei e Legislador, vinde salvar-nos, Senhor nosso Deus, e ficai conosco. Amém.' },
+        { date: '2026-12-24', theme: 'Véspera de Natal — “Ero Cras: virei amanhã”', antiphon: '', reading: 'Sete nomes escondiam uma promessa: “Virei amanhã”. E amanhã é Natal. A espera termina em adoração diante do Menino.', intention: 'Por todas as intenções rezadas nestas nove noites, entregues agora ao Menino Jesus.', prayer: 'Menino Jesus, que vindes nascer entre nós, recebei o nosso coração como manjedoura. Ficai conosco, hoje e sempre. Amém.' }
+      ];
+
+      function novenaProgress() {
+        try {
+          const raw = localStorage.getItem(NOVENA_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return (parsed && typeof parsed === 'object') ? parsed : {};
+        } catch (e) { return {}; }
+      }
+
+      function novenaTodayIndex(todayIso) {
+        return NOVENA_NIGHTS.findIndex(function (n) { return n.date === todayIso; });
+      }
+
+      function novenaStatusInfo(todayIso) {
+        const idx = novenaTodayIndex(todayIso);
+        if (idx >= 0) return { phase: 'during', index: idx };
+        if (todayIso < NOVENA_NIGHTS[0].date) {
+          const ms = new Date(NOVENA_NIGHTS[0].date + 'T12:00:00') - new Date(todayIso + 'T12:00:00');
+          return { phase: 'before', days: Math.round(ms / 86400000) };
+        }
+        return { phase: 'after' };
+      }
+
+      function renderNovena() {
+        const statusHost = document.getElementById('novenaStatus');
+        const nightsHost = document.getElementById('novenaNights');
+        if (!statusHost || !nightsHost) return;
+        const todayIso = getTodayIso();
+        const info = novenaStatusInfo(todayIso);
+        const progress = novenaProgress();
+        const doneCount = NOVENA_NIGHTS.filter(function (n) { return progress[n.date]; }).length;
+        const badge = document.getElementById('sidebarNovenaBadge');
+        if (badge) badge.textContent = doneCount + '/9';
+
+        let statusTitle, statusText;
+        if (info.phase === 'during') {
+          statusTitle = 'Hoje é a noite ' + (info.index + 1) + ' de 9';
+          statusText = 'Tema de hoje: ' + NOVENA_NIGHTS[info.index].theme + '. Reze a leitura breve, a intenção e a oração da noite — e marque como rezada ao terminar.';
+        } else if (info.phase === 'before') {
+          statusTitle = info.days === 1 ? 'Começa amanhã' : 'Faltam ' + info.days + ' dias';
+          statusText = 'A Novena de Natal começa em 16 de dezembro. Você já pode conhecer as nove noites e preparar o coração; o destaque de cada dia aparece automaticamente durante o período.';
+        } else {
+          statusTitle = 'Novena concluída';
+          statusText = 'O período de 16 a 24 de dezembro terminou. Você pode rever as nove noites e as suas marcações quando quiser.';
+        }
+        statusHost.innerHTML =
+          '<article class="card novena-status-card">' +
+            '<div class="micro-label">Sua caminhada</div>' +
+            '<h2 class="font-display" style="font-size: 1.65rem; font-weight: 600; margin: 4px 0 6px; color: var(--ink);">' + statusTitle + '</h2>' +
+            '<p class="subtle-text" style="margin: 0;">' + statusText + '</p>' +
+            '<div class="novena-progress" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="' + doneCount + '" aria-label="Noites rezadas"><span style="width: ' + Math.round(doneCount / 9 * 100) + '%"></span></div>' +
+            '<div style="font-size: 0.76rem; color: var(--ink-muted);">' + doneCount + ' de 9 noites rezadas neste aparelho</div>' +
+          '</article>';
+
+        nightsHost.innerHTML = NOVENA_NIGHTS.map(function (night, i) {
+          const isToday = info.phase === 'during' && info.index === i;
+          const done = !!progress[night.date];
+          const dateLabel = new Date(night.date + 'T12:00:00').toLocaleDateString('pt-BR', { weekday: 'short', day: '2-digit', month: 'short' });
+          return '<article class="card novena-night' + (isToday ? ' is-today' : '') + (done ? ' is-done' : '') + '" id="novena-night-' + (i + 1) + '">' +
+            '<div class="novena-night-head"><div>' +
+              '<div class="micro-label">Noite ' + (i + 1) + ' · ' + dateLabel + (isToday ? ' · Hoje' : '') + '</div>' +
+              '<h3>' + night.theme + '</h3>' +
+              (night.antiphon ? '<div class="novena-antiphon">Antífona do Ó — ' + night.antiphon + '</div>' : '') +
+            '</div>' + (done ? '<span class="nav-badge">Rezada</span>' : '') + '</div>' +
+            '<div class="novena-block"><div class="micro-label">Leitura breve</div><p>' + night.reading + '</p></div>' +
+            '<div class="novena-block"><div class="micro-label">Intenção da noite</div><p>' + night.intention + '</p></div>' +
+            '<div class="novena-block"><div class="micro-label">Oração da noite</div><p class="novena-prayer">' + night.prayer + '</p></div>' +
+            '<button class="novena-check-btn" type="button" data-novena-toggle="' + night.date + '" aria-pressed="' + done + '">' +
+              '<i data-lucide="' + (done ? 'check' : 'sparkles') + '" style="width: 15px; height: 15px;"></i>' +
+              '<span>' + (done ? 'Noite rezada' : 'Marcar como rezada') + '</span>' +
+            '</button>' +
+          '</article>';
+        }).join('');
+
+        nightsHost.querySelectorAll('[data-novena-toggle]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const date = btn.getAttribute('data-novena-toggle');
+            const next = novenaProgress();
+            if (next[date]) { delete next[date]; } else { next[date] = true; }
+            try { localStorage.setItem(NOVENA_STORAGE_KEY, JSON.stringify(next)); } catch (e) {}
+            renderNovena();
+            renderTodayNovena();
+          });
+        });
+        if (window.lucide) window.lucide.createIcons();
+      }
+
+      function renderTodayNovena() {
+        const host = document.getElementById('todayNovenaCard');
+        if (!host) return;
+        const todayIso = getTodayIso();
+        const info = novenaStatusInfo(todayIso);
+        let eyebrow, title, text, cta;
+        if (info.phase === 'during') {
+          const night = NOVENA_NIGHTS[info.index];
+          eyebrow = 'Novena de Natal · Noite ' + (info.index + 1) + ' de 9';
+          title = night.theme;
+          text = night.intention;
+          cta = 'Rezar a noite de hoje';
+        } else if (info.phase === 'before') {
+          eyebrow = 'Novena de Natal · 16 a 24 de dezembro';
+          title = info.days === 1 ? 'Amanhã começa a Novena' : 'Faltam ' + info.days + ' dias para a Novena';
+          text = 'Nove noites de preparação para o Natal, com as Antífonas do Ó de 17 a 23 de dezembro. Conheça o caminho e prepare o coração.';
+          cta = 'Conhecer as nove noites';
+        } else {
+          host.innerHTML = '';
+          return;
+        }
+        host.innerHTML =
+          '<article class="today-novena">' +
+            '<div class="micro-label">' + eyebrow + '</div>' +
+            '<h2>' + title + '</h2>' +
+            '<p>' + text + '</p>' +
+            '<button class="btn-primary" type="button" id="btnOpenNovenaToday" style="position: relative; z-index: 1;">' +
+              '<i data-lucide="sparkles" style="width: 15px; height: 15px;"></i><span>' + cta + '</span>' +
+            '</button>' +
+          '</article>';
+        const btn = document.getElementById('btnOpenNovenaToday');
+        if (btn) btn.addEventListener('click', function () {
+          switchTab('novena');
+          if (info.phase === 'during') {
+            const el = document.getElementById('novena-night-' + (info.index + 1));
+            if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+          }
+        });
         if (window.lucide) window.lucide.createIcons();
       }
 
@@ -3743,6 +3974,7 @@
         if (tabName === 'explicado') renderExplicado();
         if (tabName === 'homilia') renderHomilia();
         if (tabName === 'lectio') renderLectio();
+        if (tabName === 'novena') renderNovena();
         if (tabName === 'biblia' && !state.bible.activeBook) renderBibleLibrary();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -4187,6 +4419,9 @@
         if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
           navigator.serviceWorker.register('/sw.js').catch(function () {});
         }
+
+        renderNovena();
+        renderTodayNovena();
 
         // Auto-load today's live liturgy from the full-year API on startup
         loadLiturgyForDate(getTodayIso(), false);
