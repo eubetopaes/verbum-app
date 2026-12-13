@@ -1593,9 +1593,17 @@
     .chapter-pill { min-width:44px; }
     :root { --ink-muted:#5F574C; }
     body.vesper-mode { --ink-muted:#B8C0CF; }
-    .credits-footer { margin-top: 28px; padding: 20px 22px; border-top: 1px solid var(--border-hairline); color: var(--ink-muted); font-size: 0.78rem; line-height: 1.65; }
+    .credits-footer { margin-top: 28px; padding: 14px 22px; border-top: 1px solid var(--border-hairline); color: var(--ink-muted); font-size: 0.78rem; line-height: 1.65; }
     .credits-footer strong { color: var(--ink-secondary); }
     .credits-footer p { margin: 0 0 8px; }
+    .credits-details { margin: 0 0 8px; }
+    .credits-details > summary { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 4px 2px; color: var(--gold-deep); cursor: pointer; list-style: none; border-bottom: 1px solid var(--border-gold); }
+    .credits-details > summary::-webkit-details-marker { display: none; }
+    .credits-details > summary::after { content: "▸"; font-size: 0.72rem; line-height: 1; transition: transform 0.2s var(--ease-out-expo); }
+    .credits-details[open] > summary::after { transform: rotate(90deg); }
+    .credits-details > summary:hover { opacity: 0.78; }
+    .credits-details > summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+    .credits-body { padding-top: 8px; }
 
     /* ===== Onda 3: Terço, orações, exame e Liturgia das Horas ===== */
     .bottom-nav { grid-template-columns: repeat(7, 1fr); padding-left: 2px; padding-right: 2px; }
@@ -2177,13 +2185,18 @@
             </div>
           </section>
 
-          <footer class="credits-footer" aria-label="Créditos e fontes">
-            <p><strong>Créditos e fontes.</strong> Textos da liturgia diária conforme a Liturgia Diária da CNBB, acessados por API pública (<a class="source-link" href="https://liturgiadiaria.edicoescnbb.com.br/" target="_blank" rel="noopener noreferrer">Edições CNBB</a> · <a class="source-link" href="https://github.com/Dancrf/liturgia-diaria" target="_blank" rel="noopener noreferrer">API liturgia-diaria</a>). Confira sempre as leituras no folheto da sua paróquia.</p>
+          <footer class="credits-footer">
+            <details class="credits-details">
+              <summary>Créditos e fontes</summary>
+              <div class="credits-body">
+            <p>Textos da liturgia diária conforme a Liturgia Diária da CNBB, acessados por API pública (<a class="source-link" href="https://liturgiadiaria.edicoescnbb.com.br/" target="_blank" rel="noopener noreferrer">Edições CNBB</a> · <a class="source-link" href="https://github.com/Dancrf/liturgia-diaria" target="_blank" rel="noopener noreferrer">API liturgia-diaria</a>). Confira sempre as leituras no folheto da sua paróquia.</p>
             <p>Texto bíblico: tradução do Pe. Manuel de Matos Soares, acessada pelo acervo <a class="source-link" href="https://github.com/Dancrf/biblia-db" target="_blank" rel="noopener noreferrer">Dancrf/biblia-db</a>.</p>
             <p>Arte do dia: imagens do <a class="source-link" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. <span id="artCredit">Autor e licença aparecem na legenda da imagem quando os metadados estão disponíveis.</span></p>
             <p>Celebração/santo do dia: calendário litúrgico via <a class="source-link" href="https://oraetlabora.com.br/desenvolvedores" target="_blank" rel="noopener noreferrer">API Ora et Labora</a>, com ponte para o <a class="source-link" href="https://www.instagram.com/santodeperto.br/" target="_blank" rel="noopener noreferrer">@santodeperto.br</a>.</p>
             <p>Terço e orações: textos tradicionais da oração católica em português (o Ato de Contrição e as orações das refeições são formas adaptadas, como indicadas no app); meditações dos mistérios, perguntas do exame e orações de abertura/conclusão das Horas foram escritas para o VERBUM. Os salmos das Horas abrem na Bíblia do próprio app.</p>
             <p>Novena de Natal e Antífonas do Ó: temas e ordem conforme a CNBB; leituras breves, intenções e orações da noite foram escritas para o VERBUM.</p>
+              </div>
+            </details>
             <p><a class="source-link" href="/privacy.html">Política de Privacidade</a> · <a class="source-link" href="/terms.html">Termos de Uso</a></p>
             <p>Seus grifos, anotações, exame, progresso do Terço e da Novena ficam só neste aparelho. <button type="button" class="btn-outline" id="btnEraseMyData" style="padding:7px 13px;font-size:.76rem">Apagar meus dados neste aparelho</button></p>
           </footer>
