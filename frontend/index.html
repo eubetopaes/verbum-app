@@ -1842,6 +1842,10 @@
                   <i data-lucide="volume-2" style="width: 15px; height: 15px;"></i>
                   <span id="speakBtnLabel">Ouvir Evangelho</span>
                 </button>
+                <button class="btn-ghost-dark" id="btnShareGospel" type="button">
+                  <i data-lucide="instagram" style="width: 15px; height: 15px;"></i>
+                  <span>Compartilhar</span>
+                </button>
                 <button class="btn-ghost-dark" id="btnCopyGospel" type="button">
                   <i data-lucide="share-2" style="width: 15px; height: 15px;"></i>
                   <span>Copiar</span>
@@ -5270,6 +5274,111 @@
         });
 
         document.getElementById('btnSpeakGospel').addEventListener('click', toggleSpeech);
+
+
+      // Compartilhar Evangelho do dia para Stories (arte 1080x1920 em canvas)
+      function wrapCanvasText(ctx, text, maxWidth) {
+        const words = String(text || '').split(/\s+/).filter(Boolean);
+        const lines = []; let line = '';
+        words.forEach(function (w) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
+          else line = test;
+        });
+        if (line) lines.push(line);
+        return lines;
+      }
+      function drawStoryOrnament(ctx, x, y, flipX, flipY) {
+        ctx.save(); ctx.translate(x, y); ctx.scale(flipX, flipY);
+        ctx.strokeStyle = '#C8AA6E'; ctx.fillStyle = '#C8AA6E'; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(0, 150); ctx.quadraticCurveTo(6, 40, 90, 8); ctx.quadraticCurveTo(40, 30, 34, 96); ctx.stroke();
+        for (let i = 0; i < 6; i++) {
+          const t = i / 5, lx = 14 + t * 92, ly = 118 - t * 96;
+          ctx.save(); ctx.translate(lx, ly); ctx.rotate(-0.7 + t * 0.5);
+          ctx.beginPath(); ctx.ellipse(16, 0, 18, 6, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+        }
+        ctx.beginPath(); ctx.arc(6, 6, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }
+      async function buildGospelStoryPng(day) {
+        try { await document.fonts.ready; } catch (e) {}
+        const W = 1080, H = 1920;
+        const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
+        const ctx = canvas.getContext('2d');
+        const grad = ctx.createRadialGradient(W/2, H*0.42, 120, W/2, H*0.5, 1150);
+        grad.addColorStop(0, '#16305A'); grad.addColorStop(0.55, '#0F1D33'); grad.addColorStop(1, '#0A1526');
+        ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+        // luz dourada suave
+        const glow = ctx.createRadialGradient(W/2, H*0.52, 40, W/2, H*0.52, 560);
+        glow.addColorStop(0, 'rgba(226,197,138,0.20)'); glow.addColorStop(1, 'rgba(226,197,138,0)');
+        ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+        // moldura dourada dupla
+        ctx.strokeStyle = '#C8AA6E'; ctx.lineWidth = 3; ctx.strokeRect(46, 46, W-92, H-92);
+        ctx.lineWidth = 1; ctx.strokeRect(62, 62, W-124, H-124);
+        drawStoryOrnament(ctx, 70, 70, 1, 1); drawStoryOrnament(ctx, W-70, 70, -1, 1);
+        drawStoryOrnament(ctx, 70, H-70, 1, -1); drawStoryOrnament(ctx, W-70, H-70, -1, -1);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#E2C58A';
+        ctx.font = '600 54px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('E V A N G E L H O   D O   D I A', W/2, 250);
+        ctx.strokeStyle = 'rgba(200,170,110,0.7)'; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(W/2-190, 292); ctx.lineTo(W/2+190, 292); ctx.stroke();
+        ctx.beginPath(); ctx.arc(W/2, 292, 5, 0, Math.PI*2); ctx.fillStyle = '#C8AA6E'; ctx.fill();
+        const datePart = String(day.dateLabel || '').split(' · ')[0];
+        ctx.fillStyle = '#F6F1E7'; ctx.font = '500 42px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText(datePart, W/2, 378);
+        ctx.font = 'italic 500 44px "Cormorant Garamond", Georgia, serif'; ctx.fillStyle = '#E2C58A';
+        wrapCanvasText(ctx, day.title || '', 820).slice(0,2).forEach(function(l,i){ ctx.fillText(l, W/2, 452 + i*54); });
+        // versículo real: trecho curto representativo do Evangelho carregado
+        const verses = (day.verses || []).map(function(v){ return String(v.text||'').trim(); }).filter(Boolean);
+        let quote = verses.find(function(t){ return t.length >= 60 && t.length <= 220; }) || verses[0] || '';
+        if (quote.length > 240) quote = quote.slice(0, 237).trim() + '…';
+        let size = 76, lines = [];
+        while (size >= 44) {
+          ctx.font = '600 ' + size + 'px "Cormorant Garamond", Georgia, serif';
+          lines = wrapCanvasText(ctx, quote, 840);
+          if (lines.length * size * 1.28 <= 640) break;
+          size -= 6;
+        }
+        ctx.fillStyle = '#F6F1E7';
+        const startY = H*0.52 - (lines.length * size * 1.28)/2 + size*0.8;
+        lines.forEach(function(l,i){ ctx.fillText(l, W/2, startY + i*size*1.28); });
+        ctx.font = 'italic 500 46px "Cormorant Garamond", Georgia, serif'; ctx.fillStyle = '#E2C58A';
+        ctx.fillText(day.ref || '', W/2, startY + lines.length*size*1.28 + 70);
+        // rodapé VERBUM assinatura
+        ctx.strokeStyle = 'rgba(200,170,110,0.7)';
+        ctx.beginPath(); ctx.moveTo(150, H-215); ctx.lineTo(W-150, H-215); ctx.stroke();
+        ctx.textAlign = 'left'; ctx.fillStyle = '#F6F1E7';
+        ctx.font = '600 72px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('VERBUM', 150, H-128);
+        const vw = ctx.measureText('VERBUM').width;
+        ctx.strokeStyle = 'rgba(200,170,110,0.8)'; ctx.beginPath();
+        ctx.moveTo(150+vw+34, H-178); ctx.lineTo(150+vw+34, H-118); ctx.stroke();
+        ctx.font = '400 30px Inter, sans-serif'; ctx.fillStyle = 'rgba(246,241,231,0.85)';
+        ctx.fillText('verbum-app-frontend.vercel.app', 150+vw+58, H-136);
+        return new Promise(function(resolve){ canvas.toBlob(resolve, 'image/png'); });
+      }
+      async function shareGospelStory() {
+        const day = state.currentData;
+        if (!day || !day.verses || !day.verses.length) { showToast('Evangelho ainda carregando.'); return; }
+        try {
+          const blob = await buildGospelStoryPng(day);
+          if (!blob) throw new Error('png');
+          const file = new File([blob], 'evangelho-do-dia-verbum.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: 'Evangelho do dia — Verbum' });
+          } else {
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+            setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+            showToast('Imagem baixada. Poste nos Stories do Instagram.');
+          }
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+          showToast('Não foi possível gerar a imagem agora.');
+        }
+      }
+
+        document.getElementById('btnShareGospel').addEventListener('click', shareGospelStory);
 
         document.getElementById('btnCopyGospel').addEventListener('click', function () {
           const day = state.currentData;
