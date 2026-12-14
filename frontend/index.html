@@ -5288,69 +5288,42 @@
         if (line) lines.push(line);
         return lines;
       }
-      function storyLeaf(ctx,x,y,ang,len,wid){
-        ctx.save();ctx.translate(x,y);ctx.rotate(ang);
-        ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(len*.45,-wid,len,0);ctx.quadraticCurveTo(len*.45,wid,0,0);ctx.fill();
-        ctx.strokeStyle='rgba(11,42,91,.55)';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(3,0);ctx.lineTo(len-4,0);ctx.stroke();ctx.restore();
-      }
-      function storyFlower(ctx,x,y,r){
-        ctx.save();ctx.translate(x,y);
-        for(let i=0;i<6;i++){ctx.save();ctx.rotate(i*Math.PI/3);ctx.beginPath();ctx.ellipse(r*.62,0,r*.62,r*.3,0,0,Math.PI*2);ctx.fill();ctx.restore();}
-        ctx.fillStyle='#0C2F63';ctx.beginPath();ctx.arc(0,0,r*.28,0,Math.PI*2);ctx.fill();ctx.restore();
-      }
-      function drawStoryCorner(ctx,x,y,fx,fy){
-        ctx.save();ctx.translate(x,y);ctx.scale(fx,fy);
-        ctx.strokeStyle='#D9B96A';ctx.fillStyle='#D9B96A';ctx.lineWidth=3;ctx.lineCap='round';
-        // volutas principais
-        [[58,58,42],[118,42,26],[42,118,26],[170,34,15],[34,170,15]].forEach(function(c){
-          ctx.beginPath();ctx.arc(c[0],c[1],c[2],Math.PI*.15,Math.PI*1.85);ctx.stroke();
-          ctx.beginPath();ctx.arc(c[0],c[1],c[2]*.55,Math.PI*1.1,Math.PI*2.7);ctx.stroke();
+      function loadStoryFrame() {
+        return new Promise(function(resolve) {
+          function done() {
+            if (!window.__VERBUM_STORY_FRAME) { resolve(null); return; }
+            const img = new Image();
+            img.onload = function(){ resolve(img); };
+            img.onerror = function(){ resolve(null); };
+            img.src = window.__VERBUM_STORY_FRAME;
+          }
+          if (window.__VERBUM_STORY_FRAME) { done(); return; }
+          const script = document.createElement('script');
+          script.src = '/assets/story-frame.js';
+          script.onload = done;
+          script.onerror = function(){ resolve(null); };
+          document.head.appendChild(script);
         });
-        ctx.beginPath();ctx.moveTo(8,230);ctx.bezierCurveTo(30,120,70,55,230,8);ctx.stroke();
-        ctx.beginPath();ctx.moveTo(8,270);ctx.bezierCurveTo(18,150,55,80,150,30);ctx.quadraticCurveTo(210,8,270,8);ctx.stroke();
-        // folhas ao longo dos ramos
-        for(let i=0;i<7;i++){const t=i/6;storyLeaf(ctx,26+t*205,205-t*180,-.75+t*.55,44-t*12,11);}
-        for(let i=0;i<5;i++){const t=i/4;storyLeaf(ctx,70+t*150,34-t*8,-.25+t*.35,36,9);storyLeaf(ctx,34-t*8,70+t*150,1.25-t*.35,36,9);}
-        storyFlower(ctx,58,58,17);storyFlower(ctx,150,36,11);storyFlower(ctx,36,150,11);storyFlower(ctx,215,26,8);storyFlower(ctx,26,215,8);
-        ctx.restore();
-      }
-      function drawStorySide(ctx,x,y,fx){
-        ctx.save();ctx.translate(x,y);ctx.scale(fx,1);ctx.strokeStyle='#D9B96A';ctx.fillStyle='#D9B96A';ctx.lineWidth=3;
-        ctx.beginPath();ctx.arc(28,0,30,-Math.PI*.75,Math.PI*.75);ctx.stroke();
-        ctx.beginPath();ctx.arc(28,0,16,Math.PI*.6,Math.PI*2.2);ctx.stroke();
-        for(let i=-2;i<=2;i++)storyLeaf(ctx,18,i*34,-.5+i*.25,42,10);
-        storyFlower(ctx,30,0,13);ctx.restore();
-      }
-      function drawStoryDivider(ctx,cx,y,w){
-        ctx.save();ctx.strokeStyle='rgba(217,185,106,.85)';ctx.fillStyle='#D9B96A';ctx.lineWidth=1.6;
-        ctx.beginPath();ctx.moveTo(cx-w,y);ctx.lineTo(cx-42,y);ctx.moveTo(cx+42,y);ctx.lineTo(cx+w,y);ctx.stroke();
-        ctx.beginPath();ctx.moveTo(cx,y-13);ctx.quadraticCurveTo(cx+16,y,cx,y+13);ctx.quadraticCurveTo(cx-16,y,cx,y-13);ctx.fill();
-        storyLeaf(ctx,cx-38,y,Math.PI,30,8);storyLeaf(ctx,cx+38,y,0,30,8);ctx.restore();
       }
       async function buildGospelStoryPng(day) {
         try { await document.fonts.ready; } catch (e) {}
         const W = 1080, H = 1920;
         const canvas = document.createElement('canvas'); canvas.width = W; canvas.height = H;
         const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#0C2F63'; ctx.fillRect(0, 0, W, H);
-        ctx.strokeStyle = '#D9B96A'; ctx.lineWidth = 4; ctx.strokeRect(42, 42, W-84, H-84);
-        ctx.lineWidth = 1.4; ctx.strokeRect(58, 58, W-116, H-116);
-        drawStoryCorner(ctx,58,58,1,1);drawStoryCorner(ctx,W-58,58,-1,1);
-        drawStoryCorner(ctx,58,H-58,1,-1);drawStoryCorner(ctx,W-58,H-58,-1,-1);
-        drawStorySide(ctx,42,H/2,1);drawStorySide(ctx,W-42,H/2,-1);
-        drawStoryDivider(ctx,W/2,58,150);drawStoryDivider(ctx,W/2,H-58,150);
-        ctx.textAlign = 'center'; ctx.fillStyle = '#E2C58A';
-        ctx.font = '600 48px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText('E V A N G E L H O   D O   D I A', W/2, 250);
-        drawStoryDivider(ctx, W/2, 292, 190);
+        ctx.fillStyle = '#053765'; ctx.fillRect(0, 0, W, H);
+        const frame = await loadStoryFrame();
+        if (frame) ctx.drawImage(frame, 0, 0, W, H);
+        ctx.textAlign = 'center'; ctx.fillStyle = '#F6F1E7';
+        ctx.font = '600 62px "Cormorant Garamond", Georgia, serif';
+        ctx.fillText('EVANGELHO DO DIA', W/2, 272);
         const datePart = String(day.dateLabel || '').split(' · ')[0];
         ctx.fillStyle = '#F6F1E7'; ctx.font = '500 42px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText(datePart, W/2, 378);
+        ctx.fillText(datePart, W/2, 356);
         ctx.font = 'italic 500 44px "Cormorant Garamond", Georgia, serif'; ctx.fillStyle = '#E2C58A';
-        wrapCanvasText(ctx, day.title || '', 820).slice(0,2).forEach(function(l,i){ ctx.fillText(l, W/2, 452 + i*54); });
+        wrapCanvasText(ctx, day.title || '', 820).slice(0,2).forEach(function(l,i){ ctx.fillText(l, W/2, 430 + i*54); });
         if (state.saintName && String(day.title||'').indexOf(state.saintName) < 0) {
           ctx.font = 'italic 500 36px "Cormorant Garamond", Georgia, serif'; ctx.fillStyle = 'rgba(246,241,231,0.82)';
-          ctx.fillText(state.saintName, W/2, 528);
+          ctx.fillText(state.saintName, W/2, 512);
         }
         // versículo real: trecho curto representativo do Evangelho carregado
         const verses = (day.verses || []).map(function(v){ return String(v.text||'').trim(); }).filter(Boolean);
@@ -5369,15 +5342,17 @@
         ctx.font = 'italic 500 46px "Cormorant Garamond", Georgia, serif'; ctx.fillStyle = '#E2C58A';
         ctx.fillText(day.ref || '', W/2, startY + lines.length*size*1.28 + 70);
         // rodapé VERBUM assinatura
-        drawStoryDivider(ctx, W/2, H-215, 390);
+        ctx.strokeStyle = 'rgba(217,185,106,0.75)'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(185, H-282); ctx.lineTo(W/2-95, H-282);
+        ctx.moveTo(W/2+95, H-282); ctx.lineTo(W-185, H-282); ctx.stroke();
         ctx.textAlign = 'left'; ctx.fillStyle = '#F6F1E7';
         ctx.font = '600 72px "Cormorant Garamond", Georgia, serif';
-        ctx.fillText('VERBUM', 195, H-128);
+        ctx.fillText('VERBUM', 195, H-160);
         const vw = ctx.measureText('VERBUM').width;
         ctx.strokeStyle = 'rgba(200,170,110,0.8)'; ctx.beginPath();
-        ctx.moveTo(195+vw+34, H-178); ctx.lineTo(195+vw+34, H-118); ctx.stroke();
+        ctx.moveTo(195+vw+34, H-212); ctx.lineTo(195+vw+34, H-152); ctx.stroke();
         ctx.font = '400 30px Inter, sans-serif'; ctx.fillStyle = 'rgba(246,241,231,0.85)';
-        ctx.fillText('verbum-app-frontend.vercel.app', 195+vw+58, H-136);
+        ctx.fillText('verbum-app-frontend.vercel.app', 195+vw+58, H-168);
         return new Promise(function(resolve){ canvas.toBlob(resolve, 'image/png'); });
       }
       async function shareGospelStory() {
