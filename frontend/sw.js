@@ -1,9 +1,38 @@
-const SHELL_CACHE = 'verbum-shell-v3';
-const RUNTIME_CACHE = 'verbum-runtime-v3';
+const SHELL_CACHE = 'verbum-shell-v4';
+const RUNTIME_CACHE = 'verbum-runtime-v4';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/privacy.html', '/terms.html', '/robots.txt', '/sitemap.xml'];
+const LITURGY_API = 'https://liturgia.up.railway.app/v2/';
+
+function liturgyUrlsNext7Days() {
+  const urls = [];
+  const today = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const dia = String(d.getDate()).padStart(2, '0');
+    const mes = String(d.getMonth() + 1).padStart(2, '0');
+    urls.push(LITURGY_API + '?dia=' + dia + '&mes=' + mes + '&ano=' + d.getFullYear());
+  }
+  return urls;
+}
+
+// Pré-download garantido da liturgia dos próximos 7 dias (offline da semana).
+// Falha de um dia não derruba os outros nem a instalação.
+function precacheWeekLiturgy() {
+  return caches.open(RUNTIME_CACHE).then((cache) =>
+    Promise.all(liturgyUrlsNext7Days().map((url) =>
+      cache.match(url).then((hit) => hit || fetch(url).then((resp) => {
+        if (resp && resp.ok) return cache.put(url, resp.clone());
+      }).catch(() => {}))
+    ))
+  ).catch(() => {});
+}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)));
+  event.waitUntil(
+    caches.open(SHELL_CACHE)
+      .then((cache) => Promise.all(SHELL_ASSETS.map((a) => cache.add(a).catch(() => {}))))
+      .then(() => precacheWeekLiturgy())
+  );
   self.skipWaiting();
 });
 
@@ -11,7 +40,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
       keys.filter((k) => k !== SHELL_CACHE && k !== RUNTIME_CACHE).map((k) => caches.delete(k))
-    ))
+    )).then(() => precacheWeekLiturgy())
   );
   self.clients.claim();
 });

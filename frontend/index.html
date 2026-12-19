@@ -845,6 +845,10 @@
 
     .verse-item:hover { background: var(--navy-soft); }
     .verse-item.highlighted { background: var(--gold-wash); border-left-color: var(--gold); }
+    .verse-item.speaking-verse { background: var(--navy-soft); border-left-color: var(--gold); box-shadow: inset 0 0 0 1px rgba(200, 170, 110, 0.35); }
+    .verse-item.speaking-verse .verse-num { color: var(--gold); }
+    .speech-extra[hidden] { display: none !important; }
+    .speech-rate-label { font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: center; }
 
     .verse-num {
       font-family: 'Inter', sans-serif;
@@ -1801,6 +1805,10 @@
             <button class="btn-outline" id="btnRetryFetch" type="button" style="padding: 5px 12px; font-size: 0.74rem;">Tentar novamente</button>
           </div>
 
+          <div class="error-banner" id="offlineBanner" role="status">
+            <span id="offlineBannerMsg">Você está offline — mostrando a liturgia salva neste aparelho.</span>
+          </div>
+
           <!-- TAB 1: EVANGELHO DO DIA -->
           <section class="tab-panel active" id="panel-evangelho" aria-label="Evangelho do Dia">
             <div class="liturgical-meta">
@@ -1838,9 +1846,16 @@
                   <i data-lucide="feather" style="width: 15px; height: 15px;"></i>
                   <span>Iniciar Lectio Divina</span>
                 </button>
-                <button class="btn-ghost-dark" id="btnSpeakGospel" type="button">
+                <button class="btn-ghost-dark" id="btnSpeakGospel" type="button" aria-pressed="false" aria-label="Ouvir o Evangelho do dia em voz alta">
                   <i data-lucide="volume-2" style="width: 15px; height: 15px;"></i>
                   <span id="speakBtnLabel">Ouvir Evangelho</span>
+                </button>
+                <button class="btn-ghost-dark speech-extra" id="btnStopSpeech" type="button" hidden aria-label="Parar a leitura do Evangelho">
+                  <i data-lucide="square" style="width: 13px; height: 13px;"></i>
+                  <span>Parar</span>
+                </button>
+                <button class="btn-ghost-dark speech-extra" id="btnSpeechRate" type="button" hidden aria-label="Velocidade da leitura">
+                  <span class="speech-rate-label" id="speechRateLabel">0,9×</span>
                 </button>
                 <button class="btn-ghost-dark" id="btnShareGospel" type="button">
                   <i data-lucide="instagram" style="width: 15px; height: 15px;"></i>
@@ -2202,7 +2217,7 @@
               </div>
             </details>
             <p><a class="source-link" href="/privacy.html">Política de Privacidade</a> · <a class="source-link" href="/terms.html">Termos de Uso</a></p>
-            <p>Seus grifos, anotações, exame, progresso do Terço e da Novena ficam só neste aparelho. <button type="button" class="btn-outline" id="btnEraseMyData" style="padding:7px 13px;font-size:.76rem">Apagar meus dados neste aparelho</button></p>
+            <p>Seus grifos, anotações, exame, progresso do Terço e da Novena ficam só neste aparelho — e a liturgia dos próximos 7 dias fica salva para ler sem internet. <button type="button" class="btn-outline" id="btnExportLocalData" style="padding:7px 13px;font-size:.76rem">Exportar meus dados</button> <label class="btn-outline" for="inputImportLocalData" style="padding:7px 13px;font-size:.76rem;cursor:pointer">Importar meus dados</label><input type="file" id="inputImportLocalData" accept="application/json" hidden /> <button type="button" class="btn-outline" id="btnEraseMyData" style="padding:7px 13px;font-size:.76rem">Apagar meus dados neste aparelho</button></p>
           </footer>
         </div>
       </main>
@@ -3402,15 +3417,177 @@
         }
       }
 
+      /* ===== Ouvir Evangelho: leitura versículo a versículo =====
+         Fala em trechos curtos (o Chrome corta falas longas), pausa e
+         continua do versículo atual, destaca o versículo na tela e
+         prefere voz em português brasileiro do aparelho. */
+      const speech = {
+        mode: 'idle', // idle | playing | paused
+        queue: [],    // [{verseId, versePos, verseTotal, text}]
+        index: 0,
+        verseId: null,
+        gen: 0,       // invalida callbacks de falas canceladas
+        rate: (function () {
+          try {
+            const r = parseFloat(localStorage.getItem('verbum_speech_rate'));
+            return [0.9, 1, 1.15].indexOf(r) >= 0 ? r : 0.9;
+          } catch (e) { return 0.9; }
+        })()
+      };
+
+      function pickPtBrVoice() {
+        try {
+          const voices = window.speechSynthesis.getVoices() || [];
+          const ptBr = voices.filter(function (v) { return /^pt[-_]BR/i.test(v.lang || ''); });
+          const pool = ptBr.length ? ptBr : voices.filter(function (v) { return /^pt/i.test(v.lang || ''); });
+          if (!pool.length) return null;
+          const preferred = ['luciana', 'francisca', 'maria', 'fernanda', 'camila', 'vitoria', 'vitória', 'google português', 'microsoft maria', 'microsoft francisca'];
+          for (let i = 0; i < preferred.length; i++) {
+            const hit = pool.find(function (v) { return (v.name || '').toLowerCase().indexOf(preferred[i]) >= 0; });
+            if (hit) return hit;
+          }
+          return pool.find(function (v) { return v.localService; }) || pool[0];
+        } catch (e) { return null; }
+      }
+      if ('speechSynthesis' in window && window.speechSynthesis.addEventListener) {
+        window.speechSynthesis.addEventListener('voiceschanged', function () { pickPtBrVoice(); });
+      }
+
+      function cleanForSpeech(text) {
+        return String(text || '')
+          .replace(/[\u2020\u2021*\[\]{}<>|_~^]/g, ' ')
+          .replace(/\(\s*\)/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+      }
+
+      function spokenRef(ref) {
+        const books = { Mt: 'segundo Mateus', Mc: 'segundo Marcos', Lc: 'segundo Lucas', Jo: 'segundo João' };
+        const m = String(ref || '').match(/^\s*(Mt|Mc|Lc|Jo)\b/);
+        return m ? books[m[1]] : '';
+      }
+
+      function chunkForSpeech(text) {
+        const clean = cleanForSpeech(text);
+        if (!clean) return [];
+        const sentences = clean.match(/[^.!?;:…]+[.!?;:…]*/g) || [clean];
+        const chunks = [];
+        let cur = '';
+        sentences.forEach(function (sent) {
+          const piece = sent.trim();
+          if (!piece) return;
+          if (piece.length > 220) {
+            if (cur) { chunks.push(cur); cur = ''; }
+            let rest = piece;
+            while (rest.length > 220) {
+              let cut = rest.lastIndexOf(',', 220);
+              if (cut < 80) cut = rest.lastIndexOf(' ', 220);
+              if (cut < 80) cut = 220;
+              chunks.push(rest.slice(0, cut + 1).trim());
+              rest = rest.slice(cut + 1).trim();
+            }
+            if (rest) cur = rest;
+          } else if ((cur + ' ' + piece).trim().length > 220) {
+            chunks.push(cur); cur = piece;
+          } else {
+            cur = (cur + ' ' + piece).trim();
+          }
+        });
+        if (cur) chunks.push(cur);
+        return chunks;
+      }
+
+      function buildSpeechQueue(day) {
+        const queue = [];
+        const intro = 'Proclamação do Evangelho ' + spokenRef(day.ref) + '.';
+        chunkForSpeech(intro).forEach(function (t) { queue.push({ verseId: null, versePos: 0, verseTotal: day.verses.length, text: t }); });
+        day.verses.forEach(function (v, i) {
+          chunkForSpeech(v.text).forEach(function (t) {
+            queue.push({ verseId: v.id, versePos: i + 1, verseTotal: day.verses.length, text: t });
+          });
+        });
+        queue.push({ verseId: null, versePos: day.verses.length, verseTotal: day.verses.length, text: 'Palavra da Salvação. Glória a vós, Senhor.' });
+        return queue;
+      }
+
+      function syncSpeechUi() {
+        const btn = document.getElementById('btnSpeakGospel');
+        const label = document.getElementById('speakBtnLabel');
+        const stopBtn = document.getElementById('btnStopSpeech');
+        const rateBtn = document.getElementById('btnSpeechRate');
+        const rateLabel = document.getElementById('speechRateLabel');
+        const item = speech.queue[speech.index];
+        const progress = item && item.versePos ? ' · ' + item.versePos + '/' + item.verseTotal : '';
+        if (label) {
+          label.textContent = speech.mode === 'playing' ? 'Pausar' + progress
+            : speech.mode === 'paused' ? 'Continuar' + progress
+            : 'Ouvir Evangelho';
+        }
+        if (btn) {
+          btn.classList.toggle('speaking', speech.mode !== 'idle');
+          btn.setAttribute('aria-pressed', speech.mode === 'playing' ? 'true' : 'false');
+        }
+        if (stopBtn) stopBtn.hidden = speech.mode === 'idle';
+        if (rateBtn) rateBtn.hidden = speech.mode === 'idle';
+        if (rateLabel) rateLabel.textContent = String(speech.rate).replace('.', ',') + '×';
+        state.speaking = speech.mode === 'playing';
+      }
+
+      function markSpeakingVerse(verseId, scroll) {
+        speech.verseId = verseId;
+        document.querySelectorAll('#gospelVersesContainer .verse-item').forEach(function (el) {
+          const on = el.getAttribute('data-verse-id') === verseId;
+          el.classList.toggle('speaking-verse', on);
+          if (on && scroll) {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < 90 || rect.bottom > window.innerHeight - 90) {
+              el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          }
+        });
+      }
+
+      function speakCurrent() {
+        const item = speech.queue[speech.index];
+        if (!item) { stopSpeech(); return; }
+        const gen = speech.gen;
+        markSpeakingVerse(item.verseId, true);
+        syncSpeechUi();
+        const utter = new SpeechSynthesisUtterance(item.text);
+        utter.lang = 'pt-BR';
+        utter.rate = speech.rate;
+        utter.pitch = 1;
+        const voice = pickPtBrVoice();
+        if (voice) utter.voice = voice;
+        utter.onend = function () {
+          if (gen !== speech.gen || speech.mode !== 'playing') return;
+          speech.index += 1;
+          speakCurrent();
+        };
+        utter.onerror = function (ev) {
+          if (gen !== speech.gen || speech.mode !== 'playing') return;
+          if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return;
+          speech.index += 1;
+          speakCurrent();
+        };
+        try {
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          stopSpeech();
+          showToast('Não foi possível iniciar o áudio.');
+        }
+      }
+
       function stopSpeech() {
+        speech.gen += 1;
+        speech.mode = 'idle';
+        speech.queue = [];
+        speech.index = 0;
         if (window.speechSynthesis) {
           try { window.speechSynthesis.cancel(); } catch (e) {}
         }
-        state.speaking = false;
-        const btn = document.getElementById('btnSpeakGospel');
-        const label = document.getElementById('speakBtnLabel');
-        if (btn) btn.classList.remove('speaking');
-        if (label) label.textContent = 'Ouvir Evangelho';
+        markSpeakingVerse(null, false);
+        syncSpeechUi();
       }
 
       function toggleSpeech() {
@@ -3418,28 +3595,44 @@
           showToast('Leitura em voz alta indisponível neste navegador.');
           return;
         }
-        if (state.speaking) {
-          stopSpeech();
+        if (speech.mode === 'playing') {
+          // Pausa própria: cancela a fala e guarda o trecho atual.
+          // (speechSynthesis.pause() é instável no iPhone.)
+          speech.gen += 1;
+          speech.mode = 'paused';
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          syncSpeechUi();
+          return;
+        }
+        if (speech.mode === 'paused') {
+          speech.mode = 'playing';
+          speech.gen += 1;
+          speakCurrent();
           return;
         }
         const day = state.currentData;
-        const fullText = 'Proclamação do Evangelho. ' + day.verses.map(function (v) { return v.text; }).join(' ') + ' Palavra da Salvação.';
-        try {
-          window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(fullText);
-          utter.lang = 'pt-BR';
-          utter.rate = 0.92;
-          utter.onend = function () { stopSpeech(); };
-          utter.onerror = function () { stopSpeech(); };
-          state.speaking = true;
-          const btn = document.getElementById('btnSpeakGospel');
-          const label = document.getElementById('speakBtnLabel');
-          if (btn) btn.classList.add('speaking');
-          if (label) label.textContent = 'Pausar leitura';
-          window.speechSynthesis.speak(utter);
-        } catch (e) {
-          stopSpeech();
-          showToast('Não foi possível iniciar o áudio.');
+        if (!day || !day.verses || !day.verses.length) {
+          showToast('Evangelho indisponível para ouvir agora.');
+          return;
+        }
+        speech.queue = buildSpeechQueue(day);
+        speech.index = 0;
+        speech.mode = 'playing';
+        speech.gen += 1;
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        speakCurrent();
+      }
+
+      function cycleSpeechRate() {
+        const rates = [0.9, 1, 1.15];
+        speech.rate = rates[(rates.indexOf(speech.rate) + 1) % rates.length];
+        try { localStorage.setItem('verbum_speech_rate', String(speech.rate)); } catch (e) {}
+        syncSpeechUi();
+        if (speech.mode === 'playing') {
+          // Recomeça o trecho atual já na nova velocidade.
+          speech.gen += 1;
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          speakCurrent();
         }
       }
 
@@ -3500,7 +3693,8 @@
         container.innerHTML = '';
         day.verses.forEach(function (v, idx) {
           const el = document.createElement('div');
-          el.className = 'verse-item' + (highlights.indexOf(v.id) >= 0 ? ' highlighted' : '');
+          el.className = 'verse-item' + (highlights.indexOf(v.id) >= 0 ? ' highlighted' : '') + (speech.verseId === v.id ? ' speaking-verse' : '');
+          el.setAttribute('data-verse-id', v.id);
           el.setAttribute('role', 'button');
           el.setAttribute('tabindex', '0');
           el.setAttribute('aria-pressed', highlights.indexOf(v.id) >= 0 ? 'true' : 'false');
@@ -5070,6 +5264,52 @@
           renderAll(); renderBibleLibrary();
           showToast('Seus dados neste aparelho foram apagados.');
         });
+
+        /* ===== Offline: aviso discreto + exportar/importar dados locais ===== */
+        const LOCAL_DATA_KEYS = [STORAGE_KEY, CACHE_KEY, ART_CACHE_KEY, NOVENA_STORAGE_KEY, ROSARY_KEY, EXAME_KEY, 'verbum_saint_cache_v1', 'verbum_speech_rate'];
+        function syncOfflineBanner() {
+          const banner = document.getElementById('offlineBanner');
+          const msg = document.getElementById('offlineBannerMsg');
+          if (!banner) return;
+          const offline = !navigator.onLine;
+          banner.classList.toggle('visible', offline);
+          if (offline && msg) {
+            const dia = state.dayKey ? state.dayKey.split('-').reverse().join('/') : '';
+            msg.textContent = 'Você está offline — mostrando a liturgia salva neste aparelho' + (dia ? ' (' + dia + ')' : '') + '. Os próximos 7 dias também ficam guardados.';
+          }
+        }
+        window.addEventListener('offline', syncOfflineBanner);
+        window.addEventListener('online', function () { syncOfflineBanner(); weekPrefetchDone = false; prefetchWeekLiturgy(); });
+        syncOfflineBanner();
+
+        const exportLocalBtn = document.getElementById('btnExportLocalData');
+        if (exportLocalBtn) exportLocalBtn.addEventListener('click', function () {
+          const data = { app: 'verbum', exportedAt: new Date().toISOString(), keys: {} };
+          LOCAL_DATA_KEYS.forEach(function (k) {
+            try { const v = localStorage.getItem(k); if (v !== null) data.keys[k] = v; } catch (e) {}
+          });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+          a.download = 'verbum-meus-dados.json';
+          a.click();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+          showToast('Dados exportados. Guarde o arquivo onde quiser.');
+        });
+        const importLocalInput = document.getElementById('inputImportLocalData');
+        if (importLocalInput) importLocalInput.addEventListener('change', function () {
+          const file = importLocalInput.files && importLocalInput.files[0];
+          if (!file) return;
+          file.text().then(function (txt) {
+            const data = JSON.parse(txt);
+            if (!data || data.app !== 'verbum' || !data.keys) throw new Error('formato');
+            LOCAL_DATA_KEYS.forEach(function (k) {
+              if (typeof data.keys[k] === 'string') { try { localStorage.setItem(k, data.keys[k]); } catch (e) {} }
+            });
+            showToast('Dados importados. Recarregando…');
+            setTimeout(function () { window.location.reload(); }, 800);
+          }).catch(function () { showToast('Arquivo inválido. Escolha um exportado do Verbum.'); });
+          importLocalInput.value = '';
+        });
         document.querySelectorAll('.open-privacy-btn').forEach(function (b) {
           b.addEventListener('click', function () { openLegalModal('privacy'); });
         });
@@ -5274,6 +5514,9 @@
         });
 
         document.getElementById('btnSpeakGospel').addEventListener('click', toggleSpeech);
+        document.getElementById('btnStopSpeech').addEventListener('click', stopSpeech);
+        document.getElementById('btnSpeechRate').addEventListener('click', cycleSpeechRate);
+        syncSpeechUi();
 
 
       // Compartilhar Evangelho do dia para Stories (arte 1080x1920 em canvas)
