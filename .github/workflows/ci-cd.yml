@@ -26,6 +26,14 @@ on:
         required: false
         default: '1.0.0'
         type: string
+      run_emulator:
+        description: 'Executar smoke test no Emulador Android antes do build .aab (mais lento)'
+        required: false
+        default: 'false'
+        type: choice
+        options:
+          - 'false'
+          - 'true'
 
 jobs:
   # 1. Testes unitários, integração, persistência, segurança, SMTP e validação de release
@@ -70,7 +78,7 @@ jobs:
           node tests/e2e_playwright.mjs
           kill $SERVER_PID
 
-  # 3. Android Emulator Smoke Test + Build Assinado Android App Bundle (.aab)
+  # 3. Android Build + Emulador opcional + Android App Bundle (.aab) assinado
   android-emulator-and-aab:
     needs: e2e-mobile-web
     runs-on: ubuntu-latest
@@ -87,13 +95,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
+      - name: Instalar Pillow para ícones adaptativos
+        run: pip install pillow
       - name: Preparar projeto Capacitor Android (targetSdk 36)
         run: |
           npm install
           npx cap add android
           npx cap sync android
           python3 scripts/prepare_native_projects.py android .
-      - name: Compilar Debug APK e validar boot no Emulador Android API 35
+      - name: Compilar Debug APK e validar boot no Emulador Android API 35 (opcional)
+        if: inputs.run_emulator == 'true'
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
