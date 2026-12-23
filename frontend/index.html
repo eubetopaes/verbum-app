@@ -1657,6 +1657,101 @@
     .hours-step{padding:18px 20px}
     .hours-step h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.35rem;margin:2px 0 6px;color:var(--ink)}
     .psalm-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+    /* ============================================================
+       VERBUM Design System v2 — 22/12/2026 (preview, não publicado)
+       Síntese aplicada dos guias públicos:
+       Apple HIG (layout, materiais, alvos 44pt, safe areas)
+       Google Material 3 (layout adaptativo, state layers, navegação)
+       Microsoft Fluent 2 (espaçamento em múltiplos de 4px)
+       IBM Carbon (escala de espaçamento 2–64px, tipografia)
+       Atlassian Design (tokens de espaço e elevação)
+       Ant Design (grade de 8pt, escala tipográfica)
+       Identidade preservada: creme, azul profundo e dourado.
+       ============================================================ */
+    :root{
+      /* Fluent/Carbon/Atlassian: escala de espaço em múltiplos de 4 */
+      --space-025:2px; --space-050:4px; --space-100:8px; --space-150:12px;
+      --space-200:16px; --space-250:20px; --space-300:24px; --space-400:32px;
+      --space-500:40px; --space-600:48px; --space-800:64px;
+      /* Ant/Material: raios consistentes */
+      --radius-xs:6px; --radius-lg:20px; --radius-md:14px; --radius-sm:10px;
+      /* Atlassian/Carbon: elevação em camadas */
+      --shadow-card:0 1px 2px rgba(15,29,51,.05),0 8px 24px -12px rgba(15,29,51,.14);
+      --shadow-float:0 2px 4px rgba(15,29,51,.06),0 20px 44px -16px rgba(15,29,51,.24);
+      /* Material 3: state layers */
+      --state-hover:rgba(166,132,70,.08); --state-pressed:rgba(166,132,70,.14);
+    }
+    body.vesper-mode{--shadow-card:0 1px 2px rgba(0,0,0,.35),0 10px 28px -12px rgba(0,0,0,.5);
+      --shadow-float:0 2px 4px rgba(0,0,0,.4),0 22px 50px -16px rgba(0,0,0,.65)}
+    html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:88px;scroll-behavior:smooth}
+    body{font-feature-settings:"kern" 1,"liga" 1;text-rendering:optimizeLegibility;line-height:1.5}
+    /* Apple/Carbon: títulos equilibrados, texto sem viúvas */
+    h1,h2,h3,.hero-title,.brand-title{text-wrap:balance}
+    p,li,.subtle-text{text-wrap:pretty}
+    .font-scripture{hyphens:auto;-webkit-hyphens:auto}
+    img{max-width:100%;height:auto}
+    /* Apple HIG: campo com 16px evita zoom automático no iPhone */
+    input,select,textarea{font-size:16px}
+    .date-picker-input{font-size:16px;height:44px;border-radius:var(--radius-sm)}
+    .bible-search-input{font-size:16px;min-height:52px;border-radius:var(--radius-md);padding-inline:var(--space-200)}
+    /* Material 3 / Apple: alvos primários de 48px, secundários de 44px */
+    .btn-primary,.btn-navy{min-height:48px;padding:12px 22px;font-size:.9rem;letter-spacing:.01em}
+    .btn-outline,.btn-ghost-dark{min-height:44px;padding:10px 18px;font-size:.875rem}
+    .feast-chip{min-height:40px;padding:8px 14px;font-size:.78rem}
+    .date-step-btn{width:44px;height:44px;border-radius:var(--radius-sm)}
+    .prayer-chip,.glossary-chip,.chapter-pill,.verse-pill{min-height:44px}
+    button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    button:active{transform:scale(.98)}
+    button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+    /* Fluent: foco duplo, visível em qualquer fundo */
+    :focus-visible{outline:2px solid var(--bg-pure);outline-offset:1px;
+      box-shadow:0 0 0 4px var(--gold);border-radius:var(--radius-xs)}
+    /* Apple: materiais translúcidos com saturação */
+    .mobile-header{padding:calc(10px + env(safe-area-inset-top,0px)) 16px 12px;
+      backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%)}
+    .bottom-nav{backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);
+      box-shadow:0 -1px 0 var(--border-hairline),0 -12px 32px -18px rgba(15,29,51,.25)}
+    /* Material 3: indicador em pílula na navegação inferior */
+    .bottom-tab{position:relative;border-radius:999px;margin:4px 2px;min-height:52px;gap:3px}
+    .bottom-tab.active{background:var(--gold-wash);color:var(--gold-deep)}
+    .bottom-tab.active svg{color:var(--gold-deep)}
+    /* Layout adaptativo (Material canonical / Ant 8pt) */
+    .main-area{padding:var(--space-200) var(--space-200) calc(112px + env(safe-area-inset-bottom,0px))}
+    @media(min-width:600px){.main-area{padding:var(--space-300) var(--space-400) calc(116px + env(safe-area-inset-bottom,0px))}}
+    @media(min-width:1024px){.main-area{padding:var(--space-500) var(--space-600) var(--space-800)}}
+    .content-container{max-width:720px} /* medida de leitura ~65 caracteres */
+    .card{border-radius:var(--radius-lg);padding:var(--space-300)}
+    @media(max-width:599px){.card{padding:var(--space-250)}}
+    .hero-card{border-radius:24px}
+    .hero-overlay{padding:var(--space-300)}
+    @media(min-width:600px){.hero-overlay{padding:var(--space-400)}}
+    .hero-title{font-size:clamp(1.85rem,5vw,2.6rem);letter-spacing:-.015em;line-height:1.06}
+    .hero-actions{gap:var(--space-150);padding:var(--space-200) var(--space-300)}
+    .quick-shortcuts{gap:var(--space-150);margin:var(--space-250) 0 var(--space-100)}
+    .shortcut-btn{padding:var(--space-200);border-radius:var(--radius-md);min-height:96px}
+    .shortcut-btn:hover{background:var(--state-hover)}
+    .side-nav-btn{min-height:48px;border-radius:var(--radius-md);padding:12px 14px}
+    .side-nav-btn:hover{background:var(--state-hover)}
+    .search-result{padding:var(--space-200);border-radius:var(--radius-md)}
+    .search-result:hover{background:var(--state-hover)}
+    .micro-label{font-size:.72rem;letter-spacing:.13em}
+    ::selection{background:rgba(200,170,110,.38);color:var(--ink)}
+    /* Acessibilidade: movimento, contraste e cores forçadas */
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+        transition-duration:.01ms!important}
+      button:active,.shortcut-btn:hover{transform:none}
+    }
+    @media(prefers-contrast:more){
+      :root{--ink-muted:#463F34;--border-hairline:#B9A888;--gold-deep:#6E521F}
+      body.vesper-mode{--ink-muted:#D8DEE9;--border-hairline:rgba(222,194,139,.55)}
+    }
+    @media(forced-colors:active){
+      .bottom-tab.active,.feast-chip.active{outline:2px solid Highlight}
+      .card,.hero-card,.shortcut-btn{border:1px solid CanvasText}
+    }
   </style>
 </head>
 <body class="font-md">
