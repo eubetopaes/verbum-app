@@ -1752,6 +1752,91 @@
       .bottom-tab.active,.feast-chip.active{outline:2px solid Highlight}
       .card,.hero-card,.shortcut-btn{border:1px solid CanvasText}
     }
+    /* ============================================================
+       VERBUM Design System v3 — aprofundamento 22/12/2026
+       Apple Liquid Glass/HIG, Material 3 Expressive, Fluent 2,
+       Carbon, Atlassian, Ant Design. Só camada de controle
+       flutua em vidro; conteúdo continua sólido e legível.
+       ============================================================ */
+    :root{
+      color-scheme:light;
+      --surface-0:#F6F1E7; --surface-1:#FDFBF7; --surface-2:#F1EADA; --surface-3:#EAE1D0;
+      --primary:#0F1D33; --on-primary:#F6F1E7; --primary-container:rgba(166,132,70,.16);
+      --on-primary-container:#5E4718; --outline:rgba(118,110,99,.42); --outline-variant:#DDD2BE;
+      --glass:rgba(253,251,247,.72); --glass-strong:rgba(253,251,247,.88);
+      --glass-border:rgba(255,255,255,.65); --glass-highlight:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(166,132,70,.14);
+      --spring:cubic-bezier(.34,1.45,.64,1); --emphasized:cubic-bezier(.2,0,0,1);
+      --dur-short:180ms; --dur-medium:320ms; --dur-long:480ms;
+      --type-display:clamp(2.35rem,7vw,3.4rem); --type-headline:clamp(1.65rem,4.5vw,2.25rem);
+      --type-title:1.25rem; --type-body:1.0625rem; --type-label:.8125rem;
+    }
+    body.vesper-mode{color-scheme:dark;--surface-0:#0B1526;--surface-1:#112038;--surface-2:#13233C;--surface-3:#1A2E4D;
+      --primary:#C8AA6E;--on-primary:#0B1526;--primary-container:rgba(200,170,110,.18);--on-primary-container:#E6CFA0;
+      --outline:rgba(154,164,181,.45);--outline-variant:rgba(200,170,110,.18);
+      --glass:rgba(17,32,56,.68);--glass-strong:rgba(17,32,56,.88);--glass-border:rgba(230,207,160,.28);
+      --glass-highlight:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(0,0,0,.28)}
+    body{background:radial-gradient(1100px 520px at 85% -10%,rgba(200,170,110,.16),transparent 60%),radial-gradient(800px 480px at -10% 22%,rgba(15,29,51,.07),transparent 55%),var(--surface-0)}
+    body.vesper-mode{background:radial-gradient(1100px 520px at 85% -10%,rgba(200,170,110,.13),transparent 60%),radial-gradient(800px 480px at -10% 22%,rgba(70,110,170,.14),transparent 55%),var(--surface-0)}
+    /* Apple: cápsula flutuante de vidro, inset, conteúdo passa por baixo */
+    @media(max-width:1023px){
+      .bottom-nav{left:14px;right:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;
+        border:1px solid var(--glass-border);border-radius:30px;background:var(--glass);
+        backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);
+        box-shadow:var(--glass-highlight),0 18px 44px -16px rgba(15,29,51,.34)}
+      .bottom-tab{min-height:54px;border-radius:24px;font-size:.66rem;transition:background var(--dur-medium) var(--emphasized),color var(--dur-short),transform var(--dur-short) var(--spring)}
+      .bottom-tab.active{background:var(--primary-container);color:var(--on-primary-container)}
+      .bottom-tab.active::after{display:none}
+      .bottom-tab svg{transition:transform var(--dur-medium) var(--spring)}
+      .bottom-tab.active svg{transform:translateY(-1px) scale(1.08);color:var(--gold-deep)}
+      .mobile-header{margin:calc(8px + env(safe-area-inset-top,0px)) 12px 0;border:1px solid var(--glass-border);
+        border-radius:24px;background:var(--glass);box-shadow:var(--glass-highlight),0 14px 36px -20px rgba(15,29,51,.32);
+        backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%)}
+      .main-area{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+    }
+    /* Material tonal: tom separa, sombra só onde flutua */
+    .card{background:var(--surface-1);border-color:var(--outline-variant);box-shadow:0 1px 2px rgba(15,29,51,.04)}
+    .scripture-card{background:linear-gradient(180deg,var(--surface-1),var(--surface-2));border-radius:28px}
+    .shortcut-btn{background:var(--surface-2);border-color:transparent;box-shadow:none;border-radius:20px}
+    .shortcut-btn:hover{background:var(--primary-container);transform:translateY(-2px)}
+    .accordion-card{background:var(--surface-1)}
+    .hero-card{border-radius:32px;box-shadow:0 24px 56px -24px rgba(15,29,51,.42)}
+    .hero-title{font-size:var(--type-display);font-weight:600;letter-spacing:-.02em}
+    .section-heading,.rosary-step-title{font-size:var(--type-headline);letter-spacing:-.012em}
+    .btn-primary,.btn-navy{border-radius:999px;min-height:52px;padding-inline:26px;font-size:.9375rem;font-weight:600;
+      transition:transform var(--dur-short) var(--spring),filter var(--dur-short),box-shadow var(--dur-medium)}
+    .btn-primary{box-shadow:0 10px 24px -12px rgba(166,132,70,.75)}
+    .btn-outline,.btn-ghost-dark,.feast-chip,.prayer-chip{border-radius:999px}
+    .btn-outline:hover{background:var(--primary-container)}
+    .icon-pill{min-height:44px;border-radius:999px;background:var(--glass);border-color:var(--glass-border);
+      backdrop-filter:blur(16px) saturate(180%);-webkit-backdrop-filter:blur(16px) saturate(180%)}
+    .step-btn,.rosary-set-btn,.testament-tab-btn,.auth-tab-btn{border-radius:16px;min-height:52px}
+    .step-btn.active,.rosary-set-btn.active{background:var(--primary-container);color:var(--on-primary-container);border-color:transparent}
+    input,select,textarea{border-radius:16px}
+    .bible-search-input,.auth-input,.sacred-textarea{background:var(--surface-2);border:1px solid transparent;transition:border-color var(--dur-short),background var(--dur-short),box-shadow var(--dur-short)}
+    .bible-search-input:focus,.auth-input:focus,.sacred-textarea:focus{background:var(--surface-1);border-color:var(--gold);box-shadow:0 0 0 4px var(--primary-container);outline:none}
+    .modal-sheet{border-radius:32px 32px 0 0;background:var(--glass-strong);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);box-shadow:var(--glass-highlight),0 -24px 64px -24px rgba(15,29,51,.45)}
+    @media(min-width:640px){.modal-sheet{border-radius:32px}}
+    .toast{border-radius:999px;background:var(--glass-strong);color:var(--ink);border:1px solid var(--glass-border);
+      backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);box-shadow:var(--glass-highlight),0 18px 44px -16px rgba(15,29,51,.36)}
+    .tab-panel.active{animation:verbumPanelIn var(--dur-long) var(--emphasized) both}
+    @keyframes verbumPanelIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+    .accordion-body{transition:grid-template-rows var(--dur-medium) var(--emphasized)}
+    .rosary-bead{transition:transform var(--dur-medium) var(--spring),background var(--dur-short),box-shadow var(--dur-medium)}
+    .rosary-bead.current{transform:scale(1.35)}
+    .rosary-progress{height:10px;background:var(--surface-3)}
+    .rosary-progress span{border-radius:999px;transition:width var(--dur-long) var(--emphasized)}
+    @media(min-width:1024px){
+      .sidebar{background:var(--glass);backdrop-filter:blur(28px) saturate(190%);-webkit-backdrop-filter:blur(28px) saturate(190%);border-right:1px solid var(--glass-border)}
+      .content-container{max-width:760px}
+      .quick-shortcuts{grid-template-columns:repeat(3,1fr)}
+    }
+    @media(min-width:1440px){.content-container{max-width:800px}.main-area{padding-inline:64px}}
+    @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+      .bottom-nav,.mobile-header,.modal-sheet,.toast,.icon-pill{background:var(--surface-1)}
+    }
+    @media(prefers-reduced-transparency:reduce){
+      .bottom-nav,.mobile-header,.modal-sheet,.toast,.icon-pill,.sidebar{background:var(--surface-1);backdrop-filter:none;-webkit-backdrop-filter:none}
+    }
   </style>
 </head>
 <body class="font-md">
