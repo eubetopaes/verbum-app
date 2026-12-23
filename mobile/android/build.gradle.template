@@ -1,30 +1,31 @@
 android {
-    namespace "br.com.verbum.lectio"
-    compileSdk 35
+    namespace = "br.com.verbum.lectio"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId "br.com.verbum.lectio"
-        minSdk 24
-        targetSdk 35
-        versionCode 1
-        versionName "1.0.0"
+        applicationId = "br.com.verbum.lectio"
+        minSdk = 24
+        targetSdk = 36
+        versionCode = (System.getenv("ANDROID_VERSION_CODE") ?: "1").toInteger()
+        versionName = System.getenv("ANDROID_VERSION_NAME") ?: "1.0.0"
     }
 
     signingConfigs {
         release {
             // Configure via variáveis de ambiente no CI/CD ou keystore.properties local (nunca commitar senhas)
-            storeFile file(System.getenv("ANDROID_KEYSTORE_PATH") ?: "release-keystore.jks")
-            storePassword System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
-            keyAlias System.getenv("ANDROID_KEY_ALIAS") ?: ""
-            keyPassword System.getenv("ANDROID_KEY_PASSWORD") ?: ""
+            storeFile = file(System.getenv("ANDROID_KEYSTORE_PATH") ?: "release-keystore.jks")
+            storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD") ?: ""
+            keyAlias = System.getenv("ANDROID_KEY_ALIAS") ?: ""
+            keyPassword = System.getenv("ANDROID_KEY_PASSWORD") ?: ""
         }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
-            minifyEnabled true
-            shrinkResources true
+            signingConfig = signingConfigs.release
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles.clear()
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }

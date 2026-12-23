@@ -51,11 +51,15 @@ def main():
         ET.parse(os.path.join(ROOT, xf))
         print("PASS: XML válido:", xf)
 
-    # 3. Validate App Store 1024x1024 icon (RGB, no alpha) & Play Store 512x512 icon
+    # 3. Validate App Store 1024x1024 icon (RGB, no alpha), Play Store 512x512 icon, Feature Graphic & screenshots
     im_ios = Image.open(os.path.join(ROOT, "store-assets/icons/app-store-icon-1024.png"))
     check(im_ios.size == (1024, 1024) and im_ios.mode == "RGB", f"Ícone App Store 1024x1024 RGB sem alfa ({im_ios.size}, {im_ios.mode})")
     im_and = Image.open(os.path.join(ROOT, "store-assets/icons/play-store-icon-512.png"))
     check(im_and.size == (512, 512), f"Ícone Play Store 512x512 ({im_and.size})")
+    fg_path = os.path.join(ROOT, "store-assets/play-store/feature-graphic-1024x500.png")
+    check(os.path.isfile(fg_path), "Feature Graphic Play Store presente (1024x500)")
+    im_fg = Image.open(fg_path)
+    check(im_fg.size == (1024, 500) and im_fg.mode == "RGB", f"Feature Graphic Play Store 1024x500 RGB ({im_fg.size}, {im_fg.mode})")
 
     # 4. Validate .env.example has all required keys and NO hardcoded real secrets
     env_txt = open(os.path.join(ROOT, ".env.example"), encoding="utf-8").read()
@@ -73,11 +77,13 @@ def main():
     with tempfile.TemporaryDirectory() as td:
         os.makedirs(os.path.join(td, "android/app/src/main/res"), exist_ok=True)
         with open(os.path.join(td, "android/app/build.gradle"), "w") as f:
-            f.write("android { compileSdk 35 }\n")
+            f.write("android { compileSdk = 36 }\n")
         os.makedirs(os.path.join(td, "ios/App/App/Assets.xcassets"), exist_ok=True)
         r = subprocess.run([sys.executable, os.path.join(ROOT, "scripts/prepare_native_projects.py"), "all", td], capture_output=True, text=True)
         check(r.returncode == 0, f"prepare_native_projects.py dry-run ok: {r.stdout.strip()}")
         check(os.path.isfile(os.path.join(td, "android/app/verbum-release-signing.gradle")), "Android signing gradle injetado")
+        check(os.path.isfile(os.path.join(td, "android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png")), "Ícone adaptativo Android gerado")
+        check(os.path.isfile(os.path.join(td, "android/app/src/main/res/values/ic_launcher_background.xml")), "Background adaptativo Android configurado")
         check(os.path.isfile(os.path.join(td, "ios/App/App/PrivacyInfo.xcprivacy")), "iOS PrivacyInfo.xcprivacy injetado")
 
     # 7. Real test of scripts/backup_sqlite.py

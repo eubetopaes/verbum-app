@@ -8,13 +8,24 @@ on:
   workflow_dispatch:
     inputs:
       build_stores:
-        description: 'Gerar artefatos assinados de produção (.aab Android e .ipa iOS)'
+        description: 'Gerar artefatos assinados de produção (android = só .aab, all = .aab + .ipa, false = só testes)'
         required: true
-        default: 'true'
+        default: 'android'
         type: choice
         options:
-          - 'true'
+          - 'android'
+          - 'all'
           - 'false'
+      version_code:
+        description: 'Android versionCode (inteiro crescente a cada envio na Play Store)'
+        required: false
+        default: '1'
+        type: string
+      version_name:
+        description: 'Versão exibida aos usuários (ex.: 1.0.0)'
+        required: false
+        default: '1.0.0'
+        type: string
 
 jobs:
   # 1. Testes unitários, integração, persistência, segurança, SMTP e validação de release
@@ -43,7 +54,7 @@ jobs:
           python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Instalar Playwright Chromium
         run: npm install --no-save playwright && npx playwright install chromium
       - name: Subir backend local e executar E2E mobile
@@ -63,20 +74,20 @@ jobs:
   android-emulator-and-aab:
     needs: e2e-mobile-web
     runs-on: ubuntu-latest
-    if: github.event_name == 'workflow_dispatch' && inputs.build_stores == 'true'
+    if: github.event_name == 'workflow_dispatch' && (inputs.build_stores == 'android' || inputs.build_stores == 'all')
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Preparar projeto Capacitor Android (targetSdk 35)
+      - name: Preparar projeto Capacitor Android (targetSdk 36)
         run: |
           npm install
           npx cap add android
@@ -111,6 +122,8 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_VERSION_CODE: ${{ inputs.version_code }}
+          ANDROID_VERSION_NAME: ${{ inputs.version_name }}
         run: |
           cd android
           ./gradlew clean bundleRelease
@@ -125,12 +138,12 @@ jobs:
   ios-simulator-and-ipa:
     needs: e2e-mobile-web
     runs-on: macos-15
-    if: github.event_name == 'workflow_dispatch' && inputs.build_stores == 'true'
+    if: github.event_name == 'workflow_dispatch' && inputs.build_stores == 'all'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
