@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'verbum-shell-v4';
-const RUNTIME_CACHE = 'verbum-runtime-v4';
+const SHELL_CACHE = 'verbum-shell-v5';
+const RUNTIME_CACHE = 'verbum-runtime-v5';
 const SHELL_ASSETS = ['/', '/index.html', '/manifest.webmanifest', '/privacy.html', '/terms.html', '/robots.txt', '/sitemap.xml'];
 const LITURGY_API = 'https://liturgia.up.railway.app/v2/';
 

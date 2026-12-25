@@ -1838,6 +1838,26 @@
     @media(prefers-reduced-transparency:reduce){
       .bottom-nav,.mobile-header,.modal-sheet,.toast,.icon-pill,.sidebar{background:var(--surface-1);backdrop-filter:none;-webkit-backdrop-filter:none}
     }
+
+    /* Capela da Palavra — experiência Three.js */
+    .capela-card{margin:18px 0;padding:18px;border-radius:24px;background:linear-gradient(160deg,#16264d,#0e1830);color:#f3ead6;box-shadow:0 18px 44px rgba(14,24,48,.35)}
+    .capela-card h2{font-family:Georgia,serif;font-size:1.45rem;margin:2px 0 4px;color:#f3ead6}
+    .capela-sub{font-size:.86rem;color:#d8c9a3;margin:0 0 12px;line-height:1.45}
+    .capela-stage{position:relative;height:min(62vh,460px);min-height:340px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%,#274690 0%,#101d3a 62%)}
+    .capela-stage canvas{display:block;width:100%;height:100%}
+    .capela-status{position:absolute;left:10px;right:10px;bottom:10px;text-align:center;font-size:.74rem;color:#f3ead6;background:rgba(10,16,34,.55);border:1px solid rgba(226,197,138,.35);border-radius:999px;padding:6px 10px;pointer-events:none}
+    .capela-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
+    .capela-steps button{min-height:48px;border-radius:14px;border:1px solid rgba(226,197,138,.45);background:rgba(243,234,214,.08);color:#f3ead6;font-weight:700;font-size:.82rem;cursor:pointer}
+    .capela-steps button.active{background:#c9a45c;color:#16264d;border-color:#c9a45c}
+    .capela-step-card{display:flex;flex-direction:column;gap:2px;background:rgba(243,234,214,.1);border:1px solid rgba(226,197,138,.3);border-radius:14px;padding:12px 14px;font-size:.9rem;line-height:1.5}
+    .capela-step-card strong{color:#e2c58a;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem}
+    .capela-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .capela-actions button{min-height:48px;padding:0 16px;border-radius:999px;border:1px solid rgba(226,197,138,.5);background:transparent;color:#f3ead6;font-weight:700;cursor:pointer}
+    .capela-actions button.primary{background:#c9a45c;color:#16264d;border-color:#c9a45c}
+    .capela-intention{flex:1 1 180px;min-height:48px;border-radius:999px;border:1px solid rgba(226,197,138,.5);background:rgba(243,234,214,.1);color:#f3ead6;padding:0 16px;font-size:1rem}
+    .capela-intention::placeholder{color:#cbbd97}
+    .capela-note{font-size:.82rem;color:#d8c9a3;margin:10px 2px 0;line-height:1.5}
+    @media (max-width:560px){.capela-steps{grid-template-columns:repeat(2,1fr)}.capela-stage{height:52vh}}
   </style>
 </head>
 <body class="font-md">
@@ -2047,6 +2067,32 @@
                   <span>Copiar</span>
                 </button>
               </div>
+            </article>
+
+
+            <article class="capela-card" id="capela3d" aria-label="Capela da Palavra em 3D">
+              <div class="micro-label" style="color:#E2C58A;">Experiência 3D · Three.js</div>
+              <h2>Capela da Palavra</h2>
+              <p class="capela-sub">Entre na capela: gire a câmera, reze a Lectio Divina passo a passo, avance conta a conta no terço e acenda uma vela pela sua intenção.</p>
+              <div class="capela-stage"><div class="capela-status">Preparando a capela…</div></div>
+              <div class="capela-steps" role="group" aria-label="Passos da Lectio Divina">
+                <button type="button" data-capela-step="0" aria-pressed="false">Lectio</button>
+                <button type="button" data-capela-step="1" aria-pressed="false">Meditatio</button>
+                <button type="button" data-capela-step="2" aria-pressed="false">Oratio</button>
+                <button type="button" data-capela-step="3" aria-pressed="false">Contemplatio</button>
+              </div>
+              <div class="capela-step-card" aria-live="polite"></div>
+              <div class="capela-actions">
+                <button type="button" class="primary capela-next-bead">Próxima conta do terço</button>
+                <button type="button" class="capela-reset-bead">Recomeçar terço</button>
+                <button type="button" class="capela-daynight">🌙 Noite</button>
+              </div>
+              <p class="capela-note capela-bead-label" aria-live="polite"></p>
+              <div class="capela-actions">
+                <input class="capela-intention" type="text" maxlength="90" placeholder="Sua intenção (ex.: pela minha família)" aria-label="Intenção da vela" />
+                <button type="button" class="primary capela-light-candle">🕯️ Acender vela</button>
+              </div>
+              <p class="capela-note capela-intention-label" aria-live="polite">Escreva uma intenção e acenda a primeira vela.</p>
             </article>
 
             <div id="saintCard"></div>
@@ -5882,5 +5928,6 @@
       document.addEventListener('DOMContentLoaded', init);
     })();
   </script>
+  <script src="/assets/capela-3d.js" defer></script>
 </body>
 </html>
