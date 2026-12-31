@@ -1644,6 +1644,21 @@
     .rosary-controls .btn-primary,.rosary-controls .btn-outline{min-height:48px}
     .rosary-options{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:.82rem;color:var(--ink-secondary)}
     .rosary-options label{display:flex;gap:7px;align-items:center;min-height:44px;cursor:pointer}
+    /* Terço prático (31/12/2026): uma oração por vez, sem competir com a tela */
+    .rosary-today{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;border-radius:var(--radius-lg);border:1px solid var(--border-gold);background:linear-gradient(150deg,var(--navy) 0%,var(--navy-mid) 100%);color:#F6F1E7}
+    .rosary-today strong{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.45rem;font-weight:600;line-height:1.1;display:block}
+    .rosary-today small{color:rgba(246,241,231,.8);font-size:.8rem}
+    .rosary-more{margin-top:10px}
+    .rosary-more summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--gold-deep);font-size:.85rem;font-weight:600}
+    .rosary-card .rosary-text{font-size:1.18rem;line-height:1.8}
+    .rosary-beads{justify-content:center}
+    .rosary-bead{width:20px;height:20px}
+    .rosary-next-line{font-size:.82rem;color:var(--ink-muted);margin-top:12px;text-align:center}
+    .rosary-actions{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:stretch;margin-top:20px;padding:10px;border-radius:20px;background:var(--bg-surface);border:1px solid var(--border-hairline);box-shadow:var(--shadow-float);z-index:5}
+    .rosary-actions .btn-primary{flex:1;min-height:60px;font-size:1.05rem;font-weight:700;border-radius:16px}
+    .rosary-actions .btn-outline{min-height:60px;border-radius:16px;padding:0 16px}
+    .rosary-mystery-name{font-size:.85rem;color:var(--gold-deep);font-style:italic;margin:-2px 0 12px}
+
     .prayer-section{margin-top:34px;scroll-margin-top:18px}
     .prayer-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
     @media (max-width:620px){.prayer-grid{grid-template-columns:1fr}}
@@ -4994,11 +5009,14 @@
         if (rosaryState) return rosaryState;
         let saved = {};
         try { saved = JSON.parse(localStorage.getItem(ROSARY_KEY) || '{}') || {}; } catch (e) {}
+        const todayKey = new Date().toDateString();
+        const sameDay = saved.date === todayKey;
         rosaryState = {
-          set: ROSARY_SETS[saved.set] ? saved.set : rosarySetForWeekday(new Date().getDay()),
-          step: Math.max(0, Number(saved.step) || 0),
+          set: sameDay && ROSARY_SETS[saved.set] ? saved.set : rosarySetForWeekday(new Date().getDay()),
+          step: sameDay ? Math.max(0, Number(saved.step) || 0) : 0,
           fatima: saved.fatima !== false,
-          vibrate: saved.vibrate !== false
+          vibrate: saved.vibrate !== false,
+          date: todayKey
         };
         return rosaryState;
       }
@@ -5010,21 +5028,23 @@
       function rosarySteps(setKey, includeFatima) {
         const set = ROSARY_SETS[setKey];
         const steps = [
-          { label: 'Início', title: 'Sinal da Cruz e Credo', text: 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.\n\n' + PRAYER_TEXTS.credo },
+          { label: 'Início', title: 'Sinal da Cruz', text: 'Em nome do Pai, e do Filho, e do Espírito Santo. Amém.\n\nRespire e coloque a sua intenção.' },
+          { label: 'Início', title: 'Credo', text: PRAYER_TEXTS.credo },
           { label: 'Início', title: 'Pai-Nosso', text: PRAYER_TEXTS.paiNosso },
-          { label: 'Início · Fé', title: 'Ave-Maria — pela fé', text: PRAYER_TEXTS.aveMaria, bead: 1, beads: 3 },
-          { label: 'Início · Esperança', title: 'Ave-Maria — pela esperança', text: PRAYER_TEXTS.aveMaria, bead: 2, beads: 3 },
-          { label: 'Início · Caridade', title: 'Ave-Maria — pela caridade', text: PRAYER_TEXTS.aveMaria, bead: 3, beads: 3 },
+          { label: 'Início', title: 'Ave-Maria 1 de 3 — pela fé', text: PRAYER_TEXTS.aveMaria, bead: 1, beads: 3 },
+          { label: 'Início', title: 'Ave-Maria 2 de 3 — pela esperança', text: PRAYER_TEXTS.aveMaria, bead: 2, beads: 3 },
+          { label: 'Início', title: 'Ave-Maria 3 de 3 — pela caridade', text: PRAYER_TEXTS.aveMaria, bead: 3, beads: 3 },
           { label: 'Início', title: 'Glória ao Pai', text: PRAYER_TEXTS.gloria }
         ];
         set.mysteries.forEach(function (m, i) {
-          steps.push({ label: (i + 1) + 'º mistério', title: m.title, ref: m.ref, text: m.meditation, mystery: i });
-          steps.push({ label: (i + 1) + 'º mistério', title: 'Pai-Nosso', text: PRAYER_TEXTS.paiNosso, mystery: i });
+          const dezena = 'Dezena ' + (i + 1) + ' de 5';
+          steps.push({ label: dezena, title: (i + 1) + 'º Mistério — ' + m.title, ref: m.ref, text: m.meditation, mystery: i });
+          steps.push({ label: dezena, title: 'Pai-Nosso', text: PRAYER_TEXTS.paiNosso, mystery: i, mysteryName: m.title });
           for (let b = 1; b <= 10; b++) {
-            steps.push({ label: (i + 1) + 'º mistério · ' + b + ' de 10', title: 'Ave-Maria', text: PRAYER_TEXTS.aveMaria, bead: b, beads: 10, mystery: i });
+            steps.push({ label: dezena, title: 'Ave-Maria ' + b + ' de 10', text: PRAYER_TEXTS.aveMaria, bead: b, beads: 10, mystery: i, mysteryName: m.title });
           }
-          steps.push({ label: (i + 1) + 'º mistério', title: 'Glória ao Pai', text: PRAYER_TEXTS.gloria, mystery: i });
-          if (includeFatima) steps.push({ label: (i + 1) + 'º mistério', title: 'Oração de Fátima', text: PRAYER_TEXTS.fatima, mystery: i });
+          steps.push({ label: dezena, title: 'Glória ao Pai', text: PRAYER_TEXTS.gloria, mystery: i, mysteryName: m.title });
+          if (includeFatima) steps.push({ label: dezena, title: 'Ó meu Jesus', text: PRAYER_TEXTS.fatima, mystery: i, mysteryName: m.title });
         });
         steps.push({ label: 'Conclusão', title: 'Salve Rainha', text: PRAYER_TEXTS.salveRainha });
         steps.push({ label: 'Conclusão', title: 'Oração final', text: 'Ó Deus, cujo Filho Unigênito, pela sua vida, morte e ressurreição, nos alcançou o prêmio da salvação eterna: concedei-nos, nós Vos pedimos, que meditando estes mistérios do santíssimo Rosário da Virgem Maria, imitemos o que eles contêm e alcancemos o que prometem. Por Cristo, nosso Senhor. Amém.' });
@@ -5052,36 +5072,45 @@
             }).join('') + '</div>';
         }
 
+        const nextStep = steps[st.step + 1];
         host.innerHTML =
-          '<article class="rosary-hero"><div class="micro-label" style="color:#E2C58A">Terço guiado · hoje: ' + escapeHtml(ROSARY_SETS[todaySet].name) + '</div>' +
-          '<h2>' + escapeHtml(set.name) + '</h2><p>Contemple cada mistério com Maria, conta a conta. O progresso fica salvo neste aparelho para você continuar de onde parou.</p></article>' +
-          '<div class="rosary-sets" role="group" aria-label="Escolher mistérios">' +
-          Object.keys(ROSARY_SETS).map(function (key) {
-            return '<button type="button" class="rosary-set-btn' + (key === st.set ? ' active' : '') + '" data-rosary-set="' + key + '" aria-pressed="' + (key === st.set) + '"><strong>' + escapeHtml(ROSARY_SETS[key].name.replace('Mistérios ', '')) + '</strong><small>' + escapeHtml(ROSARY_SETS[key].days) + (key === todaySet ? ' · hoje' : '') + '</small></button>';
-          }).join('') + '</div>' +
-          '<article class="card rosary-card" aria-live="polite">' +
-            '<div class="rosary-step-label">' + escapeHtml(step.label) + ' · passo ' + (st.step + 1) + ' de ' + steps.length + '</div>' +
+          '<div class="rosary-today"><div><small>Terço de hoje · ' + escapeHtml(set.days) + '</small><strong>' + escapeHtml(set.name) + '</strong></div>' +
+          '<small>' + pct + '% rezado</small></div>' +
+          '<article class="card rosary-card" id="rosaryCard" aria-live="polite">' +
+            '<div class="rosary-step-label">' + escapeHtml(step.label) + '</div>' +
             '<h3 class="rosary-step-title">' + escapeHtml(step.title) + '</h3>' +
+            (step.mysteryName ? '<div class="rosary-mystery-name">' + escapeHtml(step.mysteryName) + '</div>' : '') +
             (step.ref ? '<div class="rosary-ref">Para meditar: ' + escapeHtml(step.ref) + '</div>' : '') +
             '<div class="rosary-text">' + escapeHtml(step.text) + '</div>' + beads +
             '<div class="rosary-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Progresso do terço"><span style="width:' + pct + '%"></span></div>' +
-            '<div style="font-size:.78rem;color:var(--ink-muted)">' + pct + '% do terço</div>' +
-            '<div class="rosary-controls">' +
-              '<button type="button" class="btn-outline" id="rosaryPrev"' + (st.step === 0 ? ' disabled' : '') + '>Voltar</button>' +
+            (nextStep ? '<div class="rosary-next-line">A seguir: ' + escapeHtml(nextStep.title) + '</div>' : '<div class="rosary-next-line">Você terminou o terço. Que Deus abençoe o seu dia.</div>') +
+            '<div class="rosary-actions">' +
+              '<button type="button" class="btn-outline" id="rosaryPrev"' + (st.step === 0 ? ' disabled' : '') + ' aria-label="Voltar">←</button>' +
               (st.step < steps.length - 1
-                ? '<button type="button" class="btn-primary" id="rosaryNext">Rezei · avançar</button>'
+                ? '<button type="button" class="btn-primary" id="rosaryNext">' + (st.step === 0 ? 'Começar o terço' : 'Rezei · próxima') + '</button>'
                 : '<button type="button" class="btn-primary" id="rosaryRestart">Recomeçar o terço</button>') +
               '<button type="button" class="btn-outline" id="rosaryReset">Reiniciar</button>' +
             '</div>' +
+          '</article>' +
+          '<details class="rosary-more"><summary>Trocar mistérios ou opções</summary>' +
+            '<div class="rosary-sets" role="group" aria-label="Escolher mistérios">' +
+            Object.keys(ROSARY_SETS).map(function (key) {
+              return '<button type="button" class="rosary-set-btn' + (key === st.set ? ' active' : '') + '" data-rosary-set="' + key + '" aria-pressed="' + (key === st.set) + '"><strong>' + escapeHtml(ROSARY_SETS[key].name.replace('Mistérios ', '')) + '</strong><small>' + escapeHtml(ROSARY_SETS[key].days) + (key === todaySet ? ' · hoje' : '') + '</small></button>';
+            }).join('') + '</div>' +
             '<div class="rosary-options">' +
-              '<label><input type="checkbox" id="rosaryFatima"' + (st.fatima ? ' checked' : '') + '> Oração de Fátima após cada mistério</label>' +
+              '<label><input type="checkbox" id="rosaryFatima"' + (st.fatima ? ' checked' : '') + '> “Ó meu Jesus” após cada dezena</label>' +
               '<label><input type="checkbox" id="rosaryVibrate"' + (st.vibrate ? ' checked' : '') + '> Vibração leve ao avançar</label>' +
             '</div>' +
-          '</article>';
+            '<p class="subtle-text" style="font-size:.82rem;margin-top:10px">O progresso fica salvo neste aparelho e recomeça sozinho a cada novo dia, já nos mistérios certos.</p>' +
+          '</details>';
 
+        function scrollToCard() {
+          const card = document.getElementById('rosaryCard');
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         host.querySelectorAll('[data-rosary-set]').forEach(function (btn) {
           btn.addEventListener('click', function () {
-            st.set = btn.getAttribute('data-rosary-set'); st.step = 0; saveRosaryState(); renderRosary();
+            st.set = btn.getAttribute('data-rosary-set'); st.step = 0; saveRosaryState(); renderRosary(); scrollToCard();
           });
         });
         const prev = document.getElementById('rosaryPrev');
@@ -5090,14 +5119,14 @@
         if (next) next.addEventListener('click', function () {
           st.step = Math.min(steps.length - 1, st.step + 1); saveRosaryState();
           if (st.vibrate && navigator.vibrate) { try { navigator.vibrate(12); } catch (e) {} }
-          renderRosary();
+          renderRosary(); scrollToCard();
         });
         ['rosaryReset', 'rosaryRestart'].forEach(function (id) {
           const b = document.getElementById(id);
-          if (b) b.addEventListener('click', function () { st.step = 0; saveRosaryState(); renderRosary(); });
+          if (b) b.addEventListener('click', function () { st.step = 0; saveRosaryState(); renderRosary(); scrollToCard(); });
         });
         const fat = document.getElementById('rosaryFatima');
-        if (fat) fat.addEventListener('change', function () { st.fatima = fat.checked; st.step = 0; saveRosaryState(); renderRosary(); });
+        if (fat) fat.addEventListener('change', function () { st.fatima = fat.checked; saveRosaryState(); renderRosary(); });
         const vib = document.getElementById('rosaryVibrate');
         if (vib) vib.addEventListener('change', function () { st.vibrate = vib.checked; saveRosaryState(); });
       }
