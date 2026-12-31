@@ -42,7 +42,7 @@
       --gold-wash: rgba(166, 132, 70, 0.13);
       --ink: #141413;
       --ink-secondary: #4A453E;
-      --ink-muted: #766E63;
+      --ink-muted: #5C554B;
       --navy: #0F1D33;
       --navy-mid: #172B49;
       --navy-soft: rgba(15, 29, 51, 0.06);
@@ -70,7 +70,7 @@
       --gold-wash: rgba(200, 170, 110, 0.14);
       --ink: #F5EFE4;
       --ink-secondary: #D4CBB9;
-      --ink-muted: #9AA4B5;
+      --ink-muted: #B9C2D4;
       --navy: #070E1A;
       --navy-mid: #10203A;
       --navy-soft: rgba(245, 239, 228, 0.06);
@@ -81,6 +81,7 @@
     body.font-sm { --reading-size: 0.98rem; --reading-lh: 1.8; }
     body.font-md { --reading-size: 1.09rem; --reading-lh: 1.88; }
     body.font-lg { --reading-size: 1.24rem; --reading-lh: 1.94; }
+    body.font-xl { --reading-size: 1.42rem; --reading-lh: 2; }
 
     * {
       box-sizing: border-box;
@@ -1610,7 +1611,18 @@
     .credits-body { padding-top: 8px; }
 
     /* ===== Onda 3: Terço, orações, exame e Liturgia das Horas ===== */
-    .bottom-nav { grid-template-columns: repeat(7, 1fr); padding-left: 2px; padding-right: 2px; }
+    .bottom-nav { grid-template-columns: repeat(4, 1fr); padding-left: 2px; padding-right: 2px; }
+    body.novena-season .bottom-nav { grid-template-columns: repeat(5, 1fr); }
+    .meditar-step{display:none}.meditar-step.active{display:block;animation:verbumFadeUp .45s var(--ease-out-expo)}
+    .meditar-subnav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px}
+    .meditar-step-btn{min-height:56px;border-radius:16px;border:1px solid var(--border-hairline);background:var(--bg-surface);color:var(--ink-secondary);font-family:'Inter',sans-serif;cursor:pointer;padding:8px 4px}
+    .meditar-step-btn strong{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.12rem;color:var(--ink)}
+    .meditar-step-btn small{font-size:.7rem;color:var(--ink-muted)}
+    .meditar-step-btn.active{background:var(--primary-container,rgba(166,132,70,.16));border-color:var(--gold)}
+    .listen-btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 15px;border-radius:999px;border:1px solid var(--border-gold);background:var(--gold-wash);color:var(--gold-deep);font-family:'Inter',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;margin:12px 0 4px}
+    .listen-btn.speaking{background:var(--navy);color:#F6F1E7}
+    .subtle-text,.accordion-content,.novena-block p,.prayer-item p,.hours-step p,.exame-q span{font-size:calc(var(--reading-size)*.92)}
+    .prayer-item p{line-height:var(--reading-lh);white-space:pre-line}
     .bottom-tab { font-size: 0.69rem; padding: 6px 0; letter-spacing: -0.01em; }
     .bottom-tab span { white-space: normal; text-align: center; line-height: 1.05; overflow-wrap: anywhere; }
     .bottom-tab svg { width: 19px !important; height: 19px !important; }
@@ -1899,22 +1911,14 @@
         <nav class="side-nav" aria-label="Abas do aplicativo">
           <button class="side-nav-btn active" data-tab="evangelho" type="button">
             <i data-lucide="book-open" style="width: 18px; height: 18px;"></i>
-            <span>Evangelho do Dia</span>
+            <span>Hoje</span>
           </button>
-          <button class="side-nav-btn" data-tab="explicado" type="button">
-            <i data-lucide="scroll-text" style="width: 18px; height: 18px;"></i>
-            <span>Evangelho Explicado</span>
-          </button>
-          <button class="side-nav-btn" data-tab="homilia" type="button">
-            <i data-lucide="flame" style="width: 18px; height: 18px;"></i>
-            <span>Homilia Explicada</span>
-          </button>
-          <button class="side-nav-btn" data-tab="lectio" type="button">
+          <button class="side-nav-btn" data-tab="meditar" type="button">
             <i data-lucide="feather" style="width: 18px; height: 18px;"></i>
-            <span>Lectio Divina</span>
+            <span>Meditar</span>
             <span class="nav-badge" id="sidebarHighlightsBadge">0</span>
           </button>
-          <button class="side-nav-btn" data-tab="novena" type="button">
+          <button class="side-nav-btn novena-nav" data-tab="novena" type="button" hidden>
             <i data-lucide="sparkles" style="width: 18px; height: 18px;"></i>
             <span>Novena de Natal</span>
             <span class="nav-badge" id="sidebarNovenaBadge">9</span>
@@ -1938,18 +1942,12 @@
             <button class="icon-pill font-size-btn" data-size="sm" type="button" title="Fonte menor">A-</button>
             <button class="icon-pill font-size-btn active" data-size="md" type="button" title="Fonte padrão">A</button>
             <button class="icon-pill font-size-btn" data-size="lg" type="button" title="Fonte maior">A+</button>
+            <button class="icon-pill font-size-btn" data-size="xl" type="button" title="Fonte extra grande">A++</button>
           </div>
           <button class="icon-pill theme-toggle-btn" type="button" title="Alternar modo noturno Vésperas">
             <i data-lucide="moon" style="width: 15px; height: 15px;"></i>
           </button>
         </div>
-        <button class="btn-outline open-account-btn account-entry-hidden" type="button" hidden aria-hidden="true" tabindex="-1" style="width: 100%; margin-top: 12px; justify-content: space-between; padding: 9px 14px;">
-          <span style="display: inline-flex; align-items: center; gap: 8px;">
-            <i data-lucide="user-circle" style="width: 16px; height: 16px; color: var(--gold);"></i>
-            <span class="account-btn-label">Conta &amp; Sincronização</span>
-          </span>
-          <i data-lucide="chevron-right" style="width: 14px; height: 14px; color: var(--ink-muted);"></i>
-        </button>
         <div class="legal-links" style="margin-top: 10px; padding-top: 10px;">
           <button type="button" class="legal-link-btn open-privacy-btn">Privacidade</button>
           <button type="button" class="legal-link-btn open-terms-btn">Termos de Uso</button>
@@ -1972,9 +1970,6 @@
 
           <div style="display: flex; align-items: center; gap: 6px;">
             <button class="feast-chip" id="btnTodayMobile" type="button">Hoje</button>
-            <button class="icon-pill open-account-btn account-entry-hidden" style="padding: 0 9px; height: 30px;" type="button" hidden aria-hidden="true" tabindex="-1" aria-label="Conta e sincronização">
-              <i data-lucide="user-circle" style="width: 14px; height: 14px;"></i>
-            </button>
             <button class="icon-pill theme-toggle-btn" style="padding: 0 9px; height: 30px;" type="button" aria-label="Alternar modo Vésperas">
               <i data-lucide="moon" style="width: 14px; height: 14px;"></i>
             </button>
@@ -2022,6 +2017,7 @@
                 <button class="icon-pill font-size-btn" data-size="sm" type="button">A-</button>
                 <button class="icon-pill font-size-btn active" data-size="md" type="button">A</button>
                 <button class="icon-pill font-size-btn" data-size="lg" type="button">A+</button>
+                <button class="icon-pill font-size-btn" data-size="xl" type="button" aria-label="Fonte extra grande">A++</button>
               </div>
             </div>
 
@@ -2040,7 +2036,7 @@
               <div class="hero-actions">
                 <button class="btn-primary" id="btnStartLectio" type="button">
                   <i data-lucide="feather" style="width: 15px; height: 15px;"></i>
-                  <span>Iniciar Lectio Divina</span>
+                  <span>Rezar agora</span>
                 </button>
                 <button class="btn-ghost-dark" id="btnSpeakGospel" type="button" aria-pressed="false" aria-label="Ouvir o Evangelho do dia em voz alta">
                   <i data-lucide="volume-2" style="width: 15px; height: 15px;"></i>
@@ -2066,33 +2062,6 @@
 
             <div id="saintCard"></div>
             <div id="todayNovenaCard"></div>
-
-            <nav class="quick-shortcuts" aria-label="Atalhos rápidos">
-              <button class="shortcut-btn" data-tab="lectio" type="button">
-                <i data-lucide="feather" style="width: 19px; height: 19px;"></i>
-                <strong>Lectio Divina</strong><small>Reze o Evangelho em quatro degraus</small>
-              </button>
-              <button class="shortcut-btn" data-tab="terco" type="button">
-                <i data-lucide="circle-dot" style="width: 19px; height: 19px;"></i>
-                <strong>Terço Guiado</strong><small id="shortcutRosaryLabel">Mistérios do dia, conta a conta</small>
-              </button>
-              <button class="shortcut-btn" data-tab="terco" data-anchor="oracoes-essenciais" type="button">
-                <i data-lucide="hand-heart" style="width: 19px; height: 19px;"></i>
-                <strong>Orações</strong><small>Essenciais, exame e horas</small>
-              </button>
-              <button class="shortcut-btn" data-tab="novena" type="button">
-                <i data-lucide="sparkles" style="width: 19px; height: 19px;"></i>
-                <strong>Novena</strong><small>Nove noites até a manjedoura</small>
-              </button>
-              <button class="shortcut-btn" data-tab="biblia" type="button">
-                <i data-lucide="library" style="width: 19px; height: 19px;"></i>
-                <strong>Bíblia Católica</strong><small>Os 73 livros, sempre à mão</small>
-              </button>
-              <button class="shortcut-btn" data-tab="homilia" type="button">
-                <i data-lucide="flame" style="width: 19px; height: 19px;"></i>
-                <strong>Homilia</strong><small>Para viver a Palavra hoje</small>
-              </button>
-            </nav>
 
             <article class="card scripture-card">
               <div class="scripture-header">
@@ -2132,6 +2101,7 @@
               <div class="accordion-body">
                 <div class="accordion-inner">
                   <div class="accordion-content font-scripture" style="font-size: 0.96rem; line-height: 1.82; color: var(--ink-secondary); white-space: pre-line;" id="firstReadingText"></div>
+                  <button type="button" class="listen-btn" data-listen-target="firstReadingText">🔊 Ouvir a Primeira Leitura</button>
                 </div>
               </div>
             </div>
@@ -2149,6 +2119,7 @@
                   <div class="accordion-content">
                     <div class="font-scripture" style="font-style: italic; font-weight: 500; color: var(--gold-deep); margin-bottom: 12px; font-size: 0.98rem;" id="psalmResponse"></div>
                     <div class="font-scripture" style="font-size: 0.94rem; line-height: 1.82; color: var(--ink-secondary); white-space: pre-line;" id="psalmText"></div>
+                  <button type="button" class="listen-btn" data-listen-target="psalmText">🔊 Ouvir o Salmo</button>
                   </div>
                 </div>
               </div>
@@ -2165,6 +2136,7 @@
               <div class="accordion-body">
                 <div class="accordion-inner">
                   <div class="accordion-content font-scripture" style="font-size: 0.96rem; line-height: 1.82; color: var(--ink-secondary); white-space: pre-line;" id="secondReadingText"></div>
+                  <button type="button" class="listen-btn" data-listen-target="secondReadingText">🔊 Ouvir a Segunda Leitura</button>
                 </div>
               </div>
             </div>
@@ -2180,10 +2152,27 @@
               <div class="accordion-body">
                 <div class="accordion-inner">
                   <div class="accordion-content font-scripture" style="font-style: italic; font-size: 0.96rem; line-height: 1.82; color: var(--ink-secondary);" id="coletaText"></div>
+                  <button type="button" class="listen-btn" data-listen-target="coletaText">🔊 Ouvir a Oração do Dia</button>
                 </div>
               </div>
             </div>
             <div id="extraReadings"></div>
+          </section>
+
+          <!-- TAB: MEDITAR (Explicado + Homilia + Lectio num caminho só) -->
+          <section class="tab-panel" id="panel-meditar" aria-label="Meditar o Evangelho">
+            <div style="margin-bottom: 16px;">
+              <div class="micro-label">Um caminho só para o Evangelho de hoje</div>
+              <h1 class="section-heading">Meditar</h1>
+              <p class="subtle-text">Entenda o texto, viva a Palavra e reze com ela — sem trocar de aba.</p>
+              <button type="button" class="listen-btn" id="btnListenMeditar">🔊 Ouvir esta meditação</button>
+            </div>
+            <nav class="meditar-subnav" aria-label="Passos da meditação">
+              <button type="button" class="meditar-step-btn active" data-meditar-step="explicado"><strong>1 · Entender</strong><small>Exegese e contexto</small></button>
+              <button type="button" class="meditar-step-btn" data-meditar-step="homilia"><strong>2 · Viver</strong><small>Homilia e propósito</small></button>
+              <button type="button" class="meditar-step-btn" data-meditar-step="lectio"><strong>3 · Rezar</strong><small>Lectio Divina guiada</small></button>
+            </nav>
+            <div id="meditarSteps"></div>
           </section>
 
           <!-- TAB 2: EVANGELHO EXPLICADO -->
@@ -2384,7 +2373,7 @@
                   <button type="button" class="btn-outline" id="btnCopyBibleChapter" style="padding: 7px 13px; font-size: 0.76rem;">
                     <i data-lucide="copy" style="width: 14px; height: 14px;"></i>
                     <span>Copiar capítulo</span>
-                  </button>
+                  </button> <button type="button" class="btn-outline" id="btnListenBibleChapter" style="padding: 7px 13px; font-size: 0.76rem;">🔊 Ouvir capítulo</button>
                 </div>
                 <div class="micro-label" style="margin-bottom: 6px;">Capítulos</div>
                 <div class="chapter-pills" id="readerChapterPills"></div>
@@ -2423,21 +2412,13 @@
     <nav class="bottom-nav" aria-label="Navegação inferior">
       <button class="bottom-tab active" data-tab="evangelho" type="button">
         <i data-lucide="book-open" style="width: 20px; height: 20px;"></i>
-        <span>Evangelho</span>
+        <span>Hoje</span>
       </button>
-      <button class="bottom-tab" data-tab="explicado" type="button">
-        <i data-lucide="scroll-text" style="width: 20px; height: 20px;"></i>
-        <span>Explicado</span>
-      </button>
-      <button class="bottom-tab" data-tab="homilia" type="button">
-        <i data-lucide="flame" style="width: 20px; height: 20px;"></i>
-        <span>Homilia</span>
-      </button>
-      <button class="bottom-tab" data-tab="lectio" type="button">
+      <button class="bottom-tab" data-tab="meditar" type="button">
         <i data-lucide="feather" style="width: 20px; height: 20px;"></i>
-        <span>Lectio</span>
+        <span>Meditar</span>
       </button>
-      <button class="bottom-tab" data-tab="novena" type="button">
+      <button class="bottom-tab novena-nav" data-tab="novena" type="button" hidden>
         <i data-lucide="sparkles" style="width: 20px; height: 20px;"></i>
         <span>Novena</span>
       </button>
@@ -2450,85 +2431,6 @@
         <span>Bíblia</span>
       </button>
     </nav>
-  </div>
-
-  <!-- Account & Authentication Modal -->
-  <div class="modal-backdrop account-entry-hidden" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden aria-hidden="true">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <div>
-          <div class="micro-label">Sessão &amp; Dados Pessoais</div>
-          <h2 class="font-display" id="accountModalTitle" style="font-size: 1.55rem; font-weight: 600; margin: 2px 0 0;">Conta VERBUM</h2>
-        </div>
-        <button type="button" class="modal-close-btn" id="btnCloseAccountModal" aria-label="Fechar">
-          <i data-lucide="x" style="width: 16px; height: 16px;"></i>
-        </button>
-      </div>
-
-      <div id="accountAuthMsg" class="auth-msg" role="alert"></div>
-
-      <!-- Logged Out View -->
-      <div id="accountLoggedOutView">
-        <div class="testament-tabs" style="margin-bottom: 16px;" role="tablist">
-          <button type="button" class="auth-tab-btn auth-mode-btn active" data-authmode="login">Entrar</button>
-          <button type="button" class="auth-tab-btn auth-mode-btn" data-authmode="register">Criar conta</button>
-          <button type="button" class="auth-tab-btn auth-mode-btn" data-authmode="recover">Recuperar</button>
-        </div>
-
-        <form id="authForm" novalidate>
-          <div class="auth-field" id="fieldNameWrap" style="display: none;">
-            <label for="authNameInput">Nome completo</label>
-            <input type="text" id="authNameInput" class="auth-input" placeholder="Seu nome" autocomplete="name" />
-          </div>
-          <div class="auth-field">
-            <label for="authEmailInput">E-mail</label>
-            <input type="email" id="authEmailInput" class="auth-input" placeholder="voce@exemplo.com" autocomplete="email" required />
-          </div>
-          <div class="auth-field" id="fieldCodeWrap" style="display: none;">
-            <label for="authCodeInput">Código de 6 dígitos</label>
-            <input type="text" id="authCodeInput" class="auth-input" placeholder="000000" maxlength="6" inputmode="numeric" />
-          </div>
-          <div class="auth-field" id="fieldPasswordWrap">
-            <label for="authPasswordInput" id="authPasswordLabel">Senha (mín. 8 caracteres com letras e números)</label>
-            <input type="password" id="authPasswordInput" class="auth-input" placeholder="••••••••" autocomplete="current-password" />
-          </div>
-
-          <button type="submit" class="btn-navy" id="btnAuthSubmit" style="width: 100%; margin-top: 6px;">Entrar na conta</button>
-        </form>
-
-        <p style="font-size: 0.75rem; color: var(--ink-muted); margin: 14px 0 0; line-height: 1.55;">
-          Quando a conta estiver disponível e conectada ao servidor, seus grifos, anotações de Lectio Divina e propósitos poderão ser sincronizados. No modo local, tudo permanece salvo apenas no seu dispositivo.
-        </p>
-      </div>
-
-      <!-- Logged In View -->
-      <div id="accountLoggedInView" style="display: none;">
-        <div class="card" style="padding: 16px; margin-bottom: 14px; background: var(--bg-beige-soft);">
-          <div class="micro-label">Conectado como</div>
-          <div class="font-display" style="font-size: 1.4rem; font-weight: 600; margin-top: 2px;" id="profileUserName"></div>
-          <div style="font-size: 0.82rem; color: var(--ink-muted);" id="profileUserEmail"></div>
-        </div>
-
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-          <button type="button" class="btn-navy" id="btnSyncNow" style="width: 100%;">Sincronizar agora com a nuvem</button>
-          <button type="button" class="btn-outline" id="btnExportMyData" style="width: 100%;">Exportar meus dados (JSON · LGPD)</button>
-          <button type="button" class="btn-outline" id="btnLogout" style="width: 100%;">Encerrar sessão (Logout)</button>
-        </div>
-
-        <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-hairline);">
-          <div class="micro-label" style="color: #8B2635; margin-bottom: 6px;">Exclusão Permanente de Conta</div>
-          <div class="auth-field" style="margin-bottom: 8px;">
-            <input type="password" id="deleteConfirmPassword" class="auth-input" placeholder="Confirme sua senha para excluir a conta" />
-          </div>
-          <button type="button" class="btn-outline" id="btnDeleteAccount" style="width: 100%; border-color: rgba(139,38,53,0.45); color: #8B2635;">Excluir minha conta e dados</button>
-        </div>
-      </div>
-
-      <div class="legal-links">
-        <button type="button" class="legal-link-btn open-privacy-btn">Política de Privacidade (LGPD)</button>
-        <button type="button" class="legal-link-btn open-terms-btn">Termos de Uso</button>
-      </div>
-    </div>
   </div>
 
   <!-- Legal Modal (Privacy Policy & Terms) -->
@@ -3088,7 +2990,7 @@
             if (saved.highlightedVerses) state.highlightedVerses = saved.highlightedVerses;
             if (saved.commitments) state.commitments = saved.commitments;
             if (saved.notes) state.notes = saved.notes;
-            if (saved.fontSize) state.fontSize = saved.fontSize;
+            if (['sm','md','lg','xl'].indexOf(saved.fontSize) >= 0) state.fontSize = saved.fontSize;
             if (typeof saved.vesperMode === 'boolean') state.vesperMode = saved.vesperMode;
           }
         } catch (e) {}
@@ -3791,6 +3693,7 @@
           showToast('Leitura em voz alta indisponível neste navegador.');
           return;
         }
+        stopGenericSpeech();
         if (speech.mode === 'playing') {
           // Pausa própria: cancela a fala e guarda o trecho atual.
           // (speechSynthesis.pause() é instável no iPhone.)
@@ -3819,6 +3722,53 @@
         speakCurrent();
       }
 
+
+      /* ===== Ouvir em tudo: mesmo motor de voz do Evangelho ===== */
+      const listenTexts = {};
+      let listenSeq = 0;
+      const genericSpeech = { gen: 0, btn: null };
+      function listenBtn(label, text) {
+        const id = 'listen-' + (++listenSeq);
+        listenTexts[id] = text;
+        return '<button type="button" class="listen-btn" data-listen-id="' + id + '">🔊 ' + escapeHtml(label) + '</button>';
+      }
+      function stopGenericSpeech() {
+        genericSpeech.gen += 1;
+        if (genericSpeech.btn) { genericSpeech.btn.classList.remove('speaking'); genericSpeech.btn = null; }
+        if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      }
+      function speakText(text, btn) {
+        if (!('speechSynthesis' in window)) { showToast('Leitura em voz alta indisponível neste navegador.'); return; }
+        if (genericSpeech.btn === btn) { stopGenericSpeech(); return; }
+        stopSpeech();
+        stopGenericSpeech();
+        const chunks = chunkForSpeech(text);
+        if (!chunks.length) { showToast('Nada para ouvir aqui ainda.'); return; }
+        const gen = genericSpeech.gen;
+        genericSpeech.btn = btn || null;
+        if (btn) btn.classList.add('speaking');
+        let i = 0;
+        function next() {
+          if (gen !== genericSpeech.gen) return;
+          if (i >= chunks.length) { stopGenericSpeech(); return; }
+          const utter = new SpeechSynthesisUtterance(chunks[i++]);
+          utter.lang = 'pt-BR'; utter.rate = speech.rate; utter.pitch = 1;
+          const voice = pickPtBrVoice(); if (voice) utter.voice = voice;
+          utter.onend = next;
+          utter.onerror = function (ev) { if (ev && (ev.error === 'interrupted' || ev.error === 'canceled')) return; next(); };
+          try { window.speechSynthesis.speak(utter); } catch (e) { stopGenericSpeech(); }
+        }
+        next();
+      }
+      document.addEventListener('click', function (e) {
+        const btn = e.target.closest ? e.target.closest('[data-listen-id],[data-listen-target]') : null;
+        if (!btn) return;
+        let text = '';
+        if (btn.hasAttribute('data-listen-id')) text = listenTexts[btn.getAttribute('data-listen-id')] || '';
+        else { const el = document.getElementById(btn.getAttribute('data-listen-target')); text = el ? el.innerText : ''; }
+        speakText(text, btn);
+      });
+
       function cycleSpeechRate() {
         const rates = [0.9, 1, 1.15];
         speech.rate = rates[(rates.indexOf(speech.rate) + 1) % rates.length];
@@ -3833,7 +3783,7 @@
       }
 
       function applyPreferences() {
-        document.body.classList.remove('font-sm', 'font-md', 'font-lg');
+        document.body.classList.remove('font-sm', 'font-md', 'font-lg', 'font-xl');
         document.body.classList.add('font-' + state.fontSize);
         document.body.classList.toggle('vesper-mode', state.vesperMode);
 
@@ -3862,7 +3812,7 @@
         state.highlightedVerses[state.dayKey] = list;
         persistState();
         renderEvangelho();
-        if (state.activeTab === 'lectio') renderLectio();
+        if (state.activeTab === 'meditar' && meditarStep === 'lectio') renderLectio();
       }
 
       function updateHighlightBadges() {
@@ -4783,19 +4733,30 @@
 
 
       /* ===== Novena de Natal e Antífonas do Ó (16–24/12/2026) ===== */
-      const NOVENA_STORAGE_KEY = 'verbum_novena_2026_v1';
+      const NOVENA_YEAR = new Date().getFullYear();
+      const NOVENA_STORAGE_KEY = 'verbum_novena_' + NOVENA_YEAR + '_v1';
       const NOVENA_NIGHTS = [
-        { date: '2026-12-16', theme: 'Abertura da Novena — nove noites até a manjedoura', antiphon: '', reading: 'Faltam nove noites para o Natal. A Igreja conta assim porque a espera também se reza: cada noite aproxima o coração da manjedoura e ensina a desejar, não apenas a aguardar.', intention: 'Por quem chega a este Natal cansado, para que a espera devolva esperança.', prayer: 'Senhor Jesus, que vindes ao nosso encontro, acendei em nós o desejo de vos receber. Preparai a nossa casa interior nestas nove noites. Amém.' },
-        { date: '2026-12-17', theme: 'Ó Sabedoria', antiphon: 'O Sapientia', reading: 'A Igreja chama Jesus de Sabedoria: não um saber frio, mas a luz que ordena a vida e mostra o caminho quando tudo parece confuso.', intention: 'Por quem precisa decidir algo importante, para que escute a voz de Deus antes do ruído.', prayer: 'Ó Sabedoria que saístes da boca do Altíssimo, vinde ensinar-nos o caminho da prudência e da paz. Amém.' },
-        { date: '2026-12-18', theme: 'Ó Adonai', antiphon: 'O Adonai', reading: 'Na sarça ardente, Deus se revelou a Moisés como presença que liberta. Hoje a Igreja chama Jesus de Adonai, o Senhor que guia o seu povo para fora da escravidão.', intention: 'Por quem se sente preso a um hábito, a uma dívida ou a um medo, para que encontre libertação.', prayer: 'Ó Adonai, guia da casa de Israel, vinde libertar-nos com o vosso braço estendido e conduzi-nos à vida nova. Amém.' },
-        { date: '2026-12-19', theme: 'Ó Raiz de Jessé', antiphon: 'O Radix Jesse', reading: 'Uma raiz antiga, um broto novo. De uma história longa e ferida, Deus faz nascer vida: a promessa não morreu, estava apenas escondida na terra.', intention: 'Pelas famílias, para que das raízes feridas nasça reconciliação.', prayer: 'Ó Raiz de Jessé, sinal levantado para os povos, vinde fazer florescer em nós o que parecia seco. Amém.' },
-        { date: '2026-12-20', theme: 'Ó Chave de Davi', antiphon: 'O Clavis David', reading: 'Existe uma chave que abre e ninguém fecha. Cristo abre portas que o medo, a culpa e o passado tentaram trancar para sempre.', intention: 'Por quem espera uma porta se abrir no trabalho, na saúde ou na vida espiritual.', prayer: 'Ó Chave de Davi, vinde abrir as prisões do nosso coração e conduzi-nos para a liberdade dos filhos de Deus. Amém.' },
-        { date: '2026-12-21', theme: 'Ó Sol Nascente', antiphon: 'O Oriens', reading: 'Na noite mais longa do ano, a Igreja chama Jesus de Sol Nascente. A fé não nega a escuridão: anuncia que ela não terá a última palavra.', intention: 'Por quem atravessa uma noite longa de tristeza ou doença, para que veja a aurora.', prayer: 'Ó Sol Nascente, esplendor da luz eterna, vinde iluminar os que jazem nas trevas e na sombra da morte. Amém.' },
-        { date: '2026-12-22', theme: 'Ó Rei das Nações', antiphon: 'O Rex Gentium', reading: 'Um Rei desejado por todos os povos — mas nasceu numa manjedoura. O reino de Cristo começa pequeno, pobre e perto de quem ninguém vê.', intention: 'Pela paz entre os povos e por quem governa, para que sirvam à vida e à justiça.', prayer: 'Ó Rei das Nações, pedra angular que unis os povos, vinde reinar em nós com mansidão e verdade. Amém.' },
-        { date: '2026-12-23', theme: 'Ó Emanuel', antiphon: 'O Emmanuel', reading: 'Emanuel quer dizer Deus conosco. Amanhã, Ele vem — não como ideia distante, mas como presença que fica.', intention: 'Por quem se sente sozinho neste Natal, para que experimente a companhia de Deus e de irmãos.', prayer: 'Ó Emanuel, nosso Rei e Legislador, vinde salvar-nos, Senhor nosso Deus, e ficai conosco. Amém.' },
-        { date: '2026-12-24', theme: 'Véspera de Natal — “Ero Cras: virei amanhã”', antiphon: '', reading: 'Sete nomes escondiam uma promessa: “Virei amanhã”. E amanhã é Natal. A espera termina em adoração diante do Menino.', intention: 'Por todas as intenções rezadas nestas nove noites, entregues agora ao Menino Jesus.', prayer: 'Menino Jesus, que vindes nascer entre nós, recebei o nosso coração como manjedoura. Ficai conosco, hoje e sempre. Amém.' }
+        { date: NOVENA_YEAR + '-12-16', theme: 'Abertura da Novena — nove noites até a manjedoura', antiphon: '', reading: 'Faltam nove noites para o Natal. A Igreja conta assim porque a espera também se reza: cada noite aproxima o coração da manjedoura e ensina a desejar, não apenas a aguardar.', intention: 'Por quem chega a este Natal cansado, para que a espera devolva esperança.', prayer: 'Senhor Jesus, que vindes ao nosso encontro, acendei em nós o desejo de vos receber. Preparai a nossa casa interior nestas nove noites. Amém.' },
+        { date: NOVENA_YEAR + '-12-17', theme: 'Ó Sabedoria', antiphon: 'O Sapientia', reading: 'A Igreja chama Jesus de Sabedoria: não um saber frio, mas a luz que ordena a vida e mostra o caminho quando tudo parece confuso.', intention: 'Por quem precisa decidir algo importante, para que escute a voz de Deus antes do ruído.', prayer: 'Ó Sabedoria que saístes da boca do Altíssimo, vinde ensinar-nos o caminho da prudência e da paz. Amém.' },
+        { date: NOVENA_YEAR + '-12-18', theme: 'Ó Adonai', antiphon: 'O Adonai', reading: 'Na sarça ardente, Deus se revelou a Moisés como presença que liberta. Hoje a Igreja chama Jesus de Adonai, o Senhor que guia o seu povo para fora da escravidão.', intention: 'Por quem se sente preso a um hábito, a uma dívida ou a um medo, para que encontre libertação.', prayer: 'Ó Adonai, guia da casa de Israel, vinde libertar-nos com o vosso braço estendido e conduzi-nos à vida nova. Amém.' },
+        { date: NOVENA_YEAR + '-12-19', theme: 'Ó Raiz de Jessé', antiphon: 'O Radix Jesse', reading: 'Uma raiz antiga, um broto novo. De uma história longa e ferida, Deus faz nascer vida: a promessa não morreu, estava apenas escondida na terra.', intention: 'Pelas famílias, para que das raízes feridas nasça reconciliação.', prayer: 'Ó Raiz de Jessé, sinal levantado para os povos, vinde fazer florescer em nós o que parecia seco. Amém.' },
+        { date: NOVENA_YEAR + '-12-20', theme: 'Ó Chave de Davi', antiphon: 'O Clavis David', reading: 'Existe uma chave que abre e ninguém fecha. Cristo abre portas que o medo, a culpa e o passado tentaram trancar para sempre.', intention: 'Por quem espera uma porta se abrir no trabalho, na saúde ou na vida espiritual.', prayer: 'Ó Chave de Davi, vinde abrir as prisões do nosso coração e conduzi-nos para a liberdade dos filhos de Deus. Amém.' },
+        { date: NOVENA_YEAR + '-12-21', theme: 'Ó Sol Nascente', antiphon: 'O Oriens', reading: 'Na noite mais longa do ano, a Igreja chama Jesus de Sol Nascente. A fé não nega a escuridão: anuncia que ela não terá a última palavra.', intention: 'Por quem atravessa uma noite longa de tristeza ou doença, para que veja a aurora.', prayer: 'Ó Sol Nascente, esplendor da luz eterna, vinde iluminar os que jazem nas trevas e na sombra da morte. Amém.' },
+        { date: NOVENA_YEAR + '-12-22', theme: 'Ó Rei das Nações', antiphon: 'O Rex Gentium', reading: 'Um Rei desejado por todos os povos — mas nasceu numa manjedoura. O reino de Cristo começa pequeno, pobre e perto de quem ninguém vê.', intention: 'Pela paz entre os povos e por quem governa, para que sirvam à vida e à justiça.', prayer: 'Ó Rei das Nações, pedra angular que unis os povos, vinde reinar em nós com mansidão e verdade. Amém.' },
+        { date: NOVENA_YEAR + '-12-23', theme: 'Ó Emanuel', antiphon: 'O Emmanuel', reading: 'Emanuel quer dizer Deus conosco. Amanhã, Ele vem — não como ideia distante, mas como presença que fica.', intention: 'Por quem se sente sozinho neste Natal, para que experimente a companhia de Deus e de irmãos.', prayer: 'Ó Emanuel, nosso Rei e Legislador, vinde salvar-nos, Senhor nosso Deus, e ficai conosco. Amém.' },
+        { date: NOVENA_YEAR + '-12-24', theme: 'Véspera de Natal — “Ero Cras: virei amanhã”', antiphon: '', reading: 'Sete nomes escondiam uma promessa: “Virei amanhã”. E amanhã é Natal. A espera termina em adoração diante do Menino.', intention: 'Por todas as intenções rezadas nestas nove noites, entregues agora ao Menino Jesus.', prayer: 'Menino Jesus, que vindes nascer entre nós, recebei o nosso coração como manjedoura. Ficai conosco, hoje e sempre. Amém.' }
       ];
 
+      function isNovenaSeason(todayIso) {
+        const md = String(todayIso || getTodayIso()).slice(5);
+        return md >= '12-01' && md <= '12-24';
+      }
+      function applyNovenaSeason() {
+        const on = isNovenaSeason();
+        document.body.classList.toggle('novena-season', on);
+        document.querySelectorAll('.novena-nav').forEach(function (el) { el.hidden = !on; });
+        return on;
+      }
       function novenaProgress() {
         try {
           const raw = localStorage.getItem(NOVENA_STORAGE_KEY);
@@ -4862,6 +4823,7 @@
             '<div class="novena-block"><div class="micro-label">Leitura breve</div><p>' + escapeHtml(night.reading) + '</p></div>' +
             '<div class="novena-block"><div class="micro-label">Intenção da noite</div><p>' + escapeHtml(night.intention) + '</p></div>' +
             '<div class="novena-block"><div class="micro-label">Oração da noite</div><p class="novena-prayer">' + escapeHtml(night.prayer) + '</p></div>' +
+            listenBtn('Ouvir a noite', night.theme + '. ' + night.reading + ' ' + night.intention + ' ' + night.prayer) +
             '<button class="novena-check-btn" type="button" data-novena-toggle="' + night.date + '" aria-pressed="' + done + '">' +
               '<i data-lucide="' + (done ? 'check' : 'sparkles') + '" style="width: 15px; height: 15px;"></i>' +
               '<span>' + (done ? 'Noite rezada' : 'Marcar como rezada') + '</span>' +
@@ -4885,6 +4847,7 @@
       function renderTodayNovena() {
         const host = document.getElementById('todayNovenaCard');
         if (!host) return;
+        if (!applyNovenaSeason()) { host.innerHTML = ''; return; }
         const todayIso = getTodayIso();
         const info = novenaStatusInfo(todayIso);
         let eyebrow, title, text, cta;
@@ -5081,7 +5044,7 @@
             '<h3 class="rosary-step-title">' + escapeHtml(step.title) + '</h3>' +
             (step.mysteryName ? '<div class="rosary-mystery-name">' + escapeHtml(step.mysteryName) + '</div>' : '') +
             (step.ref ? '<div class="rosary-ref">Para meditar: ' + escapeHtml(step.ref) + '</div>' : '') +
-            '<div class="rosary-text">' + escapeHtml(step.text) + '</div>' + beads +
+            '<div class="rosary-text">' + escapeHtml(step.text) + '</div>' + listenBtn('Ouvir esta oração', step.title + '. ' + step.text) + beads +
             '<div class="rosary-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '" aria-label="Progresso do terço"><span style="width:' + pct + '%"></span></div>' +
             (nextStep ? '<div class="rosary-next-line">A seguir: ' + escapeHtml(nextStep.title) + '</div>' : '<div class="rosary-next-line">Você terminou o terço. Que Deus abençoe o seu dia.</div>') +
             '<div class="rosary-actions">' +
@@ -5136,7 +5099,7 @@
         if (!host || host.dataset.done) return;
         host.dataset.done = '1';
         host.innerHTML = ESSENTIAL_PRAYERS.map(function (p) {
-          return '<details class="prayer-item"><summary>' + escapeHtml(p.title) + '</summary>' + (p.note ? '<p class="subtle-text" style="font-size:.82rem">' + escapeHtml(p.note) + '</p>' : '') + '<p>' + escapeHtml(p.text) + '</p></details>';
+          return '<details class="prayer-item"><summary>' + escapeHtml(p.title) + '</summary>' + (p.note ? '<p class="subtle-text" style="font-size:.82rem">' + escapeHtml(p.note) + '</p>' : '') + '<p>' + escapeHtml(p.text) + '</p>' + listenBtn('Ouvir', p.title + '. ' + p.text) + '</details>';
         }).join('');
       }
 
@@ -5191,14 +5154,14 @@
             '<button type="button" class="prayer-chip' + (hoursMode === 'vesperas' ? ' active' : '') + '" data-hours="vesperas">Vésperas · tarde</button></div>' +
           '<p class="subtle-text">Estrutura guiada de ' + escapeHtml(h.name) + '. Os salmos abrem na Bíblia do próprio app, que usa a numeração da Vulgata — por isso o número entre parênteses é o da Liturgia das Horas (ex.: Sl 140 (141)); os textos oficiais completos de cada dia (hino, antífonas e preces próprias) ainda não estão integrados — confira no livro da Liturgia das Horas da sua comunidade.</p>' +
           '<div class="hours-steps">' +
-            '<article class="card hours-step"><div class="micro-label">1 · Abertura</div><h3>Invocação</h3><p class="rosary-text">' + escapeHtml(h.intro) + '</p></article>' +
+            '<article class="card hours-step"><div class="micro-label">1 · Abertura</div><h3>Invocação</h3><p class="rosary-text">' + escapeHtml(h.intro) + '</p>' + listenBtn('Ouvir a abertura', h.intro) + '</article>' +
             '<article class="card hours-step"><div class="micro-label">2 · Salmodia</div><h3>Salmos</h3><p class="subtle-text">Reze os salmos com calma, alternando os versículos se estiver em grupo.</p><div class="psalm-links">' +
               h.psalms.map(function (ps) { return '<button type="button" class="prayer-chip" data-psalm="' + ps.chapter + '" title="' + escapeHtml(ps.note) + '">' + escapeHtml(ps.ref) + '</button>'; }).join('') +
             '</div><p class="subtle-text" style="margin-top:10px">' + h.psalms.map(function (ps) { return escapeHtml(ps.ref + ' — ' + ps.note); }).join('<br>') + '</p></article>' +
             '<article class="card hours-step"><div class="micro-label">3 · Leitura e cântico evangélico</div><h3>Palavra</h3><p class="subtle-text">Leia o Evangelho do dia na primeira aba e, em seguida, o cântico: ' + escapeHtml(h.canticle) + '</p>' +
               '<div class="psalm-links"><button type="button" class="prayer-chip" id="hoursGoGospel">Evangelho do dia</button><button type="button" class="prayer-chip" data-psalm-book="Lc" data-psalm-chapter="' + (hoursMode === 'laudes' ? '1' : '1') + '">Abrir Lucas 1</button></div></article>' +
-            '<article class="card hours-step"><div class="micro-label">4 · Preces e Pai-Nosso</div><h3>Intercessões</h3><p class="subtle-text">Apresente as suas intenções, as da Igreja e as do mundo. Depois, reze o Pai-Nosso.</p><p class="rosary-text">' + escapeHtml(PRAYER_TEXTS.paiNosso) + '</p></article>' +
-            '<article class="card hours-step"><div class="micro-label">5 · Conclusão</div><h3>Bênção</h3><p class="rosary-text">' + escapeHtml(h.closing) + '</p></article>' +
+            '<article class="card hours-step"><div class="micro-label">4 · Preces e Pai-Nosso</div><h3>Intercessões</h3><p class="subtle-text">Apresente as suas intenções, as da Igreja e as do mundo. Depois, reze o Pai-Nosso.</p><p class="rosary-text">' + escapeHtml(PRAYER_TEXTS.paiNosso) + '</p>' + listenBtn('Ouvir o Pai-Nosso', PRAYER_TEXTS.paiNosso) + '</article>' +
+            '<article class="card hours-step"><div class="micro-label">5 · Conclusão</div><h3>Bênção</h3><p class="rosary-text">' + escapeHtml(h.closing) + '</p>' + listenBtn('Ouvir a bênção', h.closing) + '</article>' +
           '</div>';
         host.querySelectorAll('[data-hours]').forEach(function (btn) {
           btn.addEventListener('click', function () { hoursMode = btn.getAttribute('data-hours'); renderHours(); });
@@ -5238,7 +5201,49 @@
         if (window.lucide) window.lucide.createIcons();
       }
 
+
+      /* ===== Meditar: Entender + Viver + Rezar num caminho só ===== */
+      let meditarStep = 'explicado';
+      function setupMeditar() {
+        const host = document.getElementById('meditarSteps');
+        if (!host || host.dataset.done) return;
+        host.dataset.done = '1';
+        ['explicado', 'homilia', 'lectio'].forEach(function (name) {
+          const panel = document.getElementById('panel-' + name);
+          if (!panel) return;
+          panel.classList.remove('tab-panel');
+          panel.classList.add('meditar-step');
+          host.appendChild(panel);
+        });
+        document.querySelectorAll('[data-meditar-step]').forEach(function (btn) {
+          btn.addEventListener('click', function () { showMeditarStep(btn.getAttribute('data-meditar-step')); });
+        });
+        const listen = document.getElementById('btnListenMeditar');
+        if (listen) listen.addEventListener('click', function () {
+          const active = host.querySelector('.meditar-step.active');
+          speakText(active ? active.innerText : '', listen);
+        });
+        showMeditarStep(meditarStep);
+      }
+      function showMeditarStep(name) {
+        meditarStep = name;
+        document.querySelectorAll('.meditar-step').forEach(function (el) {
+          el.classList.toggle('active', el.id === 'panel-' + name);
+        });
+        document.querySelectorAll('[data-meditar-step]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-meditar-step') === name);
+        });
+        if (name === 'explicado') renderExplicado();
+        if (name === 'homilia') renderHomilia();
+        if (name === 'lectio') renderLectio();
+        if (window.lucide) window.lucide.createIcons();
+      }
+
       function switchTab(tabName) {
+        if (['explicado', 'homilia', 'lectio'].indexOf(tabName) >= 0) {
+          setupMeditar(); showMeditarStep(tabName); tabName = 'meditar';
+        }
+        if (tabName === 'novena' && !isNovenaSeason()) tabName = 'evangelho';
         state.activeTab = tabName;
         document.querySelectorAll('.tab-panel').forEach(function (panel) {
           panel.classList.toggle('active', panel.id === 'panel-' + tabName);
@@ -5246,9 +5251,7 @@
         document.querySelectorAll('[data-tab]').forEach(function (btn) {
           btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
         });
-        if (tabName === 'explicado') renderExplicado();
-        if (tabName === 'homilia') renderHomilia();
-        if (tabName === 'lectio') renderLectio();
+        if (tabName === 'meditar') { setupMeditar(); showMeditarStep(meditarStep); }
         if (tabName === 'novena') renderNovena();
         if (tabName === 'terco') renderPrayer();
         if (tabName === 'biblia' && !state.bible.activeBook) renderBibleLibrary();
@@ -5279,6 +5282,7 @@
       }
 
       function updateAccountUI() {
+        if (!document.getElementById('accountModal')) return;
         const loggedIn = !!(state.auth.token && state.auth.user);
         const outView = document.getElementById('accountLoggedOutView');
         const inView = document.getElementById('accountLoggedInView');
@@ -5437,16 +5441,16 @@
             if (!ACCOUNT_BACKEND_ENABLED) return;
             setAuthMsg('', '');
             updateAccountUI();
-            accModal.classList.add('open');
+            if (accModal) accModal.classList.add('open');
           });
         });
 
-        document.getElementById('btnCloseAccountModal').addEventListener('click', function () { accModal.classList.remove('open'); });
+        document.getElementById('btnCloseAccountModal')?.addEventListener('click', function () { accModal.classList.remove('open'); });
         document.getElementById('btnCloseLegalModal').addEventListener('click', function () { legModal.classList.remove('open'); });
         document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') { legModal.classList.remove('open'); accModal.classList.remove('open'); }
+          if (e.key === 'Escape') { legModal.classList.remove('open'); if (accModal) accModal.classList.remove('open'); }
           if (e.key === 'Tab') {
-            const openModal = legModal.classList.contains('open') ? legModal : (accModal.classList.contains('open') ? accModal : null);
+            const openModal = legModal.classList.contains('open') ? legModal : (accModal && accModal.classList.contains('open') ? accModal : null);
             if (!openModal) return;
             const focusables = openModal.querySelectorAll('button, input, textarea, a[href], [tabindex]:not([tabindex="-1"])');
             if (!focusables.length) return;
@@ -5536,7 +5540,7 @@
           });
         });
 
-        document.getElementById('authForm').addEventListener('submit', function (e) {
+        document.getElementById('authForm')?.addEventListener('submit', function (e) {
           e.preventDefault();
           setAuthMsg('', '');
           const mode = state.auth.mode;
@@ -5600,13 +5604,13 @@
           }
         });
 
-        document.getElementById('btnSyncNow').addEventListener('click', function () {
+        document.getElementById('btnSyncNow')?.addEventListener('click', function () {
           pullAllFromBackend()
             .then(function () { showToast('Sincronização concluída.'); })
             .catch(function (err) { setAuthMsg('error', err.message); });
         });
 
-        document.getElementById('btnExportMyData').addEventListener('click', function () {
+        document.getElementById('btnExportMyData')?.addEventListener('click', function () {
           apiFetch('/api/user/export', { method: 'GET' })
             .then(function (data) {
               copyTextSafe(JSON.stringify(data, null, 2), 'Exportação JSON dos seus dados copiada.');
@@ -5614,7 +5618,7 @@
             .catch(function (err) { setAuthMsg('error', err.message); });
         });
 
-        document.getElementById('btnLogout').addEventListener('click', function () {
+        document.getElementById('btnLogout')?.addEventListener('click', function () {
           apiFetch('/api/auth/logout', { method: 'POST' }).catch(function () {}).finally(function () {
             state.auth.token = null;
             state.auth.user = null;
@@ -5624,7 +5628,7 @@
           });
         });
 
-        document.getElementById('btnDeleteAccount').addEventListener('click', function () {
+        document.getElementById('btnDeleteAccount')?.addEventListener('click', function () {
           const pw = document.getElementById('deleteConfirmPassword').value || '';
           if (!pw) {
             setAuthMsg('error', 'Digite sua senha atual para confirmar a exclusão permanente.');
@@ -5722,6 +5726,14 @@
           state.lectioStep = 0;
           switchTab('lectio');
         });
+        const listenChapter = document.getElementById('btnListenBibleChapter');
+        if (listenChapter) listenChapter.addEventListener('click', function () {
+          const title = document.getElementById('readerBookTitle');
+          const verses = document.getElementById('readerVersesContainer');
+          speakText(((title && title.innerText) || '') + '. ' + ((verses && verses.innerText) || ''), listenChapter);
+        });
+        setupMeditar();
+        applyNovenaSeason();
 
         document.getElementById('btnSpeakGospel').addEventListener('click', toggleSpeech);
         document.getElementById('btnStopSpeech').addEventListener('click', stopSpeech);
